@@ -1,6 +1,6 @@
 run = "npm install && node server.js"
 entrypoint = "server.js"
-modules = ["nodejs-20"]
+modules = ["nodejs-20", "python-3.11"]
 
 [env]
 DATA_DIR = "data"
@@ -48,3 +48,4 @@ outputType = "webview"
 
 [agent]
 expertMode = true
+integrations = ["github:1.0.0"]

@@ -11,6 +11,7 @@
     "node": ">=18"
   },
   "dependencies": {
+    "@replit/connectors-sdk": "^0.4.1",
     "bcryptjs": "^2.4.3",
     "cookie-parser": "^1.4.6",
     "express": "^4.19.2",
