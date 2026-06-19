@@ -8,6 +8,9 @@ data/
 *.sqlite
 .env
 
+# windows-only helper scripts (kept locally, not needed on the server/Replit)
+*.bat
+
 # logs & OS/editor cruft
 *.log
 npm-debug.log*
