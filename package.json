@@ -11,10 +11,10 @@
     "node": ">=18"
   },
   "dependencies": {
-    "bcryptjs": "2.4.3",
-    "cookie-parser": "1.4.6",
-    "express": "4.19.2",
-    "jsonwebtoken": "9.0.2",
-    "sql.js": "1.10.3"
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "sql.js": "^1.10.3"
   }
 }
