@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس فينلاند للسلوك غير التكيفي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Tajawal', sans-serif; }
+        .bg-maladaptive { background-color: #ef4444; } /* أحمر للسلوك غير التكيفي */
+        .text-maladaptive { color: #b91c1c; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8 flex items-center gap-4">
+        <div class="p-3 bg-red-100 text-red-600 rounded-2xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+            </svg>
+        </div>
+        <div>
+            <h1 class="text-2xl font-black text-slate-950">مقياس السلوك غير التكيفي</h1>
+            <p class="text-slate-500 text-sm mt-1">النموذج الفرعي: <span class="text-red-600 font-bold">الرصد السلوكي الإشكالي</span></p>
+        </div>
+    </header>
+
+    <main class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <div id="items-container" class="space-y-4">
+            <!-- سيتم تعبئة البنود هنا برمجياً -->
+        </div>
+        
+        <div class="mt-8 flex gap-4">
+            <button onclick="calculateResults()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-xl shadow-md transition">
+                حساب مؤشر السلوك غير التكيفي
+            </button>
+        </div>
+    </main>
+
+    <section id="result-section" class="hidden mt-8 bg-white rounded-2xl shadow-sm border border-red-100 p-6">
+        <h2 class="text-xl font-bold text-red-900 mb-4">التقرير التحليلي للسلوك غير التكيفي</h2>
+        <div id="result-content" class="text-slate-700 space-y-2"></div>
+    </section>
+</div>
+
+<script>
+    const maladaptiveItems = [
+        "يظهر نوبات غضب أو صراخ غير مبررة.",
+        "يؤذي نفسه (خبط الرأس، العض، الخدش).",
+        "يستخدم كلمات غير لائقة أو بذيئة.",
+        "يغير مزاجه بسرعة وبشكل درامي.",
+        "يظهر سلوكيات عدوانية تجاه الآخرين.",
+        "يسرق أغراضاً ليست ملكاً له.",
+        "يتبول أو يتبرز في أماكن غير مناسبة (بعد مرحلة التدريب).",
+        "يميل إلى الانعزال التام عن الأقران.",
+        "يعاني من مخاوف غير منطقية (فوبيا).",
+        "يظهر سلوكيات تكرارية (نمطية) دون هدف واضح."
+    ];
+
+    let scores = Array(maladaptiveItems.length).fill(0);
+
+    function init() {
+        const container = document.getElementById('items-container');
+        maladaptiveItems.forEach((item, idx) => {
+            const div = document.createElement('div');
+            div.className = "flex items-center justify-between p-4 bg-slate-50 rounded-lg border border-slate-100";
+            div.innerHTML = `
+                <span class="font-medium text-slate-700">${idx + 1}. ${item}</span>
+                <select onchange="scores[${idx}] = parseInt(this.value)" class="p-2 rounded border border-slate-200">
+                    <option value="0">0 - لا يظهر أبداً</option>
+                    <option value="1">1 - يظهر أحياناً</option>
+                    <option value="2">2 - يظهر بشكل متكرر</option>
+                </select>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function calculateResults() {
+        const total = scores.reduce((a, b) => a + b, 0);
+        const resultSection = document.getElementById('result-section');
+        const content = document.getElementById('result-content');
+        
+        let level = total > 10 ? "مرتفع (يتطلب تدخل عاجل)" : (total > 5 ? "متوسط" : "منخفض");
+        
+        content.innerHTML = `
+            <p><strong>إجمالي الدرجة الخام:</strong> ${total}</p>
+            <p><strong>مستوى السلوك غير التكيفي:</strong> <span class="font-bold text-red-600">${level}</span></p>
+            <p class="mt-4 italic text-slate-500">ملاحظة: هذا التقرير للاستئناس الإكلينيكي ويجب ربطه بالسياق النمائي العام للطفل.</p>
+        `;
+        resultSection.classList.remove('hidden');
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>

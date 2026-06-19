@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  Vineland Clinical Suite — Educational Web Edition
+  FOR EDUCATIONAL AND TRAINING PURPOSES ONLY. Not a medical device and not a
+  substitute for professional clinical judgment. Do NOT enter real or
+  identifiable personal/patient data. The authors accept no liability for any
+  use, misuse, or decisions made with this software. See LICENSE & DISCLAIMER.md.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نظام فينلاند — نسخة تعليمية</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============ LOGIN / REGISTER ============ -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo">🧠</div>
+      <h1 class="auth-title">نظام فينلاند المتكامل</h1>
+      <p class="auth-sub">منصة تقييم السلوك التكيفي — نسخة الويب (تعليمية)</p>
+
+      <div class="disclaimer-box">
+        ⚠️ <b>للأغراض التعليمية والتدريبية فقط.</b> هذه المنصة ليست أداة تشخيص معتمدة ولا بديلاً عن الأخصائي المختص.
+        أي قرار يُتخذ بالاعتماد عليها هو مسؤولية المستخدم وحده، ولا يتحمّل المطوّرون أي مسؤولية.
+        <b>لا تُدخل بيانات شخصية حقيقية</b> — استخدم بيانات وهمية فقط.
+      </div>
+
+      <div id="login-box">
+        <label class="field"><span>اسم المستخدم</span><input id="login-user" type="text" autocomplete="username" /></label>
+        <label class="field"><span>كلمة المرور</span><input id="login-pass" type="password" autocomplete="current-password" /></label>
+        <button id="login-btn" class="btn-primary full">دخول</button>
+        <p class="auth-foot">ليس لديك حساب؟ <a href="#" id="to-register">إنشاء حساب جديد</a></p>
+      </div>
+
+      <div id="register-box" class="hidden">
+        <label class="field"><span>اسم المستخدم</span><input id="reg-user" type="text" /></label>
+        <label class="field"><span>كلمة المرور</span><input id="reg-pass" type="password" placeholder="٨ أحرف على الأقل" /></label>
+        <label class="field"><span>تأكيد كلمة المرور</span><input id="reg-pass2" type="password" /></label>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#475569;text-align:right;margin-bottom:10px">
+          <input id="reg-agree" type="checkbox" style="margin-top:3px" />
+          <span>أقرّ بأن هذه المنصة للأغراض التعليمية فقط، وأنني لن أُدخل بيانات شخصية حقيقية، وأتحمّل وحدي مسؤولية أي استخدام.</span>
+        </label>
+        <button id="reg-btn" class="btn-primary full">إنشاء الحساب</button>
+        <p class="auth-foot">لديك حساب؟ <a href="#" id="to-login">تسجيل الدخول</a></p>
+      </div>
+
+      <p id="auth-error" class="auth-error"></p>
+    </div>
+    <div class="auth-foot">🎓 منصة تعليمية — Educational use only · بدون بيانات حقيقية</div>
+  </div>
+
+  <!-- =====

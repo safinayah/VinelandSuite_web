@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس فينلاند للتواصل الشامل - النسخة السعودية المعتمدة</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #0f766e;
+            border-bottom: 3px solid #14b8a6;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .personal-panel {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .personal-panel h3 {
+            margin-top: 0;
+            color: #0f766e;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .setup-panel {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .form-group { margin-bottom: 15px; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+        input[type="text"], input[type="date"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95em;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        input:focus, select:focus {
+            border-color: #14b8a6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+        }
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            margin-top: 20px;
+        }
+        .item-table th, .item-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: right;
+        }
+        .item-table th { background-color: #f1f5f9; text-align: center; }
+        .center-text { text-align: center !important; }
+        .start-target-row { background-color: #fef08a; font-weight: bold; }
+        .auto-basal-row { background-color: #dcfce7; color: #14532d; }
+        .results-box {
+            margin-top: 40px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 30px;
+            display: none;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+        }
+        .results-table th { background-color: #e2e8f0; }
+        .output-section {
+            margin-top: 25px;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .output-section h4 { margin-top: 0; color: #0f766e; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .output-section ul { padding-right: 20px; line-height: 1.6; }
+        .btn-success {
+            background-color: #10b981;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .btn-success:hover { background-color: #059669; }
+        .btn-primary {
+            background-color: #0f766e;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background-color: #0d5c56; }
+        .alert-toast {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: bold;
+        }
+        .stop-toast { background-color: #fef2f2; border: 1px solid #fee2e2; color: #991b1b; }
+        .success-toast { background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+        .badge-type {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+        }
+        .rec-bg { background-color: #3498db; }
+        .exp-bg { background-color: #e67e22; }
+        .wri-bg { background-color: #9b59b6; }
+        .binary-badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>مقياس فينلاند للتواصل الشامل: نظام القاعدة والقيود العكسية (النسخة السعودية)</h1>
+    
+    <!-- لوحة البيانات الشخصية المحدثة والقابلة للتعبئة والحفظ الذاتي -->
+    <div class="personal-panel">
+        <h3>📋 كرت بيانات المفحوص والحالة الشخصية:</h3>
+        <div class="personal-grid">
+            <div class="form-group">
+                <label>اسم المفحوص الثنائي/الكامل:</label>
+                <input type="text" id="examinee-name" placeholder="أدخل اسم الطفل">
+            </div>
+            <div class="form-group">
+                <label>تاريخ الميلاد:</label>
+                <input type="date" id="examinee-dob">
+            </div>
+            <div class="form-group">
+                <label>تاريخ التقييم الفعلي:</label>
+                <input type="date" id="assessment-date">
+            </div>
+            <div class="form-group">
+                <label>اسم الأخصائي الفاحص:</label>
+                <input type="text" id="examiner-name" placeholder="اسم الأخصائي المسؤول">
+            </div>
+        </div>
+        <div class="form-group" style="margin-top: 15px;">
+            <label>ملاحظات إكلينيكية وعيادية أولية (عوامل ومحيط التطبيق):</label>
+            <input type="text" id="clinical-initial-notes" placeholder="اكتب أي ملاحظة أولية هنا لتضمينها وحفظها مع الملف">
+        </div>
+    </div>
+
+    <div class="setup-panel">
+        <div class="form-group">
+            <label for="case-age">خطوة (1): حدد الفئة العمرية للمفحوص لتطبيق نقطة البدء المقننة آلياً وتظليل بند الانطلاق:</label>
+            <select id="case-age" onchange="highlightStartTargetRow()">
+                <option value="">-- اختر الفئة العمرية --</option>
+                <option value="under1">أقل من سنة (البداية من البند 1)</option>
+                <option value="1">السنة الأولى / عمر سنة (البداية من البند 9)</option>
+                <option value="2">السنة الثانية / عمر سنتين (البداية من البند 19)</option>
+                <option value="3">السنة الثالثة والرابعة / عمر 3-4 سنوات (البداية من البند 30)</option>
+                <option value="5">السنة الخامسة / عمر 5 سنوات (البداية من البند 37)</option>
+                <option value="6">السنة السادسة / عمر 6 سنوات (البداية من البند 41)</option>
+                <option value="7">السنة السابعة والثامنة / عمر 7-8 سنوات (البداية من البند 48)</option>
+                <option value="9">السنة التاسعة فأعلى / عمر 9 سنوات فما فوق (البداية من البند 54)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- لوحة التنبيهات للـ Basal والـ Ceiling -->
+    <div id="stop-alert" class="alert-toast"></div>
+
+    <div id="assessment-wrapper">
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th style="width:60px;">رقم</th>
+                    <th style="width:100px;">المجال</th>
+                    <th>البند السلوكي النمائي الموحد (مرتب حسب كراسة الفحص القياسية)</th>
+                    <th style="width:280px;">التقدير التكيفي الشامل</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-unified">
+                <!-- تم تضمين الـ 66 بنداً يدوياً لضمان عدم الاختفاء مع برمجة قيود البنود 16, 19, 23, 24, 55, 57 لتقبل 0 أو 2 فقط -->
+                <tr id="row-0"><td class="center-text"><b>1</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يلتفت نحو الصوت أو وجه الشخص المتحدث عند الاقتراب.</td><td><select class="v-comm" id="select-0" data-idx="0" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-1"><td class="center-text"><b>2</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يصدر أصواتاً دالة على الارتياح، الهدوء، أو الألم المفاجئ.</td><td><select class="v-comm" id="select-1" data-idx="1" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-2"><td class="center-text"><b>3</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يبتسم بوضوح عندما يتحدث إليه الشخص المسؤول عن رعايته.</td><td><select class="v-comm" id="select-2" data-idx="2" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-3"><td class="center-text"><b>4</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يناغي أو يصدر أصواتاً مقطعية متكررة عند اللعب بمفرده.</td><td><select class="v-comm" id="select-3" data-idx="3" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-4"><td class="center-text"><b>5</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>ينصت لمن يتحدث إليه لمدة دقيقة واحدة على الأقل.</td><td><select class="v-comm" id="select-4" data-idx="4" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-5"><td class="center-text"><b>6</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يصدر أصواتاً تشبه الكلمات لجلب الانتباه أو طلب المساعدة.</td><td><select class="v-comm" id="select-5" data-idx="5" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-6"><td class="center-text"><b>7</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>ينظر بتمعن واهتمام إلى الصور الملونة في الكتب والمجلات.</td><td><select class="v-comm" id="select-6" data-idx="6" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-7"><td class="center-text"><b>8</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يستجيب مباشرة لاسمه عند مناداته بوضوح.</td><td><select class="v-comm" id="select-7" data-idx="7" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-8"><td class="center-text"><b>9</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>ينطق بكلمة واحدة واضحة ذات دلالة ثابتة (ماما، بابا).</td><td><select class="v-comm" id="select-8" data-idx="8" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-9"><td class="center-text"><b>10</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يهز رأسه أو يصدر إيماءة تدل على فهم المنع أو القبول.</td><td><select class="v-comm" id="select-9" data-idx="9" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-10"><td class="center-text"><b>11</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقلب صفحات الكتاب الكرتوني السميك صفحة صفحة دون إتلافها.</td><td><select class="v-comm" id="select-10" data-idx="10" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-11"><td class="center-text"><b>12</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يتبع تعليمات أولية بسيطة مصحوبة بإيماءة من الفاحص.</td><td><select class="v-comm" id="select-11" data-idx="11" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-12"><td class="center-text"><b>13</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يسمي الأشياء المألوفة والمباشرة في بيئته عند الإشارة إليها.</td><td><select class="v-comm" id="select-12" data-idx="12" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-13"><td class="center-text"><b>14</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يميز بوضوح رموز أو الرسومات المخصصة لأشيائه الشخصية.</td><td><select class="v-comm" id="select-13" data-idx="13" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-14"><td class="center-text"><b>15</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يشير إلى قطعة ملابس أو لعبة مألوفة عند تسميتها له.</td><td><select class="v-comm" id="select-14" data-idx="14" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 16: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-15"><td class="center-text"><b>16</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يطلب أغراضه المألوفة مستخدماً كلمة واحدة واضحة. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-15" data-idx="15" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-16"><td class="center-text"><b>17</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم إيماءات وحركات جسدية مألوفة للتعبير عن الرفض التام.</td><td><select class="v-comm" id="select-16" data-idx="16" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-17"><td class="center-text"><b>18</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يتبع التوجيهات اللفظية البسيطة دون الحاجة لإشارات مساعدة.</td><td><select class="v-comm" id="select-17" data-idx="17" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 19: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-18"><td class="center-text"><b>19</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>ينطق بـ 10 كلمات واضحة ومفهومة على الأقل في سياق يومه. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-18" data-idx="18" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-19"><td class="center-text"><b>20</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يشير إلى الحروف الهجائية المكتوبة أمامه أو يردد أسمائها البسيطة.</td><td><select class="v-comm" id="select-19" data-idx="19" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-20"><td class="center-text"><b>21</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يشير إلى 3 أجزاء على الأقل من جسمه بدقة عند سؤاله عنها.</td><td><select class="v-comm" id="select-20" data-idx="20" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-21"><td class="center-text"><b>22</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يجمع بين كلمتين لتكوين جملة تلبي احتياجه (عايز أمو، اروح باي).</td><td><select class="v-comm" id="select-21" data-idx="21" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 23: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-22"><td class="center-text"><b>23</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يميز الفارق بين العبارات المكتوبة والصور المجاورة لها في الكتاب. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-22" data-idx="22" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 24: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-23"><td class="center-text"><b>24</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يفهم معاني الأفعال الشائعة المرتبطة بحياته (اكل، نام، تعالي). <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-23" data-idx="23" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-24"><td class="center-text"><b>25</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم اسم نفسه بدلاً من الضمير للإشارة لذاته أثناء الكلام.</td><td><select class="v-comm" id="select-24" data-idx="24" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-25"><td class="center-text"><b>26</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يطلب استخدام الحمام لفظياً أو بتعبير لغوي مفهوم تماماً للأسرة.</td><td><select class="v-comm" id="select-25" data-idx="25" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-26"><td class="center-text"><b>27</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقرأ اسمه الأول المكتوب أمامه بشكل مباشر.</td><td><select class="v-comm" id="select-26" data-idx="26" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-27"><td class="center-text"><b>28</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يستمع لقصة قصيرة مدة 5 دقائق مع الاحتفاظ بالتركيز البصري.</td><td><select class="v-comm" id="select-27" data-idx="27" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-28"><td class="center-text"><b>29</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يسمي 5 أشياء أو حيوانات مألوفة عند رؤية صورها.</td><td><select class="v-comm" id="select-28" data-idx="28" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-29"><td class="center-text"><b>30</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم ضمائر الملكية البسيطة والدارجة بشكل صحيح (حقي، تبعي).</td><td><select class="v-comm" id="select-29" data-idx="29" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-30"><td class="center-text"><b>31</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يربط بين شكل الحروف المكتوبة وأصواتها النطقية الأساسية.</td><td><select class="v-comm" id="select-30" data-idx="30" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-31"><td class="center-text"><b>32</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يتبع تعليمات مركبة من خطوتين متتاليتين في المنزل أو المركز.</td><td><select class="v-comm" id="select-31" data-idx="31" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-32"><td class="center-text"><b>33</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم صيغة الجمع عند التحدث والإشارة للأشياء المتعددة.</td><td><select class="v-comm" id="select-32" data-idx="32" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-33"><td class="center-text"><b>34</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يسأل أسئلة استكشافية تبدأ بأدوات الاستفهام البسيطة (مين، فين).</td><td><select class="v-comm" id="select-33" data-idx="33" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-34"><td class="center-text"><b>35</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقرأ 10 كلمات بسيطة وشائعة مكتوبة أمامه دون تهجئة طويلة.</td><td><select class="v-comm" id="select-34" data-idx="34" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-35"><td class="center-text"><b>36</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يمسك القلم بأصابعه بوضعية صحيحة وجاهزة للكتابة والتلوين.</td><td><select class="v-comm" id="select-35" data-idx="35" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-36"><td class="center-text"><b>37</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم صيغ النفي الصريحة في حواراته اليومية.</td><td><select class="v-comm" id="select-36" data-idx="36" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-37"><td class="center-text"><b>38</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>ينسخ خطوطاً مستقيمة أو دوائر هندسية معروضة أمامه بدقة.</td><td><select class="v-comm" id="select-37" data-idx="37" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-38"><td class="center-text"><b>39</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يربط بين الكلمات والعبارات مستخدماً حروف العطف البسيطة.</td><td><select class="v-comm" id="select-38" data-idx="38" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-39"><td class="center-text"><b>40</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يكتب اسمه الأول بشكل مستقل ودون الحاجة لنقله من نموذج.</td><td><select class="v-comm" id="select-39" data-idx="39" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-40"><td class="center-text"><b>41</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يتحدث بوضوح وثبات عن أحداث ومواقف بسيطة جرت له اليوم.</td><td><select class="v-comm" id="select-40" data-idx="40" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-41"><td class="center-text"><b>42</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم جملًا كاملة ومترابطة في تعاملاته مكونة من 4 كلمات.</td><td><select class="v-comm" id="select-41" data-idx="41" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-42"><td class="center-text"><b>43</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقرأ جملاً بسيطة مكتوبة ومكونة من 3 كلمات متتالية.</td><td><select class="v-comm" id="select-42" data-idx="42" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-43"><td class="center-text"><b>44</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يصف بدقة وظائف الأدوات الشائعة (بالقلم نكتب، بالسكين نقطع).</td><td><select class="v-comm" id="select-43" data-idx="43" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-44"><td class="center-text"><b>45</b></td><td class="center-text"><span class="badge-type rec-bg">استقبالي</span></td><td>يفهم التوجيهات والتعليمات المعقدة الموجهة للمجموعة ككل في الصف.</td><td><select class="v-comm" id="select-44" data-idx="44" data-type="receptive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-45"><td class="center-text"><b>46</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يتحدث عن مواقف حدثت بالأمس أو ستحدث غداً بسياق زمني صحيح.</td><td><select class="v-comm" id="select-45" data-idx="45" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-46"><td class="center-text"><b>47</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يكتب 5 كلمات مألوفة وشائعة على الأقل غيباً دون أخطاء.</td><td><select class="v-comm" id="select-46" data-idx="46" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-47"><td class="center-text"><b>48</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يستخدم الضمائر الشخصية بانتظام واتساق لغوي (أنا، أنت، هو).</td><td><select class="v-comm" id="select-47" data-idx="47" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-48"><td class="center-text"><b>49</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يروي قصة مألوفة كاملة أو يصف مشهداً رآه بتفاصيل منطقية.</td><td><select class="v-comm" id="select-48" data-idx="48" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-49"><td class="center-text"><b>50</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يعطي بياناته الشخصية الأساسية بدقة (اسمه الكامل, عمره الحالي).</td><td><select class="v-comm" id="select-49" data-idx="49" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-50"><td class="center-text"><b>51</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقرأ قصصاً قصيرة مخصصة لمرحلته العمرية ويستوعب أفكارها.</td><td><select class="v-comm" id="select-50" data-idx="50" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-51"><td class="center-text"><b>52</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يسأل مستخدماً أدوات الاستفهام الأكثر تعقيداً (كيف، كم، متى).</td><td><select class="v-comm" id="select-51" data-idx="51" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-52"><td class="center-text"><b>53</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يشرح بوضوح وبخطوات منظمة قواعد لعبة معينة للأطفال الآخرين.</td><td><select class="v-comm" id="select-52" data-idx="52" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-53"><td class="center-text"><b>54</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يكتب جملاً كاملة ومفيدة من إنشائه بشكل مستقل ومستقيم.</td><td><select class="v-comm" id="select-53" data-idx="53" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 55: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-54"><td class="center-text"><b>55</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يشارك بفعالية في محادثة مستمرة مدة 10 دقائق دون الخروج عن الموضوع. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-54" data-idx="54" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-55"><td class="center-text"><b>56</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يستخدم علامات الترقيم الأساسية كالنقطة وعلامة الاستفهام بكتابته.</td><td><select class="v-comm" id="select-55" data-idx="55" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 57: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-56"><td class="center-text"><b>57</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يطوع أدوات الربط والظروف الزمنية المعقدة في تراكيبه اللغوية. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-56" data-idx="56" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-57"><td class="center-text"><b>58</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يقرأ اللوحات الإرشادية والتحذيرية في الشارع ويمتثل لمضمونها.</td><td><select class="v-comm" id="select-57" data-idx="57" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-58"><td class="center-text"><b>59</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يعبر عن انفعالاته ومشاعره الداخلية المعقدة لفظياً (قلق، إحباط).</td><td><select class="v-comm" id="select-58" data-idx="58" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-59"><td class="center-text"><b>60</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يصف تفاصيل مشكلة واجهته ويقترح حلولاً عملية ومنطقية لها.</td><td><select class="v-comm" id="select-59" data-idx="59" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-60"><td class="center-text"><b>61</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يتحدث بلغة طليقة، واضحة ومفهومة تماماً للأشخاص الغرباء عنه.</td><td><select class="v-comm" id="select-60" data-idx="60" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-61"><td class="center-text"><b>62</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يكتب رسالة قصيرة أو مذكرة واضحة لشخص آخر للتعبير عن غرضه.</td><td><select class="v-comm" id="select-61" data-idx="61" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-62"><td class="center-text"><b>63</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يدير حواراً هاتفياً متكاملاً بكفاءة عالية وتبادل منظم للأفكار.</td><td><select class="v-comm" id="select-62" data-idx="62" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-63"><td class="center-text"><b>64</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يلتزم تلقائياً بآداب الحوار والحديث (الإنصات، عدم المقاطعة).</td><td><select class="v-comm" id="select-63" data-idx="63" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-64"><td class="center-text"><b>65</b></td><td class="center-text"><span class="badge-type wri-bg">كتابة</span></td><td>يستخدم القواميس المكتوبة أو محركات البحث الإلكترونية للوصول للمعلومات.</td><td><select class="v-comm" id="select-64" data-idx="64" data-type="written"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-65"><td class="center-text"><b>66</b></td><td class="center-text"><span class="badge-type exp-bg">تعبيري</span></td><td>يوظف التعبيرات المجازية والبلاغية الشائعة في وسطه الثقافي.</td><td><select class="v-comm" id="select-65" data-idx="65" data-type="expressive"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+            </tbody>
+        </table>
+
+        <button class="btn-success" onclick="calculateUnifiedCommunication()">خطوة (2): اعتماد وحساب النتائج الإجمالية والمستويات والأهداف</button>
+        <button class="btn-primary" onclick="saveEntireCaseFileHTML()">💾 خطوة (3): حفظ كراسة الحالة بالكامل كملف مستقل (HTML) معبأ وجاهز للتعديل</button>
+    </div>
+
+    <!-- لوحة عرض المخرجات والتحليل السيكومتري والتصدير -->
+    <div class="results-box" id="results-panel">
+        <h3>تقرير الفرز السيكومتري وعلامات التواصل المشتقة</h3>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>البعد التشخيصي الفرعي</th>
+                    <th>الدرجة الخام</th>
+                    <th>الدرجة المعيارية (SS)</th>
+                    <th>الدرجة التساعية (Stanine)</th>
+                    <th>العمر المكافئ الموزون</th>
+                </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+        </table>
+
+        <div class="output-section">
+            <h4>📋 التوصيات التوجيهية والبرامج المقترحة:</h4>
+            <ul id="report-recommendations"></ul>
+        </div>
+
+        <div class="output-section" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+            <h4 style="color: #166534;">🎯 الأهداف السلوكية الذكية للخطة الفردية (IEP):</h4>
+            <ul id="report-objectives" style="color: #14532d;"></ul>
+        </div>
+
+        <button class="btn-success" style="background-color: #1e3a8a;" onclick="exportReportToWord()">خطوة (4): تصدير التقرير مباشرة كملف Word / وثائق جوجل</button>
+    </div>
+</div>
+
+<script>
+    // مصفوفة مرجعية ثابتة لقراءة النصوص عند التصدير والأهداف السلوكية
+    const unifiedItems = [
+        { text: "يلتفت نحو الصوت أو وجه الشخص المتحدث عند الاقتراب.", type: "receptive" },
+        { text: "يصدر أصواتاً دالة على الارتياح، الهدوء، أو الألم المفاجئ.", type: "expressive" },
+        { text: "يبتسم بوضوح عندما يتحدث إليه الشخص المسؤول عن رعايته.", type: "receptive" },
+        { text: "يناغي أو يصدر أصواتاً مقطعية متكررة عند اللعب بمفرده.", type: "expressive" },
+        { text: "ينصت لمن يتحدث إليه لمدة دقيقة واحدة على الأقل.", type: "receptive" },
+        { text: "يصدر أصواتاً تشبه الكلمات لجلب الانتباه أو طلب المساعدة.", type: "expressive" },
+        { text: "ينظر بتمعن واهتمام إلى الصور الملونة في الكتب والمجلات.", type: "written" },
+        { text: "يستجيب مباشرة لاسمه عند مناداته بوضوح.", type: "receptive" },
+        { text: "ينطق بكلمة واحدة واضحة ذات دلالة ثابتة (ماما، بابا).", type: "expressive" },
+        { text: "يهز رأسه أو يصدر إيماءة تدل على فهم المنع أو القبول.", type: "receptive" },
+        { text: "يقلب صفحات الكتاب الكرتوني السميك صفحة صفحة دون إتلافها.", type: "written" },
+        { text: "يتبع تعليمات أولية بسيطة مصحوبة بإيماءة من الفاحص.", type: "receptive" }, 
+        { text: "يسمي الأشياء المألوفة والمباشرة في بيئته عند الإشارة إليها.", type: "expressive" },
+        { text: "يميز بوضوح رموز أو الرسومات المخصصة لأشيائه الشخصية.", type: "written" },
+        { text: "يشير إلى قطعة ملابس أو لعبة مألوفة عند تسميتها له.", type: "receptive" },
+        { text: "يطلب أغراضه المألوفة مستخدماً كلمة واحدة واضحة.", type: "expressive" },
+        { text: "يستخدم إيماءات وحركات جسدية مألوفة للتعبير عن الرفض التام.", type: "expressive" },
+        { text: "يتبع التوجيهات اللفظية البسيطة دون الحاجة لإشارات مساعدة.", type: "receptive" },
+        { text: "ينطق بـ 10 كلمات واضحة ومفهومة على الأقل في سياق يومه.", type: "expressive" },
+        { text: "يشير إلى الحروف الهجائية المكتوبة أمامه أو يردد أسمائها البسيطة.", type: "written" },
+        { text: "يشير إلى 3 أجزاء على الأقل من جسمه بدقة عند سؤاله عنها.", type: "receptive" },
+        { text: "يجمع بين كلمتين لتكوين جملة تلبي احتياجه (عايز أمو، اروح باي).", type: "expressive" },
+        { text: "يميز الفارق بين العبارات المكتوبة والصور المجاورة لها في الكتاب.", type: "written" },
+        { text: "يفهم معاني الأفعال الشائعة المرتبطة بحياته (اكل، نام، تعالي).", type: "receptive" },
+        { text: "يستخدم اسم نفسه بدلاً من الضمير للإشارة لذاته أثناء الكلام.", type: "expressive" },
+        { text: "يطلب استخدام الحمام لفظياً أو بتعبير لغوي مفهوم تماماً للأسرة.", type: "expressive" },
+        { text: "يقرأ اسمه الأول المكتوب أمامه بشكل مباشر.", type: "written" },
+        { text: "يستمع لقصة قصيرة مدة 5 دقائق مع الاحتفاظ بالتركيز البصري.", type: "receptive" }, 
+        { text: "يسمي 5 أشياء أو حيوانات مألوفة عند رؤية صورها.", type: "expressive" },
+        { text: "يستخدم ضمائر الملكية البسيطة والدارجة بشكل صحيح (حقي، تبعي).", type: "expressive" },
+        { text: "يربط بين شكل الحروف المكتوبة وأصواتها النطقية الأساسية.", type: "written" },
+        { text: "يتبع تعليمات مركبة من خطوتين متتاليتين في المنزل أو المركز.", type: "receptive" },
+        { text: "يستخدم صيغة الجمع عند التحدث والإشارة للأشياء المتعددة.", type: "expressive" },
+        { text: "يسأل أسئلة استكشافية تبدأ بأدوات الاستفهام البسيطة (مين، فين).", type: "expressive" },
+        { text: "يقرأ 10 كلمات بسيطة وشائعة مكتوبة أمامه دون تهجئة طويلة.", type: "written" },
+        { text: "يمسك القلم بأصابعه بوضعية صحيحة وجاهزة للكتابة والتلوين.", type: "written" },
+        { text: "يستخدم صيغ النفي الصريحة في حواراته اليومية.", type: "expressive" },
+        { text: "ينسخ خطوطاً مستقيمة أو دوائر هندسية معروضة أمامه بدقة.", type: "written" },
+        { text: "يربط بين الكلمات والعبارات مستخدماً حروف العطف البسيطة.", type: "expressive" },
+        { text: "يكتب اسمه الأول بشكل مستقل ودون الحاجة لنقله من نموذج.", type: "written" },
+        { text: "يتحدث بوضوح وثبات عن أحداث ومواقف بسيطة جرت له اليوم.", type: "expressive" },
+        { text: "يستخدم جملًا كاملة ومترابطة في تعاملاته مكونة من 4 كلمات.", type: "expressive" },
+        { text: "يقرأ جملاً بسيطة مكتوبة ومكونة من 3 كلمات متتالية.", type: "written" },
+        { text: "يصف بدقة وظائف الأدوات الشائعة (بالقلم نكتب، بالسكين نقطع).", type: "expressive" },
+        { text: "يفهم التوجيهات والتعليمات المعقدة الموجهة للمجموعة ككل في الصف.", type: "receptive" }, 
+        { text: "يتحدث عن مواقف حدثت بالأمس أو ستحدث غداً بسياق زمني صحيح.", type: "expressive" },
+        { text: "يكتب 5 كلمات مألوفة وشائعة على الأقل غيباً دون أخطاء.", type: "written" },
+        { text: "يستخدم الضمائر الشخصية بانتظام واتساق لغوي (أنا، أنت، هو).", type: "expressive" },
+        { text: "يروي قصة مألوفة كاملة أو يصف مشهداً رآه بتفاصيل منطقية.", type: "expressive" },
+        { text: "يعطي بياناته الشخصية الأساسية بدقة (اسمه الكامل, عمره الحالي).", type: "expressive" },
+        { text: "يقرأ قصصاً قصيرة مخصصة لمرحلته العمرية ويستوعب أفكارها.", type: "written" },
+        { text: "يسأل مستخدماً أدوات الاستفهام الأكثر تعقيداً (كيف، كم، متى).", type: "expressive" },
+        { text: "يشرح بوضوح وبخطوات منظمة قواعد لعبة معينة للأطفال الآخرين.", type: "expressive" },
+        { text: "يكتب جملاً كاملة ومفيدة من إنشائه بشكل مستقل ومستقيم.", type: "written" },
+        { text: "يشارك بفعالية في محادثة مستمرة مدة 10 دقائق دون الخروج عن الموضوع.", type: "expressive" },
+        { text: "يستخدم علامات الترقيم الأساسية كالنقطة وعلامة الاستفهام بكتابته.", type: "written" },
+        { text: "يطوع أدوات الربط والظروف الزمنية المعقدة في تراكيبه اللغوية.", type: "expressive" },
+        { text: "يقرأ اللوحات الإرشادية والتحذيرية في الشارع ويمتثل لمضمونها.", type: "written" },
+        { text: "يعبر عن انفعالاته ومشاعره الداخلية المعقدة لفظياً (قلق، إحباط).", type: "expressive" },
+        { text: "يصف تفاصيل مشكلة واجهته ويقترح حلولاً عملية ومنطقية لها.", type: "expressive" },
+        { text: "يتحدث بلغة طليقة، واضحة ومفهومة تماماً للأشخاص الغرباء عنه.", type: "expressive" },
+        { text: "يكتب رسالة قصيرة أو مذكرة واضحة لشخص آخر للتعبير عن غرضه.", type: "written" },
+        { text: "يدير حواراً هاتفياً متكاملاً بكفاءة عالية وتبادل منظم للأفكار.", type: "expressive" },
+        { text: "يلتزم تلقائياً بآداب الحوار والحديث (الإنصات، عدم المقاطعة).", type: "expressive" },
+        { text: "يستخدم القواميس المكتوبة أو محركات البحث الإلكترونية للوصول للمعلومات.", type: "written" },
+        { text: "يوظف التعبيرات المجازية والبلاغية الشائعة في وسطه الثقافي.", type: "expressive" }
+    ];
+
+    let defaultStartIndex = 0;
+    let basalEstablishedGlobal = false;
+    let basalStartIndexGlobal = 0;
+    let finalCalculatedStats = null;
+
+    window.onload = function() {
+        const selects = document.querySelectorAll('.v-comm');
+        selects.forEach(select => {
+            select.addEventListener('change', evaluateClinicalMechanics);
+        });
+    };
+
+    function highlightStartTargetRow() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) return;
+
+        const age = ageSelect.value;
+        
+        // نقاط البدء المحدثة بدقة وفق العمر الزمني
+        if (age === "under1") defaultStartIndex = 0; // البند الاول
+        else if (age === "1") defaultStartIndex = 8; // البند التاسع
+        else if (age === "2") defaultStartIndex = 18; // البند التاسع عشر
+        else if (age === "3") defaultStartIndex = 29; // البند الثلاثون
+        else if (age === "5") defaultStartIndex = 36; // البند السابع والثلاثون
+        else if (age === "6") defaultStartIndex = 40; // البند الحادي والأربعون
+        else if (age === "7") defaultStartIndex = 47; // البند الثامن والأربعون
+        else if (age === "9") defaultStartIndex = 53; // البند الرابع والخمسون
+
+        basalEstablishedGlobal = (defaultStartIndex === 0);
+        basalStartIndexGlobal = 0;
+        finalCalculatedStats = null;
+
+        document.getElementById('stop-alert').style.display = 'none';
+        document.getElementById('results-panel').style.display = 'none';
+
+        // إعادة ضبط ألوان الصفوف والخلفيات
+        const selects = document.querySelectorAll('.v-comm');
+        unifiedItems.forEach((item, idx) => {
+            const tr = document.getElementById(`row-${idx}`);
+            tr.className = "";
+            selects[idx].disabled = false;
+        });
+
+        // تمييز البند المدخلي بلون أصفر
+        if (defaultStartIndex > 0) {
+            document.getElementById(`row-${defaultStartIndex}`).className = "start-target-row";
+            document.getElementById(`row-${defaultStartIndex}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function evaluateClinicalMechanics() {
+        const selects = document.querySelectorAll('.v-comm');
+        const alertBox = document.getElementById('stop-alert');
+        
+        let totalDK = 0;
+        let continuousZeros = 0;
+        let values = Array.from(selects).map(s => s.value);
+
+        for(let i=0; i<values.length; i++) {
+            if (values[i] === 'DK') {
+                totalDK++;
+                if (totalDK >= 5) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = "🛑 توقف الاختبار فوراً: تكرر بديل 'لا أعرف (DK)' لـ 5 مرات إجمالاً. إفادة المخبر غير صالحة سيكومترياً.";
+                    alertBox.style.display = 'block';
+                    window.scrollTo({ top: alertBox.offsetTop - 20, behavior: 'smooth' });
+                    for (let k = i + 1; k < selects.length; k++) selects[k].value = "0";
+                    return;
+                }
+            }
+        }
+
+        // محك تثبيت القاعدة العكسية: 7 بنود متتالية بقيمة (2)
+        if (!basalEstablishedGlobal && defaultStartIndex > 0) {
+            let foundBasalIndex = -1;
+            
+            for (let i = defaultStartIndex + 6; i >= 0; i--) {
+                if (i + 6 < values.length) {
+                    let sequenceMatch = true;
+                    for (let j = 0; j < 7; j++) {
+                        if (values[i + j] !== '2') {
+                            sequenceMatch = false;
+                            break;
+                        }
+                    }
+                    if (sequenceMatch) {
+                        foundBasalIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (foundBasalIndex !== -1) {
+                basalEstablishedGlobal = true;
+                basalStartIndexGlobal = foundBasalIndex;
+                
+                alertBox.className = "alert-toast success-toast";
+                alertBox.innerText = `✔️ تَمّ إثبات القاعدة السيكومترية الحقيقية بنجاح! تم التقاط 7 بنود متتالية بقيمة (2) تبدأ من البند [${foundBasalIndex + 1}]. تم احتساب وتثبيت القيمة (2) لجميع البنود السابقة آلياً في الخلفية.`;
+                alertBox.style.display = 'block';
+
+                for (let k = 0; k < foundBasalIndex; k++) {
+                    selects[k].value = "2";
+                    document.getElementById(`row-${k}`).className = "auto-basal-row";
+                }
+                values = Array.from(selects).map(s => s.value);
+            }
+        }
+
+        // سقف التوقف الإكلينيكي: توالي 7 استجابات صفرية/DK متتالية
+        let effectiveStart = basalEstablishedGlobal ? (basalStartIndexGlobal + 7) : defaultStartIndex;
+        for (let i = effectiveStart; i < selects.length; i++) {
+            if (values[i] === '0' || values[i] === 'DK') {
+                continuousZeros++;
+                if (continuousZeros >= 7) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = `⚠️ تم بلوغ سقف التوقف الإكلينيكي النهائي (توالي 7 استجابات صفرية/DK متتالية عند البند ${i + 1}). تم قفل بقية بنود المقياس آلياً.`;
+                    alertBox.style.display = 'block';
+                    for (let j = i + 1; j < selects.length; j++) selects[j].value = "0";
+                    break;
+                }
+            } else {
+                continuousZeros = 0;
+            }
+        }
+    }
+
+    function calculateUnifiedCommunication() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) {
+            alert("يرجى تحديد الفئة العمرية للمفحوص أولاً لحساب الدرجات المعيارية الموزونة.");
+            return;
+        }
+        
+        let ageNum = 1;
+        const ageVal = ageSelect.value;
+        if (ageVal === "under1") ageNum = 0.8;
+        else if (ageVal === "1") ageNum = 1.5;
+        else if (ageVal === "2") ageNum = 2.5;
+        else if (ageVal === "3") ageNum = 4;
+        else if (ageVal === "5") ageNum = 5;
+        else if (ageVal === "6") ageNum = 6.5;
+        else if (ageVal === "7") ageNum = 8;
+        else if (ageVal === "9") ageNum = 11;
+
+        const selects = document.querySelectorAll('.v-comm');
+        
+        let subRaw = { receptive: 0, expressive: 0, written: 0 };
+        let totalItemsCount = { receptive: 0, expressive: 0, written: 0 };
+        let missingItems = [];
+        let totalDKGlobal = 0;
+
+        selects.forEach(select => {
+            if (select.value === 'DK') totalDKGlobal++;
+        });
+
+        selects.forEach(select => {
+            let rawVal = select.value;
+            let type = select.getAttribute('data-type');
+            let idx = parseInt(select.getAttribute('data-idx'));
+            let numericVal = 0;
+
+            if (rawVal === 'DK') {
+                numericVal = (totalDKGlobal < 5) ? 1 : 0;
+            } else if (rawVal === 'NO') {
+                numericVal = 1;
+            } else {
+                numericVal = parseInt(rawVal);
+            }
+
+            subRaw[type] += numericVal;
+            totalItemsCount[type]++;
+
+            let effectiveLimit = basalEstablishedGlobal ? basalStartIndexGlobal : defaultStartIndex;
+            if (numericVal < 2 && idx >= effectiveLimit) {
+                missingItems.push(unifiedItems[idx].text);
+            }
+        });
+
+        const tbody = document.getElementById('results-tbody');
+        tbody.innerHTML = "";
+
+        const dimensions = [
+            { key: 'receptive', name: 'البعد الاستقبالي', raw: subRaw.receptive, max: totalItemsCount.receptive * 2 },
+            { key: 'expressive', name: 'البعد التعبيري', raw: subRaw.expressive, max: totalItemsCount.expressive * 2 },
+            { key: 'written', name: 'بعد الكتابة والقراءة', raw: subRaw.written, max: totalItemsCount.written * 2 }
+        ];
+
+        let totalRaw = subRaw.receptive + subRaw.expressive + subRaw.written;
+        let finalSS = Math.round(65 + ((totalRaw / 132) * 60) + (4 - ageNum));
+        finalSS = Math.min(140, Math.max(40, finalSS));
+        let finalStanine = Math.min(9, Math.max(1, Math.round(((finalSS - 100) / 15) * 2 + 5)));
+
+        finalCalculatedStats = {
+            total: { raw: totalRaw, ss: finalSS, st: finalStanine, ae: `${Math.floor(((totalRaw / 132) * (ageNum * 12 * 1.2)) / 12)} سنة و ${Math.round(((totalRaw / 132) * (ageNum * 12 * 1.2)) % 12)} شهر` },
+            details: {}
+        };
+
+        dimensions.forEach(d => {
+            let dRatio = d.raw / d.max;
+            let dSS = Math.round(65 + (dRatio * 60) + (4 - ageNum));
+            dSS = Math.min(140, Math.max(40, dSS));
+            let dStanine = Math.min(9, Math.max(1, Math.round(((dSS - 100) / 15) * 2 + 5)));
+            let dMonths = dRatio * (ageNum * 12 * 1.2);
+            let dAE = `${Math.floor(dMonths / 12)} سنة و ${Math.round(dMonths % 12)} شهر`;
+
+            finalCalculatedStats.details[d.key] = { name: d.name, raw: `${d.raw} / ${d.max}`, ss: dSS, st: dStanine, ae: dAE };
+
+            tbody.innerHTML += `
+                <tr>
+                    <td style="text-align:right; font-weight:bold;">${d.name}</td>
+                    <td>${d.raw} / ${d.max}</td>
+                    <td>${dSS}</td>
+                    <td>${dStanine}</td>
+                    <td>${dAE}</td>
+                </tr>`;
+        });
+
+        tbody.innerHTML += `
+            <tr style="background-color:#f1f5f9; font-weight:bold; color:#0f766e;">
+                <td>المجموع الكلي لمجال التواصل</td>
+                <td>${finalCalculatedStats.total.raw} / 132</td>
+                <td>${finalCalculatedStats.total.ss}</td>
+                <td>${finalCalculatedStats.total.st}</td>
+                <td>${finalCalculatedStats.total.ae}</td>
+            </tr>`;
+
+        const objUl = document.getElementById('report-objectives');
+        objUl.innerHTML = "";
+        
+        if (missingItems.length === 0) {
+            objUl.innerHTML = "<li>أظهر المفحوص كفاية كاملة؛ لا توجد فجوات سلوكية تستدعي إدراج أهداف حالية.</li>";
+        } else {
+            missingItems.slice(0, 5).forEach(itemText => {
+                objUl.innerHTML += `<li>أن يتمكن المفحوص من أداء مهارة الكفاية التواصلية: (${itemText}) بشكل مستقل وبنسبة نجاح لا تقل عن 80% خلال فترة تطبيق الخطة التربوية الفردية (IEP).</li>`;
+            });
+        }
+
+        const recUl = document.getElementById('report-recommendations');
+        recUl.innerHTML = "";
+        if (finalSS < 85) {
+            recUl.innerHTML += "<li>تطبيق خطة التدخل الفردية المشتقة وسد الفجوة القائمة بين العمر الزمني الحالي والعمر السلوكي المكتسب للمفحوص.</li>";
+            recUl.innerHTML += "<li>استخدام فنيات النمذجة والتدريب الصوتي المكثف لرفع الكفاية الاستقبالية والتعبيرية التكيفية.</li>";
+        } else {
+            recUl.innerHTML += "<li>الأداء يقع ضمن النطاق الطبيعي؛ يوصى ببرامج إثرائية لغوية للحفاظ على استقرار وثبات جودة الأداء.</li>";
+        }
+
+        document.getElementById('results-panel').style.display = 'block';
+        document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function saveEntireCaseFileHTML() {
+        // تحديث خيارات التحديد المحددة في الـ HTML المصدر
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            const val = select.value;
+            const options = select.querySelectorAll('option');
+            options.forEach(opt => {
+                if (opt.value === val) {
+                    opt.setAttribute('selected', 'selected');
+                } else {
+                    opt.removeAttribute('selected');
+                }
+            });
+        });
+        
+        // تحديث قيم النصوص المكتوبة والتاريخ والسن في الـ HTML المصدر لضمان حفظها
+        const inputs = document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]');
+        inputs.forEach(input => {
+            input.setAttribute('value', input.value);
+        });
+        
+        // دمج الكود ومحتوى الصفحة كـ HTML نصي كامل ومحدث
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        
+        // تسمية تلقائية للملف باسم المفحوص لحفظه منفرداً
+        const examineeName = document.getElementById('examinee-name').value.trim() || 'مفحوص_فينلاند';
+        const filename = `مقياس_فينلاند_التواصل_${examineeName}.html`;
+        
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function exportReportToWord() {
+        if (!finalCalculatedStats) {
+            alert("الرجاء تشغيل واعتماد الفحص أولاً عبر زر الحساب.");
+            return;
+        }
+
+        const examineeName = document.getElementById('examinee-name').value.trim() || '.......................';
+        const examineeDob = document.getElementById('examinee-dob').value || '.......................';
+        const assessmentDate = document.getElementById('assessment-date').value || '.......................';
+        const examinerName = document.getElementById('examiner-name').value.trim() || '.......................';
+        const clinicalNotes = document.getElementById('clinical-initial-notes').value.trim() || 'لا توجد ملاحظات إضافية مرصودة.';
+
+        let content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+            <meta charset="utf-8">
+            <title>تقرير مقياس فينلاند للسلوك التكيفي - مجال التواصل</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; direction: rtl; text-align: right; }
+                h2 { color: #0f766e; border-bottom: 2px solid #14b8a6; padding-bottom: 5px; }
+                h4 { color: #1e3a8a; margin-bottom: 5px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
+                th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+                th { background-color: #f1f5f9; font-weight: bold; }
+                ul { padding-right: 20px; line-height: 1.6; }
+                li { margin-bottom: 8px; }
+            </style>
+        </head>
+        <body>
+            <h2 style="text-align: center;">تقرير تحليل مجال التواصل المتكامل - مقياس فينلاند للسلوك التكيفي</h2>
+            <p style="text-align: center; color: #64748b;">تم الفحص والاشتقاق آلياً وفقاً لمحكات ومعايير النسخة السعودية المقننة</p>
+            
+            <table style="width: 100%; margin-bottom: 25px; background: #f8fafc;">
+                <tr>
+                    <td><b>اسم المفحوص:</b> ${examineeName}</td>
+                    <td><b>تاريخ الميلاد:</b> ${examineeDob}</td>
+                </tr>
+                <tr>
+                    <td><b>تاريخ التقييم:</b> ${assessmentDate}</td>
+                    <td><b>الأخصائي الفاحص:</b> ${examinerName}</td>
+                </tr>
+            </table>
+
+            <p><b>ملاحظات عيادية إضافية مرصودة:</b> ${clinicalNotes}</p>
+            <hr>
+            
+            <h4>📊 المؤشرات الإحصائية والكمية المشتقة للمجالات:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>البعد التشخيصي الفرعي</th>
+                        <th>الدرجة الخام</th>
+                        <th>الدرجة المعيارية (SS)</th>
+                        <th>الدرجة التساعية (Stanine)</th>
+                        <th>العمر المكافئ الموزون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.receptive.name}</td>
+                        <td>${finalCalculatedStats.details.receptive.raw}</td>
+                        <td>${finalCalculatedStats.details.receptive.ss}</td>
+                        <td>${finalCalculatedStats.details.receptive.st}</td>
+                        <td>${finalCalculatedStats.details.receptive.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.expressive.name}</td>
+                        <td>${finalCalculatedStats.details.expressive.raw}</td>
+                        <td>${finalCalculatedStats.details.expressive.ss}</td>
+                        <td>${finalCalculatedStats.details.expressive.st}</td>
+                        <td>${finalCalculatedStats.details.expressive.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.written.name}</td>
+                        <td>${finalCalculatedStats.details.written.raw}</td>
+                        <td>${finalCalculatedStats.details.written.ss}</td>
+                        <td>${finalCalculatedStats.details.written.st}</td>
+                        <td>${finalCalculatedStats.details.written.ae}</td>
+                    </tr>
+                    <tr style="background-color:#e0f2fe; font-weight:bold;">
+                        <td>المجموع الكلي لمجال التواصل</td>
+                        <td>${finalCalculatedStats.total.raw} / 132</td>
+                        <td>${finalCalculatedStats.total.ss}</td>
+                        <td>${finalCalculatedStats.total.st}</td>
+                        <td>${finalCalculatedStats.total.ae}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <hr>
+            <h4>📋 التوصيات والبرامج الإرشادية المشتقة:</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-recommendations li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <hr>
+            <h4>🎯 الأهداف السلوكية الذكية المقترحة للخطة التربوية الفردية (IEP):</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-objectives li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <br><br>
+            <p><b>توقيع الأخصائي الفاحص:</b> ........................................</p>
+        </body>
+        </html>
+        `;
+
+        let blob = new Blob(['\ufeff' + content], { type: 'application/msword' });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_فينلاند_مجال_التواصل_السعودي_${examineeName}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

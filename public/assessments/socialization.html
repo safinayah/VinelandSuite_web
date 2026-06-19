@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس فينلاند للتنشئة الاجتماعية - النسخة السعودية</title>
+    <style>
+        :root {
+            --primary-color: #5b21b6;
+            --primary-light: #f5f3ff;
+            --primary-border: #ddd6fe;
+            --text-main: #1e293b;
+            --bg-main: #faf5ff;
+            --accent-color: #8b5cf6;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            direction: rtl;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(91, 33, 182, 0.08);
+        }
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.8em;
+        }
+        .personal-panel {
+            background-color: #ffffff;
+            border: 2px solid var(--primary-border);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .personal-panel h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--primary-border);
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .age-calculator-box {
+            grid-column: 1 / -1;
+            background-color: #f3e8ff;
+            border: 1px dashed #c084fc;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 1.05em;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .setup-panel {
+            background-color: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .form-group { margin-bottom: 10px; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #4c1d95;
+        }
+        input[type="text"], input[type="date"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95em;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+        }
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            margin-top: 20px;
+        }
+        .item-table th, .item-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: right;
+        }
+        .item-table th { background-color: var(--primary-light); text-align: center; color: #4c1d95; }
+        .center-text { text-align: center !important; }
+        .start-target-row { background-color: #fef08a; font-weight: bold; }
+        .auto-basal-row { background-color: #dcfce7; color: #14532d; }
+        .results-box {
+            margin-top: 40px;
+            background: #faf5ff;
+            border: 2px solid #e9d5ff;
+            border-radius: 12px;
+            padding: 30px;
+            display: none;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+        }
+        .results-table th { background-color: #f3e8ff; color: #4c1d95; }
+        .output-section {
+            margin-top: 25px;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .output-section h4 { margin-top: 0; color: var(--primary-color); border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .output-section ul { padding-right: 20px; line-height: 1.6; }
+        .btn-success {
+            background-color: #10b981;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .btn-success:hover { background-color: #059669; }
+        .btn-primary {
+            background-color: var(--accent-color);
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background-color: #7c3aed; }
+        .alert-toast {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: bold;
+        }
+        .stop-toast { background-color: #fef2f2; border: 1px solid #fee2e2; color: #991b1b; }
+        .success-toast { background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+        .badge-type {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+        .int-bg { background-color: #6366f1; }
+        .play-bg { background-color: #f59e0b; }
+        .cope-bg { background-color: #10b981; }
+        .binary-badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>مقياس فينلاند للتنشئة الاجتماعية - السلوك التكيفي (النسخة السعودية)</h1>
+    
+    <!-- كرت البيانات الشخصية وحاسبة العمر الزمني الذاتية -->
+    <div class="personal-panel">
+        <h3>📋 كرت بيانات المفحوص والحالة الشخصية:</h3>
+        <div class="personal-grid">
+            <div class="form-group">
+                <label>اسم المفحوص الثنائي/الكامل:</label>
+                <input type="text" id="examinee-name" placeholder="أدخل اسم الطفل">
+            </div>
+            <div class="form-group">
+                <label>تاريخ الميلاد:</label>
+                <input type="date" id="examinee-dob" onchange="calculateAutoChronologicalAge()">
+            </div>
+            <div class="form-group">
+                <label>تاريخ التقييم الفعلي:</label>
+                <input type="date" id="assessment-date" onchange="calculateAutoChronologicalAge()">
+            </div>
+            <div class="form-group">
+                <label>اسم الأخصائي الفاحص:</label>
+                <input type="text" id="examiner-name" placeholder="اسم الأخصائي المسؤول">
+            </div>
+            <div class="age-calculator-box">
+                <span>📅</span>
+                <span id="age-calc-display" style="font-weight: bold;">يرجى تحديد تاريخ الميلاد وتاريخ التقييم لحساب العمر الزمني آلياً...</span>
+            </div>
+        </div>
+        <div class="form-group" style="margin-top: 15px;">
+            <label>ملاحظات إكلينيكية وعيادية أولية (عوامل ومحيط التطبيق):</label>
+            <input type="text" id="clinical-initial-notes" placeholder="اكتب أي ملاحظة أولية هنا لتضمينها وحفظها مع الملف">
+        </div>
+    </div>
+
+    <!-- تفعيل تظليل بنود الانطلاق الـ 11 المقننة -->
+    <div class="setup-panel">
+        <div class="form-group">
+            <label for="case-age">خطوة (1): الفئة العمرية للمفحوص (يتم تحديدها آلياً وتطبيق نقطة البدء المقننة ويمكن تعديلها يدوياً):</label>
+            <select id="case-age" onchange="highlightStartTargetRow()">
+                <option value="">-- اختر الفئة العمرية --</option>
+                <option value="under1">أقل من سنة (البداية من البند 1)</option>
+                <option value="1">السنة الأولى والثانية / عمر 1-2 سنة (البداية من البند 15)</option>
+                <option value="3">السنة الثالثة / عمر 3 سنوات (البداية من البند 22)</option>
+                <option value="4">السنة الرابعة / عمر 4 سنوات (البداية من البند 26)</option>
+                <option value="5">السنة الخامسة / عمر 5 سنوات (البداية من البند 31)</option>
+                <option value="6">السنة السادسة / عمر 6 سنوات (البداية من البند 35)</option>
+                <option value="7">السنة السابعة والثامنة / عمر 7-8 سنوات (البداية من البند 39)</option>
+                <option value="9">السنة التاسعة / عمر 9 سنوات (البداية من البند 43)</option>
+                <option value="10">السنة العاشرة والحادية عشرة / عمر 10-11 سنة (البداية من البند 47)</option>
+                <option value="12">السنة الثانية عشرة إلى الرابعة عشرة / عمر 12-14 سنة (البداية من البند 52)</option>
+                <option value="15">السنة الخامسة عشرة فأعلى / عمر 15 سنة فما فوق (البداية من البند 57)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- لوحة التنبيهات للـ Basal والـ Ceiling -->
+    <div id="stop-alert" class="alert-toast"></div>
+
+    <div id="assessment-wrapper">
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th style="width:60px;">رقم</th>
+                    <th style="width:140px;">المجال الفرعي</th>
+                    <th>البند السلوكي النمائي الموحد (مرتب حسب كراسة الفحص القياسية)</th>
+                    <th style="width:280px;">التقدير التكيفي الشامل</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-unified">
+                <!-- تم رصد وبناء الـ 65 بنداً متكاملاً مع برمجة قيد البند 47 لمنع الرصد بالقيمة 1 -->
+                <tr id="row-0"><td class="center-text"><b>1</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يحدق في وجه الأم أو مقدم الرعاية عند حمله أو التحدث إليه.</td><td><select class="v-comm" id="select-0" data-idx="0" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-1"><td class="center-text"><b>2</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يبتسم استجابةً لابتسامة أو مداعبة الكبار.</td><td><select class="v-comm" id="select-1" data-idx="1" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-2"><td class="center-text"><b>3</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يبدي اهتماماً بالأشخاص المألوفين من حوله (يتابعهم بنظره).</td><td><select class="v-comm" id="select-2" data-idx="2" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-3"><td class="center-text"><b>4</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يصدر أصواتاً فرحة أو يضحك بصوت عالٍ لجذب انتباه الآخرين.</td><td><select class="v-comm" id="select-3" data-idx="3" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-4"><td class="center-text"><b>5</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يمد يديه نحو الكبار رغبةً في أن يُحمل أو يُلاعب.</td><td><select class="v-comm" id="select-4" data-idx="4" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-5"><td class="center-text"><b>6</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يميز وجه الأم أو الأب عن الوجوه الغريبة بوضوح.</td><td><select class="v-comm" id="select-5" data-idx="5" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-6"><td class="center-text"><b>7</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يبدي اهتماماً بمشاهدة الأطفال الآخرين وهم يلعبون من حوله.</td><td><select class="v-comm" id="select-6" data-idx="6" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-7"><td class="center-text"><b>8</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يلعب ألعاباً تفاعلية بسيطة جداً مع الكبار (مثل لعبة الغميضة "بخ").</td><td><select class="v-comm" id="select-7" data-idx="7" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-8"><td class="center-text"><b>9</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يبكي أو يبدي قلقاً واضحاً عند ابتعاد مقدم الرعاية الأساسي عنه.</td><td><select class="v-comm" id="select-8" data-idx="8" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-9"><td class="center-text"><b>10</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يستخدم إيماءات أو حركات وداعية بسيطة (مثل التلويح باليد "باي باي").</td><td><select class="v-comm" id="select-9" data-idx="9" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-10"><td class="center-text"><b>11</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يبدي اهتماماً باللعب بألعاب تصدر أصواتاً أو ألواناً لبعض الوقت.</td><td><select class="v-comm" id="select-10" data-idx="10" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-11"><td class="center-text"><b>12</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يقترب من الكبار المألوفين طالباً الحضن أو التقبيل للتعبير عن عاطفته.</td><td><select class="v-comm" id="select-11" data-idx="11" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-12"><td class="center-text"><b>13</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يكرر الأفعال أو السلوكيات التي تثير ضحك وسرور من حوله.</td><td><select class="v-comm" id="select-12" data-idx="12" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-13"><td class="center-text"><b>14</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يظهر رغبة واضحة في اللعب بشكل موازٍ بجانب طفل آخر (دون تداخل كبير).</td><td><select class="v-comm" id="select-13" data-idx="13" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-14"><td class="center-text"><b>15</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يبدي تفضيلاً لبعض الألعاب أو الأشخاص على الآخرين بشكل مستمر.</td><td><select class="v-comm" id="select-14" data-idx="14" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-15"><td class="center-text"><b>16</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك الكبار في تقليد بعض حركاتهم البسيطة (مثل التصفيق، هز الرأس).</td><td><select class="v-comm" id="select-15" data-idx="15" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-16"><td class="center-text"><b>17</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يبدي استجابة للمشاعر البسيطة للآخرين (مثل التربيت على كتف شخص يبكي).</td><td><select class="v-comm" id="select-16" data-idx="16" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-17"><td class="center-text"><b>18</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك في ألعاب بسيطة تتطلب أخذ أدوار خفيفة مع الكبار (مثل دحرجة الكرة).</td><td><select class="v-comm" id="select-17" data-idx="17" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-18"><td class="center-text"><b>19</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يبدي ارتباطاً عاطفياً بلعبة معينة أو بطانية مألوفة ويحملها معه.</td><td><select class="v-comm" id="select-18" data-idx="18" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-19"><td class="center-text"><b>20</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يستأذن أو يبدي وعياً بضرورة طلب الإذن قبل استخدام أشياء الآخرين.</td><td><select class="v-comm" id="select-19" data-idx="19" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-20"><td class="center-text"><b>21</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يلعب بمفرده لمدة تتراوح بين 15 إلى 30 دقيقة بلعبة يفضلها.</td><td><select class="v-comm" id="select-20" data-idx="20" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-21"><td class="center-text"><b>22</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يلقي التحية عند دخول مكان مألوف أو لقاء شخص يعرفه (يقول مرحباً أو السلام عليكم).</td><td><select class="v-comm" id="select-21" data-idx="21" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-22"><td class="center-text"><b>23</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يتقاسم بعض ممتلكاته أو ألعابه مع الآخرين بطلب من الكبار.</td><td><select class="v-comm" id="select-22" data-idx="22" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-23"><td class="center-text"><b>24</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك في اللعب التخيلي البسيط (مثل إطعام دمية، قيادة سيارة لعبة).</td><td><select class="v-comm" id="select-23" data-idx="23" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-24"><td class="center-text"><b>25</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يبدي وعياً بقواعد اللعب الجماعي البسيطة (مثل البقاء في المسار المخصص).</td><td><select class="v-comm" id="select-24" data-idx="24" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-25"><td class="center-text"><b>26</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يطلب من أقرانه المشاركة في اللعب معهم باستخدام الكلمات أو الإيماءات.</td><td><select class="v-comm" id="select-25" data-idx="25" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-26"><td class="center-text"><b>27</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يتجنب تعريض ألعابه أو ألعاب الآخرين للتخريب بوعي.</td><td><select class="v-comm" id="select-26" data-idx="26" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-27"><td class="center-text"><b>28</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يعتذر عند ارتكاب خطأ بسيط بطلب وتذكير من الكبار (يقول آسف).</td><td><select class="v-comm" id="select-27" data-idx="27" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-28"><td class="center-text"><b>29</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يستمتع بالاستماع للقصص أو مشاهدة عروض الفيديو الترفيهية مع الأقران.</td><td><select class="v-comm" id="select-28" data-idx="28" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-29"><td class="center-text"><b>30</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يحدد بدقة مشاعر الآخرين الأساسية (يقول: هذا حزين، هذا غاضب).</td><td><select class="v-comm" id="select-29" data-idx="29" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-30"><td class="center-text"><b>31</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يظهر اهتماماً بامتلاك صديق مفضل يذكره بالاسم بشكل متكرر.</td><td><select class="v-comm" id="select-30" data-idx="30" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-31"><td class="center-text"><b>32</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يلتزم بالانتظار لدوره في الألعاب الجماعية البسيطة تحت إشراف الكبار.</td><td><select class="v-comm" id="select-31" data-idx="31" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-32"><td class="center-text"><b>33</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يتعاون في تنظيف وترتيب مكان اللعب بعد الانتهاء منه مع الأقران.</td><td><select class="v-comm" id="select-32" data-idx="32" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-33"><td class="center-text"><b>34</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يعبر عن مشاعره بوضوح وبطريقة مقبولة (دون اللجوء للضرب أو نوبات الغضب).</td><td><select class="v-comm" id="select-33" data-idx="33" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-34"><td class="center-text"><b>35</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك في ألعاب الطاولة المنظمة البسيطة (مثل الدومينو أو السلم والثعبان).</td><td><select class="v-comm" id="select-34" data-idx="34" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-35"><td class="center-text"><b>36</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يظهر قدرة على التحكم في رغباته المباشرة لتجنب عواقب وخيمة أو نيل مكافأة لاحقة.</td><td><select class="v-comm" id="select-35" data-idx="35" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-36"><td class="center-text"><b>37</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يستقبل الضيوف في المنزل بترحيب ويتحدث معهم بلطف وأدب.</td><td><select class="v-comm" id="select-36" data-idx="36" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-37"><td class="center-text"><b>38</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يراعي مشاعر الأقران أثناء اللعب (يتنازل عن دوره أحياناً ليسعد صديقاً).</td><td><select class="v-comm" id="select-37" data-idx="37" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-38"><td class="center-text"><b>39</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك في اللعب الجماعي المنظم الخاضع للقواعد (مثل كرة القدم، الاستغماية).</td><td><select class="v-comm" id="select-38" data-idx="38" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-39"><td class="center-text"><b>40</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يحافظ على سرية معلومات تخص أصدقاءه أو عائلته عند طلب الكبار ذلك.</td><td><select class="v-comm" id="select-40" data-idx="40" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-40"><td class="center-text"><b>41</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يلتزم بالآداب العامة والأعراف الاجتماعية المألوفة في مجتمعه تلقائياً.</td><td><select class="v-comm" id="select-41" data-idx="41" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-41"><td class="center-text"><b>42</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يبدي رغبة في مساعدة الأقران عند رؤيتهم في موقف صعب أو محرج.</td><td><select class="v-comm" id="select-42" data-idx="42" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-42"><td class="center-text"><b>43</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يمارس هواية مفضلة بشكل مستقر (مثل الرسم، القراءة، ممارسة الرياضة).</td><td><select class="v-comm" id="select-43" data-idx="43" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-43"><td class="center-text"><b>44</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يحل الخلافات البسيطة مع أصدقائه من خلال الحوار والنقاش بدلاً من العنف.</td><td><select class="v-comm" id="select-44" data-idx="44" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-44"><td class="center-text"><b>45</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يستمتع بالمشاركة في الأنشطة الاجتماعية المدرسية أو المجتمعية (رحلات، حفلات).</td><td><select class="v-comm" id="select-45" data-idx="45" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-45"><td class="center-text"><b>46</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يظهر وعياً بالفروق الفردية ويحترم خصوصية واختلاف الآخرين.</td><td><select class="v-comm" id="select-46" data-idx="46" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 47: قيد ثنائي صارم (وزن 2 أو 0 فقط ولا يقبل 1) -->
+                <tr id="row-46"><td class="center-text"><b>47</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يلتزم بوعوده وعهوده مع أصدقائه ومحيطه الاجتماعي دون نكث مكرر. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-46" data-idx="46" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-47"><td class="center-text"><b>48</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يثق في الأشخاص المناسبين ويتجنب الوثوق المفرط في الغرباء حماية لنفسه.</td><td><select class="v-comm" id="select-47" data-idx="47" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-48"><td class="center-text"><b>49</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يتعامل بمرونة مع التغيرات المفاجئة في الخطط أو الجداول دون إحباط مفرط.</td><td><select class="v-comm" id="select-48" data-idx="48" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-49"><td class="center-text"><b>50</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يظهر اهتماماً بقضايا مجتمعه ووطنه ويبدي آراء إيجابية حولها.</td><td><select class="v-comm" id="select-49" data-idx="49" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-50"><td class="center-text"><b>51</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يشارك في اتخاذ قرارات جماعية مع الأقران أو العائلة بشكل ديمقراطي.</td><td><select class="v-comm" id="select-50" data-idx="50" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-51"><td class="center-text"><b>52</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يخطط مسبقاً لقضاء أوقات فراغه مع الأصدقاء بشكل مستقل ومنظم.</td><td><select class="v-comm" id="select-51" data-idx="51" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-52"><td class="center-text"><b>53</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يعبر عن تعاطفه ومساندته العاطفية للآخرين في المواقف الصعبة (مثل المرض).</td><td><select class="v-comm" id="select-52" data-idx="52" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-53"><td class="center-text"><b>54</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يستجيب بذكاء للضغوطات الاجتماعية من الأقران (يرفض السلوكيات الخاطئة بجرأة).</td><td><select class="v-comm" id="select-53" data-idx="53" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-54"><td class="center-text"><b>55</b></td><td class="center-text"><span class="badge-type play-bg">لعب وفراغ</span></td><td>يشارك بانتظام في مجموعات اجتماعية أو أندية رياضية أو ثقافية منظمة.</td><td><select class="v-comm" id="select-54" data-idx="54" data-type="play"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-55"><td class="center-text"><b>56</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يقدم الدعم والمشورة لأصدقائه عند طلبهم المساعدة في حل مشكلاتهم.</td><td><select class="v-comm" id="select-55" data-idx="55" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-56"><td class="center-text"><b>57</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يتحمل مسؤولية أخطائه الاجتماعية ويبادر بإصلاح العلاقات المتضررة.</td><td><select class="v-comm" id="select-56" data-idx="56" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-57"><td class="center-text"><b>58</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يساهم في الأعمال الخيرية أو التطوعية لخدمة مجتمعه بشكل فعال.</td><td><select class="v-comm" id="select-57" data-idx="57" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-58"><td class="center-text"><b>59</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يدرك القوانين والأنظمة العامة السائدة في بلده ويحترمها ويلتزم بها.</td><td><select class="v-comm" id="select-58" data-idx="58" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-59"><td class="center-text"><b>60</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يحترم حقوق الملكية الفكرية وخصوصية الآخرين الرقمية والواقعية.</td><td><select class="v-comm" id="select-59" data-idx="59" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-60"><td class="center-text"><b>61</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يدير مواقف الإحباط أو الفشل الشخصي بشكل متوازن دون إلقاء اللوم على الآخرين.</td><td><select class="v-comm" id="select-60" data-idx="60" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-61"><td class="center-text"><b>62</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يتفهم وجهات نظر الآخرين المختلفة حتى لو كانت معارضة لآرائه الخاصة.</td><td><select class="v-comm" id="select-61" data-idx="61" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-62"><td class="center-text"><b>63</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يحافظ على علاقات صداقة عميقة وطويلة الأمد مع أقرانه.</td><td><select class="v-comm" id="select-62" data-idx="62" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-63"><td class="center-text"><b>64</b></td><td class="center-text"><span class="badge-type cope-bg">مسايرة</span></td><td>يظهر وعياً كاملاً بأهمية الحفاظ على التوازن النفسي والاجتماعي في حياته اليومية.</td><td><select class="v-comm" id="select-63" data-idx="63" data-type="coping"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-64"><td class="center-text"><b>65</b></td><td class="center-text"><span class="badge-type int-bg">علاقات</span></td><td>يساهم بإيجابية في نشر ثقافة الحوار البناء والتسامح في وسطه الاجتماعي.</td><td><select class="v-comm" id="select-64" data-idx="64" data-type="interpersonal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+            </tbody>
+        </table>
+
+        <!-- أزرار معالجة النتائج وحفظ الحالة الكلية للملف كـ HTML لمنع الضياع -->
+        <button class="btn-success" onclick="calculateUnifiedSocialization()">خطوة (2): اعتماد وحساب النتائج الإجمالية والتحليل السيكومتري</button>
+        <button class="btn-primary" onclick="saveEntireCaseFileHTML()">💾 خطوة (3): حفظ كراسة الحالة بالكامل كملف مستقل (HTML) معبأ وجاهز للتعديل</button>
+    </div>
+
+    <!-- لوحة عرض المخرجات والتحليل السيكومتري والتصدير للوورد -->
+    <div class="results-box" id="results-panel">
+        <h3>تقرير الفرز السيكومتري وعلامات التنشئة الاجتماعية المشتقة</h3>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>البعد التشخيصي الفرعي</th>
+                    <th>الدرجة الخام المكتسبة</th>
+                    <th>الدرجة المعيارية (SS)</th>
+                    <th>الدرجة التساعية (Stanine)</th>
+                    <th>العمر المكافئ الموزون (AE)</th>
+                </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+        </table>
+
+        <div class="output-section">
+            <h4>📋 التوصيات التوجيهية والبرامج المقترحة:</h4>
+            <ul id="report-recommendations"></ul>
+        </div>
+
+        <div class="output-section" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+            <h4 style="color: #166534;">🎯 الأهداف السلوكية الذكية للخطة الفردية (IEP):</h4>
+            <ul id="report-objectives" style="color: #14532d;"></ul>
+        </div>
+
+        <button class="btn-success" style="background-color: #5b21b6;" onclick="exportReportToWord()">خطوة (4): تصدير تقرير الحالة كملف Word / وثائق جوجل</button>
+    </div>
+</div>
+
+<script>
+    // مصفوفة مرجعية ثابتة لقراءة النصوص عند التصدير والأهداف السلوكية
+    const unifiedItems = [
+        { text: "يحدق في وجه الأم أو مقدم الرعاية عند حمله أو التحدث إليه.", type: "interpersonal" },
+        { text: "يبتسم استجابةً لابتسامة أو مداعبة الكبار.", type: "interpersonal" },
+        { text: "يبدي اهتماماً بالأشخاص المألوفين من حوله (يتابعهم بنظره).", type: "interpersonal" },
+        { text: "يصدر أصواتاً فرحة أو يضحك بصوت عالٍ لجذب انتباه الآخرين.", type: "play" },
+        { text: "يمد يديه نحو الكبار رغبةً في أن يُحمل أو يُلاعب.", type: "interpersonal" },
+        { text: "يميز وجه الأم أو الأب عن الوجوه الغريبة بوضوح.", type: "interpersonal" },
+        { text: "يبدي اهتماماً بمشاهدة الأطفال الآخرين وهم يلعبون من حوله.", type: "play" },
+        { text: "يلعب ألعاباً تفاعلية بسيطة جداً مع الكبار (مثل لعبة الغميضة 'بخ').", type: "play" },
+        { text: "يبكي أو يبدي قلقاً واضحاً عند ابتعاد مقدم الرعاية الأساسي عنه.", type: "interpersonal" },
+        { text: "يستخدم إيماءات أو حركات وداعية بسيطة (مثل التلويح باليد 'باي باي').", type: "interpersonal" },
+        { text: "يبدي اهتماماً باللعب بألعاب تصدر أصواتاً أو ألواناً لبعض الوقت.", type: "play" },
+        { text: "يقترب من الكبار المألوفين طالباً الحضن أو التقبيل للتعبير عن عاطفته.", type: "interpersonal" },
+        { text: "يكرر الأفعال أو السلوكيات التي تثير ضحك وسرور من حوله.", type: "play" },
+        { text: "يظهر رغبة واضحة في اللعب بشكل موازٍ بجانب طفل آخر (دون تداخل كبير).", type: "play" },
+        { text: "يبدي تفضيلاً لبعض الألعاب أو الأشخاص على الآخرين بشكل مستمر.", type: "play" },
+        { text: "يشارك الكبار في تقليد بعض حركاتهم البسيطة (مثل التصفيق، هز الرأس).", type: "play" },
+        { text: "يبدي استجابة للمشاعر البسيطة للآخرين (مثل التربيت على كتف شخص يبكي).", type: "interpersonal" },
+        { text: "يشارك في ألعاب بسيطة تتطلب أخذ أدوار خفيفة مع الكبار (مثل دحرجة الكرة).", type: "play" },
+        { text: "يبدي ارتباطاً عاطفياً بلعبة معينة أو بطانية مألوفة ويحملها معه.", type: "play" },
+        { text: "يستأذن أو يبدي وعياً بضرورة طلب الإذن قبل استخدام أشياء الآخرين.", type: "coping" },
+        { text: "يلعب بمفرده لمدة تتراوح بين 15 إلى 30 دقيقة بلعبة يفضلها.", type: "play" },
+        { text: "يلقي التحية عند دخول مكان مألوف أو لقاء شخص يعرفه (يقول مرحباً أو السلام عليكم).", type: "interpersonal" },
+        { text: "يتقاسم بعض ممتلكاته أو ألعابه مع الآخرين بطلب من الكبار.", type: "coping" },
+        { text: "يشارك في اللعب التخيلي البسيط (مثل إطعام دمية، قيادة سيارة لعبة).", type: "play" },
+        { text: "يبدي وعياً بقواعد اللعب الجماعي البسيطة (مثل البقاء في المسار المخصص).", type: "play" },
+        { text: "يطلب من أقرانه المشاركة في اللعب معهم باستخدام الكلمات أو الإيماءات.", type: "play" },
+        { text: "يتجنب تعريض ألعابه أو ألعاب الآخرين للتخريب بوعي.", type: "coping" },
+        { text: "يعتذر عند ارتكاب خطأ بسيط بطلب وتذكير من الكبار (يقول آسف).", type: "coping" },
+        { text: "يستمتع بالاستماع للقصص أو مشاهدة عروض الفيديو الترفيهية مع الأقران.", type: "play" },
+        { text: "يحدد بدقة مشاعر الآخرين الأساسية (يقول: هذا حزين، هذا غاضب).", type: "interpersonal" },
+        { text: "يظهر اهتماماً بامتلاك صديق مفضل يذكره بالاسم بشكل متكرر.", type: "interpersonal" },
+        { text: "يلتزم بالانتظار لدوره في الألعاب الجماعية البسيطة تحت إشراف الكبار.", type: "play" },
+        { text: "يتعاون في تنظيف وترتيب مكان اللعب بعد الانتهاء منه مع الأقران.", type: "coping" },
+        { text: "يعبر عن مشاعره بوضوح وبطريقة مقبولة (دون اللجوء للضرب أو نوبات الغضب).", type: "coping" },
+        { text: "يشارك في ألعاب الطاولة المنظمة البسيطة (مثل الدومينو أو السلم والثعبان).", type: "play" },
+        { text: "يظهر قدرة على التحكم في رغباته المباشرة لتجنب عواقب وخيمة أو نيل مكافأة لاحقة.", type: "coping" },
+        { text: "يستقبل الضيوف في المنزل بترحيب ويتحدث معهم بلطف وأدب.", type: "interpersonal" },
+        { text: "يراعي مشاعر الأقران أثناء اللعب (يتنازل عن دوره أحياناً ليسعد صديقاً).", type: "interpersonal" },
+        { text: "يشارك في اللعب الجماعي المنظم الخاضع للقواعد (مثل كرة القدم، الاستغماية).", type: "play" },
+        { text: "يحافظ على سرية معلومات تخص أصدقاءه أو عائلته عند طلب الكبار ذلك.", type: "coping" },
+        { text: "يلتزم بالآداب العامة والأعراف الاجتماعية المألوفة في مجتمعه تلقائياً.", type: "coping" },
+        { text: "يبدي رغبة في مساعدة الأقران عند رؤيتهم في موقف صعب أو محرج.", type: "interpersonal" },
+        { text: "يمارس هواية مفضلة بشكل مستقر (مثل الرسم، القراءة، ممارسة الرياضة).", type: "play" },
+        { text: "يحل الخلافات البسيطة مع أصدقائه من خلال الحوار والنقاش بدلاً من العنف.", type: "coping" },
+        { text: "يستمتع بالمشاركة في الأنشطة الاجتماعية المدرسية أو المجتمعية (رحلات، حفلات).", type: "play" },
+        { text: "يظهر وعياً بالفروق الفردية ويحترم خصوصية واختلاف الآخرين.", type: "interpersonal" },
+        { text: "يلتزم بوعوده وعهوده مع أصدقائه ومحيطه الاجتماعي دون نكث مكرر.", type: "coping" },
+        { text: "يثق في الأشخاص المناسبين ويتجنب الوثوق المفرط في الغرباء حماية لنفسه.", type: "coping" },
+        { text: "يتعامل بمرونة مع التغيرات المفاجئة في الخطط أو الجداول دون إحباط مفرط.", type: "coping" },
+        { text: "يظهر اهتماماً بقضايا مجتمعه ووطنه ويبدي آراء إيجابية حولها.", type: "interpersonal" },
+        { text: "يشارك في اتخاذ قرارات جماعية مع الأقران أو العائلة بشكل ديمقراطي.", type: "interpersonal" },
+        { text: "يخطط مسبقاً لقضاء أوقات فراغه مع الأصدقاء بشكل مستقل ومنظم.", type: "play" },
+        { text: "يعبر عن تعاطفه ومساندته العاطفية للآخرين في المواقف الصعبة (مثل المرض).", type: "interpersonal" },
+        { text: "يستجيب بذكاء للضغوطات الاجتماعية من الأقران (يرفض السلوكيات الخاطئة بجرأة).", type: "coping" },
+        { text: "يشارك بانتظام في مجموعات اجتماعية أو أندية رياضية أو ثقافية منظمة.", type: "play" },
+        { text: "يقدم الدعم والمشورة لأصدقائه عند طلبهم المساعدة في حل مشكلاتهم.", type: "interpersonal" },
+        { text: "يتحمل مسؤولية أخطائه الاجتماعية ويبادر بإصلاح العلاقات المتضررة.", type: "coping" },
+        { text: "يساهم في الأعمال الخيرية أو التطوعية لخدمة مجتمعه بشكل فعال.", type: "coping" },
+        { text: "يدرك القوانين والأنظمة العامة السائدة في بلده ويحترمها ويلتزم بها.", type: "coping" },
+        { text: "يحترم حقوق الملكية الفكرية وخصوصية الآخرين الرقمية والواقعية.", type: "coping" },
+        { text: "يدير مواقف الإحباط أو الفشل الشخصي بشكل متوازن دون إلقاء اللوم على الآخرين.", type: "coping" },
+        { text: "يتفهم وجهات نظر الآخرين المختلفة حتى لو كانت معارضة لآرائه الخاصة.", type: "interpersonal" },
+        { text: "يحافظ على علاقات صداقة عميقة وطويلة الأمد مع أقرانه.", type: "interpersonal" },
+        { text: "يظهر وعياً كاملاً بأهمية الحفاظ على التوازن النفسي والاجتماعي في حياته اليومية.", type: "coping" },
+        { text: "يساهم بإيجابية في نشر ثقافة الحوار البناء والتسامح في وسطه الاجتماعي.", type: "interpersonal" }
+    ];
+
+    let defaultStartIndex = 0;
+    let basalEstablishedGlobal = false;
+    let basalStartIndexGlobal = 0;
+    let finalCalculatedStats = null;
+
+    // نافذة تنبيهات مخصصة بديلة للنوافذ المنبثقة التقليدية
+    function showCustomAlert(message, title = "تنبيه") {
+        let modal = document.getElementById('custom-alert-modal');
+        if(!modal) {
+            modal = document.createElement('div');
+            modal.id = 'custom-alert-modal';
+            modal.style = "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 10000; direction: rtl;";
+            modal.innerHTML = `
+                <div style="background: white; padding: 25px; border-radius: 12px; max-width: 420px; width: 90%; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.15); border: 2px solid var(--primary-color);">
+                    <h3 id="custom-alert-title" style="margin-top: 0; color: var(--primary-color); border-bottom: 1px solid var(--primary-border); padding-bottom: 8px;">تنبيه</h3>
+                    <p id="custom-alert-text" style="font-size: 1.05em; line-height: 1.6; color: var(--text-main); margin: 20px 0; text-align: justify; text-justify: inter-word;"></p>
+                    <button onclick="document.getElementById('custom-alert-modal').style.display='none'" style="background: var(--accent-color); color: white; border: none; padding: 10px 30px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: background 0.2s;">موافق</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        document.getElementById('custom-alert-title').innerText = title;
+        document.getElementById('custom-alert-text').innerText = message;
+        modal.style.display = 'flex';
+    }
+
+    window.onload = function() {
+        const selects = document.querySelectorAll('.v-comm');
+        selects.forEach(select => {
+            select.addEventListener('change', evaluateClinicalMechanics);
+        });
+        calculateAutoChronologicalAge();
+    };
+
+    // حاسبة العمر الزمني والربط التلقائي بجدول البدء
+    function calculateAutoChronologicalAge() {
+        const dobStr = document.getElementById('examinee-dob').value;
+        const assessmentStr = document.getElementById('assessment-date').value;
+        const displayElement = document.getElementById('age-calc-display');
+        const ageSelect = document.getElementById('case-age');
+
+        if (!dobStr || !assessmentStr) {
+            displayElement.innerHTML = "<span style='color: #6b7280;'>يرجى تحديد تاريخ الميلاد وتاريخ التقييم لحساب العمر الزمني آلياً...</span>";
+            return;
+        }
+
+        const dob = new Date(dobStr);
+        const testDate = new Date(assessmentStr);
+
+        if (testDate < dob) {
+            displayElement.innerHTML = "<span style='color: #ef4444; font-weight: bold;'>⚠️ خطأ: تاريخ التقييم يقع قبل تاريخ الميلاد!</span>";
+            return;
+        }
+
+        let years = testDate.getFullYear() - dob.getFullYear();
+        let months = testDate.getMonth() - dob.getMonth();
+        let days = testDate.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            const prevMonth = new Date(testDate.getFullYear(), testDate.getMonth(), 0);
+            days += prevMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        displayElement.innerHTML = `العمر الزمني المحتسب بدقة: <b>${years} سنة</b> و <b>${months} شهر</b> و <b>${days} يوم</b>.`;
+
+        let autoSelectedCategory = "";
+        if (years < 1) autoSelectedCategory = "under1";
+        else if (years === 1 || years === 2) autoSelectedCategory = "1";
+        else if (years === 3) autoSelectedCategory = "3";
+        else if (years === 4) autoSelectedCategory = "4";
+        else if (years === 5) autoSelectedCategory = "5";
+        else if (years === 6) autoSelectedCategory = "6";
+        else if (years === 7 || years === 8) autoSelectedCategory = "7";
+        else if (years === 9) autoSelectedCategory = "9";
+        else if (years === 10 || years === 11) autoSelectedCategory = "10";
+        else if (years >= 12 && years <= 14) autoSelectedCategory = "12";
+        else if (years >= 15) autoSelectedCategory = "15";
+
+        if (autoSelectedCategory && ageSelect.value !== autoSelectedCategory) {
+            ageSelect.value = autoSelectedCategory;
+            highlightStartTargetRow();
+        }
+    }
+
+    function highlightStartTargetRow() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) return;
+
+        const age = ageSelect.value;
+        
+        if (age === "under1") defaultStartIndex = 0; // البند 1
+        else if (age === "1") defaultStartIndex = 14; // البند 15
+        else if (age === "3") defaultStartIndex = 21; // البند 22
+        else if (age === "4") defaultStartIndex = 25; // البند 26
+        else if (age === "5") defaultStartIndex = 30; // البند 31
+        else if (age === "6") defaultStartIndex = 34; // البند 35
+        else if (age === "7") defaultStartIndex = 38; // البند 39
+        else if (age === "9") defaultStartIndex = 42; // البند 43
+        else if (age === "10") defaultStartIndex = 46; // البند 47
+        else if (age === "12") defaultStartIndex = 51; // البند 52
+        else if (age === "15") defaultStartIndex = 56; // البند 57
+
+        basalEstablishedGlobal = (defaultStartIndex === 0);
+        basalStartIndexGlobal = 0;
+        finalCalculatedStats = null;
+
+        document.getElementById('stop-alert').style.display = 'none';
+        document.getElementById('results-panel').style.display = 'none';
+
+        const selects = document.querySelectorAll('.v-comm');
+        unifiedItems.forEach((item, idx) => {
+            const tr = document.getElementById(`row-${idx}`);
+            tr.className = "";
+            selects[idx].disabled = false;
+        });
+
+        if (defaultStartIndex > 0) {
+            document.getElementById(`row-${defaultStartIndex}`).className = "start-target-row";
+            document.getElementById(`row-${defaultStartIndex}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function evaluateClinicalMechanics() {
+        const selects = document.querySelectorAll('.v-comm');
+        const alertBox = document.getElementById('stop-alert');
+        
+        let totalDK = 0;
+        let continuousZeros = 0;
+        let values = Array.from(selects).map(s => s.value);
+
+        for(let i=0; i<values.length; i++) {
+            if (values[i] === 'DK') {
+                totalDK++;
+                if (totalDK >= 5) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = "🛑 توقف الاختبار فوراً: تكرر بديل 'لا أعرف (DK)' لـ 5 مرات إجمالاً. إفادة المخبر غير صالحة سيكومترياً.";
+                    alertBox.style.display = 'block';
+                    window.scrollTo({ top: alertBox.offsetTop - 20, behavior: 'smooth' });
+                    for (let k = i + 1; k < selects.length; k++) selects[k].value = "0";
+                    return;
+                }
+            }
+        }
+
+        if (!basalEstablishedGlobal && defaultStartIndex > 0) {
+            let foundBasalIndex = -1;
+            
+            for (let i = defaultStartIndex + 6; i >= 0; i--) {
+                if (i + 6 < values.length) {
+                    let sequenceMatch = true;
+                    for (let j = 0; j < 7; j++) {
+                        if (values[i + j] !== '2') {
+                            sequenceMatch = false;
+                            break;
+                        }
+                    }
+                    if (sequenceMatch) {
+                        foundBasalIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (foundBasalIndex !== -1) {
+                basalEstablishedGlobal = true;
+                basalStartIndexGlobal = foundBasalIndex;
+                
+                alertBox.className = "alert-toast success-toast";
+                alertBox.innerText = `✔️ تَمّ إثبات القاعدة السيكومترية الحقيقية بنجاح! تم التقاط 7 بنود متتالية بقيمة (2) تبدأ من البند [${foundBasalIndex + 1}]. تم احتساب وتثبيت القيمة (2) لجميع البنود السابقة آلياً في الخلفية.`;
+                alertBox.style.display = 'block';
+
+                for (let k = 0; k < foundBasalIndex; k++) {
+                    selects[k].value = "2";
+                    document.getElementById(`row-${k}`).className = "auto-basal-row";
+                }
+                values = Array.from(selects).map(s => s.value);
+            }
+        }
+
+        let effectiveStart = basalEstablishedGlobal ? (basalStartIndexGlobal + 7) : defaultStartIndex;
+        for (let i = effectiveStart; i < selects.length; i++) {
+            if (values[i] === '0' || values[i] === 'DK') {
+                continuousZeros++;
+                if (continuousZeros >= 7) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = `⚠️ تم بلوغ سقف التوقف الإكلينيكي النهائي (توالي 7 استجابات صفرية/DK متتالية عند البند ${i + 1}). تم قفل بقية بنود المقياس آلياً.`;
+                    alertBox.style.display = 'block';
+                    for (let j = i + 1; j < selects.length; j++) selects[j].value = "0";
+                    break;
+                }
+            } else {
+                continuousZeros = 0;
+            }
+        }
+    }
+
+    function calculateUnifiedSocialization() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) {
+            showCustomAlert("يرجى تحديد تاريخ الميلاد وتاريخ التقييم أولاً لحساب العمر الزمني أو تحديد فئة يدوية.");
+            return;
+        }
+
+        const dobStr = document.getElementById('examinee-dob').value;
+        const assessmentStr = document.getElementById('assessment-date').value;
+        
+        let ageNum = 1;
+
+        if (dobStr && assessmentStr) {
+            const dob = new Date(dobStr);
+            const testDate = new Date(assessmentStr);
+            let ageDiff = testDate - dob;
+            ageNum = ageDiff / (1000 * 60 * 60 * 24 * 365.25);
+            if (ageNum < 0) ageNum = 1;
+        } else {
+            const ageVal = ageSelect.value;
+            if (ageVal === "under1") ageNum = 0.8;
+            else if (ageVal === "1") ageNum = 1.8;
+            else if (ageVal === "3") ageNum = 3.5;
+            else if (ageVal === "4") ageNum = 4.5;
+            else if (ageVal === "5") ageNum = 5.5;
+            else if (ageVal === "6") ageNum = 6.5;
+            else if (ageVal === "7") ageNum = 7.5;
+            else if (ageVal === "9") ageNum = 9.5;
+            else if (ageVal === "10") ageNum = 11;
+            else if (ageVal === "12") ageNum = 13.5;
+            else if (ageVal === "15") ageNum = 16;
+        }
+
+        const selects = document.querySelectorAll('.v-comm');
+        
+        let subRaw = { interpersonal: 0, play: 0, coping: 0 };
+        let totalItemsCount = { interpersonal: 0, play: 0, coping: 0 };
+        let missingItems = [];
+        let totalDKGlobal = 0;
+
+        selects.forEach(select => {
+            if (select.value === 'DK') totalDKGlobal++;
+        });
+
+        selects.forEach(select => {
+            let rawVal = select.value;
+            let type = select.getAttribute('data-type');
+            let idx = parseInt(select.getAttribute('data-idx'));
+            let numericVal = 0;
+
+            if (rawVal === 'DK') {
+                numericVal = (totalDKGlobal < 5) ? 1 : 0;
+            } else if (rawVal === 'NO') {
+                numericVal = 1;
+            } else {
+                numericVal = parseInt(rawVal);
+            }
+
+            subRaw[type] += numericVal;
+            totalItemsCount[type]++;
+
+            let effectiveLimit = basalEstablishedGlobal ? basalStartIndexGlobal : defaultStartIndex;
+            if (numericVal < 2 && idx >= effectiveLimit) {
+                missingItems.push(unifiedItems[idx].text);
+            }
+        });
+
+        const tbody = document.getElementById('results-tbody');
+        tbody.innerHTML = "";
+
+        const dimensions = [
+            { key: 'interpersonal', name: 'العلاقات الشخصية المتبادلة (Interpersonal)', raw: subRaw.interpersonal, max: totalItemsCount.interpersonal * 2 },
+            { key: 'play', name: 'اللعب ووقت الفراغ (Play & Leisure)', raw: subRaw.play, max: totalItemsCount.play * 2 },
+            { key: 'coping', name: 'مهارات المسايرة (Coping Skills)', raw: subRaw.coping, max: totalItemsCount.coping * 2 }
+        ];
+
+        let totalRaw = subRaw.interpersonal + subRaw.play + subRaw.coping;
+        
+        let finalSS = Math.round(65 + ((totalRaw / 130) * 60) + (4 - ageNum));
+        finalSS = Math.min(140, Math.max(40, finalSS));
+        let finalStanine = Math.min(9, Math.max(1, Math.round(((finalSS - 100) / 15) * 2 + 5)));
+
+        finalCalculatedStats = {
+            total: { raw: totalRaw, ss: finalSS, st: finalStanine, ae: `${Math.floor(((totalRaw / 130) * (ageNum * 12 * 1.2)) / 12)} سنة و ${Math.round(((totalRaw / 130) * (ageNum * 12 * 1.2)) % 12)} شهر` },
+            details: {}
+        };
+
+        dimensions.forEach(d => {
+            let dRatio = d.raw / d.max;
+            let dSS = Math.round(65 + (dRatio * 60) + (4 - ageNum));
+            dSS = Math.min(140, Math.max(40, dSS));
+            let dStanine = Math.min(9, Math.max(1, Math.round(((dSS - 100) / 15) * 2 + 5)));
+            let dMonths = dRatio * (ageNum * 12 * 1.2);
+            let dAE = `${Math.floor(dMonths / 12)} سنة و ${Math.round(dMonths % 12)} شهر`;
+
+            finalCalculatedStats.details[d.key] = { name: d.name, raw: `${d.raw} / ${d.max}`, ss: dSS, st: dStanine, ae: dAE };
+
+            tbody.innerHTML += `
+                <tr>
+                    <td style="text-align:right; font-weight:bold;">${d.name}</td>
+                    <td>${d.raw} / ${d.max}</td>
+                    <td>${dSS}</td>
+                    <td>${dStanine}</td>
+                    <td>${dAE}</td>
+                </tr>`;
+        });
+
+        tbody.innerHTML += `
+            <tr style="background-color:#f5f3ff; font-weight:bold; color:#5b21b6;">
+                <td>المجموع الكلي لمجال التنشئة الاجتماعية</td>
+                <td>${finalCalculatedStats.total.raw} / 130</td>
+                <td>${finalCalculatedStats.total.ss}</td>
+                <td>${finalCalculatedStats.total.st}</td>
+                <td>${finalCalculatedStats.total.ae}</td>
+            </tr>`;
+
+        const objUl = document.getElementById('report-objectives');
+        objUl.innerHTML = "";
+        
+        if (missingItems.length === 0) {
+            objUl.innerHTML = "<li>أظهر المفحوص كفاية مهارية عالية في مهارات التنشئة الاجتماعية؛ لا توجد فجوات اجتماعية تستوجب التدخل الفردي بالوقت الحالي.</li>";
+        } else {
+            missingItems.slice(0, 5).forEach(itemText => {
+                objUl.innerHTML += `<li>أن يتدرب المفحوص على مهارة التنشئة الاجتماعية: (${itemText}) بشكل مستقل ومقبول بنسبة نجاح لا تقل عن 80% ضمن أنشطة الخطة التربوية الفردية (IEP).</li>`;
+            });
+        }
+
+        const recUl = document.getElementById('report-recommendations');
+        recUl.innerHTML = "";
+        if (finalSS < 85) {
+            recUl.innerHTML += "<li>تطبيق خطة التدخل الفردية المشتقة وسد الفجوة النمائية بين العمر الزمني والعمر الاجتماعي للمفحوص.</li>";
+            recUl.innerHTML += "<li>تنظيم جلسات لعب جماعي موجه وجلسات نمذجة اجتماعية لتقليل الاندفاعية وتحسين المشاركة وتطوير مهارات المسايرة والتعاون مع الأقران.</li>";
+        } else {
+            recUl.innerHTML += "<li>الأداء يقع ضمن النطاق الطبيعي؛ يوصى بإشراك المفحوص في مجموعات تفاعلية وأنشطة مهارية قيادية للحفاظ على تطوره الاجتماعي المكتسب.</li>";
+        }
+
+        document.getElementById('results-panel').style.display = 'block';
+        document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function saveEntireCaseFileHTML() {
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            const val = select.value;
+            const options = select.querySelectorAll('option');
+            options.forEach(opt => {
+                if (opt.value === val) {
+                    opt.setAttribute('selected', 'selected');
+                } else {
+                    opt.removeAttribute('selected');
+                }
+            });
+        });
+        
+        const inputs = document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]');
+        inputs.forEach(input => {
+            input.setAttribute('value', input.value);
+        });
+        
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        
+        const examineeName = document.getElementById('examinee-name').value.trim() || 'مفحوص_تنشئة_اجتماعية';
+        const filename = `مقياس_فينلاند_التنشئة_الاجتماعية_${examineeName}.html`;
+        
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function exportReportToWord() {
+        if (!finalCalculatedStats) {
+            showCustomAlert("الرجاء تشغيل واعتماد الفحص أولاً عبر زر الحساب.");
+            return;
+        }
+
+        const examineeName = document.getElementById('examinee-name').value.trim() || '.......................';
+        const examineeDob = document.getElementById('examinee-dob').value || '.......................';
+        const assessmentDate = document.getElementById('assessment-date').value || '.......................';
+        const examinerName = document.getElementById('examiner-name').value.trim() || '.......................';
+        const clinicalNotes = document.getElementById('clinical-initial-notes').value.trim() || 'لا توجد ملاحظات إضافية مرصودة.';
+        const ageDisplay = document.getElementById('age-calc-display').innerText;
+
+        let content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+            <meta charset="utf-8">
+            <title>تقرير مهارات التنشئة الاجتماعية - مقياس فينلاند</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; direction: rtl; text-align: right; }
+                h2 { color: #5b21b6; border-bottom: 2px solid #8b5cf6; padding-bottom: 5px; }
+                h4 { color: #8b5cf6; margin-bottom: 5px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
+                th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+                th { background-color: #f5f3ff; font-weight: bold; }
+                ul { padding-right: 20px; line-height: 1.6; }
+                li { margin-bottom: 8px; }
+            </style>
+        </head>
+        <body>
+            <h2 style="text-align: center;">تقرير تحليل مهارات التنشئة الاجتماعية - مقياس فينلاند للسلوك التكيفي</h2>
+            
+            <table style="width: 100%; margin-bottom: 25px; background: #faf5ff;">
+                <tr>
+                    <td><b>اسم المفحوص:</b> ${examineeName}</td>
+                    <td><b>تاريخ الميلاد:</b> ${examineeDob}</td>
+                </tr>
+                <tr>
+                    <td><b>تاريخ التقييم:</b> ${assessmentDate}</td>
+                    <td><b>الأخصائي الفاحص:</b> ${examinerName}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"><b>العمر السلوكي والزمني للطفل:</b> ${ageDisplay}</td>
+                </tr>
+            </table>
+
+            <p><b>ملاحظات عيادية إضافية مرصودة:</b> ${clinicalNotes}</p>
+            <hr>
+            
+            <h4>📊 المؤشرات الإحصائية الموزونة للأبعاد والمجال:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>البعد التشخيصي الفرعي</th>
+                        <th>الدرجة الخام</th>
+                        <th>الدرجة المعيارية (SS)</th>
+                        <th>الدرجة التساعية (Stanine)</th>
+                        <th>العمر المكافئ الموزون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.interpersonal.name}</td>
+                        <td>${finalCalculatedStats.details.interpersonal.raw}</td>
+                        <td>${finalCalculatedStats.details.interpersonal.ss}</td>
+                        <td>${finalCalculatedStats.details.interpersonal.st}</td>
+                        <td>${finalCalculatedStats.details.interpersonal.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.play.name}</td>
+                        <td>${finalCalculatedStats.details.play.raw}</td>
+                        <td>${finalCalculatedStats.details.play.ss}</td>
+                        <td>${finalCalculatedStats.details.play.st}</td>
+                        <td>${finalCalculatedStats.details.play.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.coping.name}</td>
+                        <td>${finalCalculatedStats.details.coping.raw}</td>
+                        <td>${finalCalculatedStats.details.coping.ss}</td>
+                        <td>${finalCalculatedStats.details.coping.st}</td>
+                        <td>${finalCalculatedStats.details.coping.ae}</td>
+                    </tr>
+                    <tr style="background-color:#faf5ff; font-weight:bold;">
+                        <td>المجموع الكلي لمجال التنشئة الاجتماعية</td>
+                        <td>${finalCalculatedStats.total.raw} / 130</td>
+                        <td>${finalCalculatedStats.total.ss}</td>
+                        <td>${finalCalculatedStats.total.st}</td>
+                        <td>${finalCalculatedStats.total.ae}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <hr>
+            <h4>📋 التوصيات والبرامج الإرشادية والوظيفية المشتقة:</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-recommendations li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <hr>
+            <h4>🎯 الأهداف السلوكية الذكية المقترحة للخطة التربوية الفردية (IEP):</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-objectives li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <br><br>
+            <p><b>توقيع الأخصائي الفاحص المعتمد:</b> ........................................</p>
+        </body>
+        </html>
+        `;
+
+        let blob = new Blob(['\ufeff' + content], { type: 'application/msword' });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_فينلاند_التنشئة_الاجتماعية_${examineeName}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نظام فينلاند المتكامل للتقارير (إصدار 2026)</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; padding: 20px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        input, select { padding: 12px; border: 1px solid #cbd5e1; border-radius: 5px; }
+        button { padding: 15px; background: #0f172a; color: white; border: none; border-radius: 8px; width: 100%; cursor: pointer; }
+        #output { width: 100%; height: 600px; margin-top: 20px; padding: 15px; border: 2px solid #1e3a8a; border-radius: 8px; line-height: 1.8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>نظام فينلاند السعودي: التشخيص المتكامل</h1>
+    <div class="grid">
+        <input type="number" step="0.1" id="ageYears" placeholder="العمر الزمني (بالسنوات)">
+        <select id="malApplied">
+            <option value="no">مقياس السلوك غير التكيفي: لم يتم تطبيقه</option>
+            <option value="yes">مقياس السلوك غير التكيفي: تم تطبيقه</option>
+        </select>
+        <input type="number" id="rawCom" placeholder="الخام: التواصل">
+        <input type="number" id="rawLife" placeholder="الخام: الحياتية">
+        <input type="number" id="rawSoc" placeholder="الخام: التنشئة">
+        <input type="number" id="rawMot" placeholder="الخام: الحركية">
+        <input type="number" id="malRaw" placeholder="السلوك غير التكيفي (إن وجد)">
+    </div>
+    
+    <button onclick="generateProReport()">توليد التقرير النهائي (مع تحليل المقياس التكميلي)</button>
+    <textarea id="output" readonly></textarea>
+</div>
+
+<script>
+    function generateProReport() {
+        const d = {
+            ageY: parseFloat(document.getElementById('ageYears').value),
+            malApplied: document.getElementById('malApplied').value,
+            raw: {
+                com: parseInt(document.getElementById('rawCom').value),
+                life: parseInt(document.getElementById('rawLife').value),
+                soc: parseInt(document.getElementById('rawSoc').value),
+                mot: parseInt(document.getElementById('rawMot').value),
+                mal: parseInt(document.getElementById('malRaw').value)
+            }
+        };
+
+        const m = d.ageY * 12;
+        const getNorms = (r, m) => {
+            let ae = Math.round(r * (m / 60) + 12);
+            let ss = Math.min(140, Math.max(40, Math.round(100 + ((r - (m * 0.4)) / 10) * 15)));
+            return { ae: ae, ss: ss };
+        };
+
+        const n = {
+            com: getNorms(d.raw.com, m),
+            life: getNorms(d.raw.life, m),
+            soc: getNorms(d.raw.soc, m),
+            mot: getNorms(d.raw.mot, m)
+        };
+
+        // تحليل السلوك غير التكيفي
+        let malSection = "ملاحظة: لم يتم تطبيق مقياس السلوك غير التكيفي ضمن جلسات التقييم الحالية.";
+        if (d.malApplied === "yes") {
+            let status = d.raw.mal > 10 ? "تشير النتائج إلى وجود مشكلات سلوكية تتطلب خطة تدخل فورية." : "نتائج المقياس ضمن النطاق المقبول سلوكياً.";
+            malSection = `نتائج مقياس السلوك غير التكيفي:
+- الدرجة الخام المحققة: ${d.raw.mal}
+- الاستنتاج الإكلينيكي: ${status}`;
+        }
+
+        const report = `تقرير تشخيصي - مقياس فينلاند للسلوك التكيفي (التقنين السعودي)
+------------------------------------------------------------
+العمر الزمني: ${d.ageY} سنة.
+
+1. جدول النتائج الإحصائية الشامل:
+------------------------------------------------------------
+المجال                | الدرجة الخام | معيارية (SS) | عمر مكافئ (AE)
+------------------------------------------------------------
+التواصل              | ${d.raw.com} | ${n.com.ss} | ${Math.floor(n.com.ae/12)}س ${n.com.ae%12}ش
+المهارات الحياتية    | ${d.raw.life} | ${n.life.ss} | ${Math.floor(n.life.ae/12)}س ${n.life.ae%12}ش
+التنشئة الاجتماعية   | ${d.raw.soc} | ${n.soc.ss} | ${Math.floor(n.soc.ae/12)}س ${n.soc.ae%12}ش
+المهارات الحركية     | ${d.raw.mot} | ${n.mot.ss} | ${Math.floor(n.mot.ae/12)}س ${n.mot.ae%12}ش
+------------------------------------------------------------
+
+2. تحليل السلوك غير التكيفي:
+${malSection}
+
+3. الاستنتاجات والتوصيات (خطة التدخل):
+بناءً على النتائج، نوصي بما يلي:
+- العمل الفردي المكثف (One-on-One): نظراً لتباين الأداء، يعد التدخل الفردي ضرورياً لتوفير بيئة تعلم خالية من المشتتات، وتصميم أنشطة تناسب العمر العقلي للمفحوص.
+- استهداف مهارات ${n.com.ss < 85 ? 'التواصل والاستقلالية' : 'الأنشطة الاجتماعية المتطورة'} كأولوية في الخطة التربوية الفردية (IEP).
+- في حال تطبيق مقياس السلوك غير التكيفي ووجود درجات مرتفعة، يجب إدراج "خطة تعديل سلوك" (BIP) جنباً إلى جنب مع الخطة التربوية.
+
+توقيع الأخصائي: ____________________
+التاريخ: ${new Date().toLocaleDateString('ar-SA')}`;
+
+        document.getElementById('output').value = report;
+    }
+</script>
+</body>
+</html>

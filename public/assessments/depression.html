@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس بيك للاكتئاب (B.D.I)</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 30px 10px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-size: 1.8rem;
+        }
+
+        .authors {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #64748b;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        /* قسم البيانات الشخصية */
+        .info-section {
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-section h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            border-right: 4px solid var(--accent-color);
+            padding-right: 10px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #475569;
+        }
+
+        .form-group input {
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        /* المجموعات والأسئلة */
+        .question-block {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .question-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .question-title::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 15px;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option-label:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+        }
+
+        .option-label input {
+            margin-left: 12px;
+            margin-top: 5px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .diet-section {
+            background: #fffbeb;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 1px dashed #f59e0b;
+            display: none;
+        }
+
+        .diet-options {
+            margin-top: 8px;
+        }
+
+        .diet-options label {
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1e293b;
+        }
+
+        /* تقرير الفحص النهائي وثيقة الطباعة */
+        .report-container {
+            margin-top: 40px;
+            padding: 30px;
+            background: #fff;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .report-header {
+            text-align: center;
+            border-bottom: 2px dashed var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .report-table th, .report-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: right;
+        }
+
+        .report-table th {
+            background-color: #f1f5f9;
+            width: 25%;
+        }
+
+        .result-summary {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .interpretation-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border-right: 4px solid var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .btn-print {
+            background-color: #0ea5e9;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .btn-print:hover {
+            background-color: #0284c7;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; padding: 0; }
+            form, h1, .authors, .info-section, .btn-submit { display: none !important; }
+            .report-container { display: block !important; border: none; padding: 0; }
+            .btn-print { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>مقياس بيك للاكتئاب (B.D.I)</h1>
+    <div class="authors">إعداد د. آرون بيك | ترجمة د. عبد الستار إبراهيم</div>
+    
+    <form id="beckForm">
+        <div class="info-section">
+            <h3>أولاً: البيانات العامة وبيانات الفحص</h3>
+            <div class="info-grid">
+                <div class="form-group">
+                    <label for="examinerName">اسم الفاحص / الأخصائي:</label>
+                    <input type="text" id="examinerName" required placeholder="أدخل اسم الأخصائي">
+                </div>
+                <div class="form-group">
+                    <label for="patientName">اسم المفحوص (العميل):</label>
+                    <input type="text" id="patientName" required placeholder="أدخل اسم المفحوص">
+                </div>
+                <div class="form-group">
+                    <label for="examDate">تاريخ الفحص:</label>
+                    <input type="date" id="examDate" required>
+                </div>
+            </div>
+        </div>
+
+        <div id="questionsContainer">
+            
+            <div class="question-block">
+                <div class="question-title">المجموعة الأولى (الحزن)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q1" value="0" required> 0 - لا أشعر بالحزن.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="1"> 1 - أشعر بالحزن.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="2"> 2 - أشعر بالحزن طوال الوقت، ولا أستطيع أن أتخلص منه.</label>
+                    <label class="option-label"><input type="radio" name="q1" value="3"> 3 - أنني حزين بدرجة لا أستطيع تحملها.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثانية (التشاؤم)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q2" value="0" required> 0 - لست متشائماً بالنسبة للمستقبل.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="1"> 1 - أشعر بتشاؤم بالنسبة للمستقبل.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="2"> 2 - أشعر بأنه ليس هناك شيء يشدني للمستقبل.</label>
+                    <label class="option-label"><input type="radio" name="q2" value="3"> 3 - أشعر بأن المستقبل لا أمل فيه وأن الأمور لن تتحسن.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثالثة (الشعور بالفشل)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q3" value="0" required> 0 - لا أشعر بأني فاشل.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="1"> 1 - أشعر أنني فشلت أكثر من المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="2"> 2 - عندما انظر إلى ما مضى من سنوات عمري فأنا لا أرى سوى الفشل الذريع.</label>
+                    <label class="option-label"><input type="radio" name="q3" value="3"> 3 - أشعر بأنني شخص فاشل تماماً.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الرابعة (عدم الرضا/الاستمتاع)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q4" value="0" required> 0 - استمتع بدرجة كافية بجوانب الحياة كما اعتدت من قبل.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="1"> 1 - لا استمتع بجوانب الحياة على النحو الذي تعودت عليه.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="2"> 2 - لم أعد احصل على استمتاع حقيقي في أي شيء في الحياة.</label>
+                    <label class="option-label"><input type="radio" name="q4" value="3"> 3 - لا استمتع إطلاقاً بأي شيء في الحياة.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الخامسة (الشعور بالذنب)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q5" value="0" required> 0 - لا أشعر بالذنب.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="1"> 1 - أشعر بأني قد أكون مذنباً.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="2"> 2 - أشعر بشعور عميق بالذنب في أغلب الأوقات.</label>
+                    <label class="option-label"><input type="radio" name="q5" value="3"> 3 - أشعر بالذنب بصفة عامة.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة السادسة (توقع العقاب)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q6" value="0" required> 0 - لا أشعر بأني أتلقى عقاباً.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="1"> 1 - أشعر بأني قد أتعرض للعقاب.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="2"> 2 - أتوقع أن أعاقب.</label>
+                    <label class="option-label"><input type="radio" name="q6" value="3"> 3 - أشعر بأني أتلقى عقاباً.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة السابعة (خيبة الأمل في الذات)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q7" value="0" required> 0 - لا أشعر بعدم الرضا عن نفسي.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="1"> 1 - أنا غير راضي عن نفسي.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="2"> 2 - أنا ممتعض من نفسي.</label>
+                    <label class="option-label"><input type="radio" name="q7" value="3"> 3 - أكره نفسي.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثامنة (لوم الذات)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q8" value="0" required> 0 - لا أشعر بأني أسوأ من الآخرين.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="1"> 1 - أنقد نفسي بسبب ضعفي وأخطائي.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="2"> 2 - ألوم نفسي معظم الوقت على أخطائي.</label>
+                    <label class="option-label"><input type="radio" name="q8" value="3"> 3 - ألوم نفسي على كل شيء سيء يحدث.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة التاسعة (الأفكار الانتحارية)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q9" value="0" required> 0 - أشعر بضيق من الحياة.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="1"> 1 - ليس لي رغبة في الحياة.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="2"> 2 - أصبحت أكره الحياة.</label>
+                    <label class="option-label"><input type="radio" name="q9" value="3"> 3 - أتمنى الموت إذا وجدت فرصة لذلك.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة العاشرة (البكاء)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q10" value="0" required> 0 - لا أبكي أكثر من المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="1"> 1 - أبكي الآن أكثر من ذي قبل.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="2"> 2 - أبكي طوال الوقت.</label>
+                    <label class="option-label"><input type="radio" name="q10" value="3"> 3 - لقد كنت قادراً على البكاء فيما مضى ولكنني الآن لا أستطيع البكاء حتى لو كانت لي رغبة.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الحادية عشر (التهيج/التوتر)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q11" value="0" required> 0 - لست متوتراً أكثر من ذي قبل.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="1"> 1 - أتضايق أو أتوتر بسرعة أكثر من ذي قبل.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="2"> 2 - أشعر بالتوتر كل الوقت.</label>
+                    <label class="option-label"><input type="radio" name="q11" value="3"> 3 - لا أتوتر أو أستثار أبداً من الأشياء التي كانت تثيرني فيما مضى.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثانية عشر (الانسحاب الاجتماعي)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q12" value="0" required> 0 - لم أفقد الاهتمام بالناس الآخرين.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="1"> 1 - إني أقل اهتماماً بالآخرين مما اعتدت أن أكون.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="2"> 2 - لقد فقدت معظم اهتمامي بالناس الآخرين.</label>
+                    <label class="option-label"><input type="radio" name="q12" value="3"> 3 - لقد فقدت كل اهتمامي بالناس الآخرين.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثالثة عشر (التردد في اتخاذ القرارات)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q13" value="0" required> 0 - اتخذ قرارات على نفس المستوى الذي اعتدت عليه.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="1"> 1 - لقد توقفت عن اتخاذ القرارات بصورة أكبر مما مضى.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="2"> 2 - أجد صعوبة أكبر في اتخاذ القرارات عما كنت أقوم به.</label>
+                    <label class="option-label"><input type="radio" name="q13" value="3"> 3 - لم أعد أستطيع اتخاذ القرارات على الإطلاق.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الرابعة عشر (تغير صورة الجسد)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q14" value="0" required> 0 - لا أشعر أني أبدو في حالة أسوأ عما اعتدت أن أكون.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="1"> 1 - يقلقني أن أبدو أكبر سناً واقل حيوية.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="2"> 2 - أشعر بأن هناك تغيرات مستديمة في مظهري تجعلني أبدو أقل حيوية.</label>
+                    <label class="option-label"><input type="radio" name="q14" value="3"> 3 - أعتقد أني أبدو قبيحاً.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الخامسة عشر (صعوبة العمل)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q15" value="0" required> 0 - أستطيع أن أقوم بعملي كما تعودت.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="1"> 1 - أحتاج لجهد كبير لكي أبدأ في عمل شيء ما.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="2"> 2 - إن علي أن اضغط على نفسي بشدة لعمل أي شيء.</label>
+                    <label class="option-label"><input type="radio" name="q15" value="3"> 3 - لا أستطيع أن أقوم بعمل أي شيء على الإطلاق.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة السادسة عشر (اضطراب النوم)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q16" value="0" required> 0 - أستطيع أن أنام كالمعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="1"> 1 - لا أنام كالمعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="2"> 2 - استيقظ قبل موعدي بساعة أو ساعتين وأجد صعوبة في النوم مرة أخرى.</label>
+                    <label class="option-label"><input type="radio" name="q16" value="3"> 3 - استيقظ قبل بضعة ساعات من موعدي المعتاد ولا أستطيع العودة للنوم مرة أخرى.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة السابعة عشر (التعب/الإعياء)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q17" value="0" required> 0 - لا أشعر بتعب أكثر من المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="1"> 1 - أتعب بسرعة عن المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="2"> 2 - أتعب من القيام بأي جهد في عمل أي شيء.</label>
+                    <label class="option-label"><input type="radio" name="q17" value="3"> 3 - إني أتعب لدرجة أنني لا أستطيع أن أقوم بأي عمل.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الثامنة عشر (فقدان الشهية)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q18" value="0" required> 0 - إن شهيتي للطعام ليست أقل من المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="1"> 1 - إن شهيتي للطعام ليست جيدة كالمعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="2"> 2 - إن شهيتي للطعام أسوأ كثيراً الآن.</label>
+                    <label class="option-label"><input type="radio" name="q18" value="3"> 3 - ليس لدي شهية على الإطلاق في الوقت الحاضر.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة التاسعة عشر (نقص الوزن)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q19" value="0" id="q19_0" required> 0 - لم ينقص وزني في الآونة الأخيرة.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="1" id="q19_1"> 1 - فقدت أكثر من كيلو جرامات من وزني.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="2" id="q19_2"> 2 - فقدت أربعة كيلو جرامات من وزني.</label>
+                    <label class="option-label"><input type="radio" name="q19" value="3" id="q19_3"> 3 - فقدت ستة كيلو جرامات من وزني.</label>
+                </div>
+                
+                <div class="diet-section" id="dietSection">
+                    <p style="margin: 0 0 5px 0; font-weight: bold; font-size:0.9rem;">ملاحظة المرفق المعتمدة: هل المفحوص خاضع حالياً لبرنامج للتخسيس (رجيم)؟</p>
+                    <div class="diet-options">
+                        <label><input type="radio" name="diet" value="yes"> نعم (يتم إعطاء صفر لهذه المجموعة)</label>
+                        <label><input type="radio" name="diet" value="no" checked> لا (تحسب الدرجة الفعلية المحددة أعلاه)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة العشرون (الانشغال بالبدن)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q20" value="0" required> 0 - لست مشغولاً على صحتي أكثر من السابق.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="1"> 1 - أنني مشغول جداً ببعض المشكلات البدنية مثل الأوجاع واضطرابات المعدة والإمساك.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="2"> 2 - أنني مشغول جداً ببعض المشكلات اليومية ومن الصعب أن أفكر في أي شيء آخر.</label>
+                    <label class="option-label"><input type="radio" name="q20" value="3"> 3 - أنني مشغول جداً ببعض المشكلات البدنية لدرجة أنني لا أستطيع أن أفكر في أي شيء آخر.</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-title">المجموعة الحادية والعشرون (فقدان الرغبة الجنسية)</div>
+                <div class="options-group">
+                    <label class="option-label"><input type="radio" name="q21" value="0" required> 0 - لم ألاحظ أي تغيرات حديثة في اهتمامي الجنسي.</label>
+                    <label class="option-label"><input type="radio" name="q21" value="1"> 1 - أنني أقل اهتماماً بالجنس عن المعتاد.</label>
+                    <label class="option-label"><input type="radio" name="q21" value="2"> 2 - لقد قل الآن اهتمامي بالجنس كثيراً.</label>
+                    <label class="option-label"><input type="radio" name="q21" value="3"> 3 - لقد فقدت اهتمامي بالجنس تماماً.</label>
+                </div>
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-submit">استخراج التقرير النفسي النهائي</button>
+    </form>
+
+    <div class="report-container" id="reportBox">
+        <div class="report-header">
+            <h2>التقرير النفسي النهائي لتطبيق مقياس بيك للاكتئاب</h2>
+            <p>مستخرج تلقائياً بناءً على معايير التصحيح والتفسير المعتمدة في المقياس</p>
+        </div>
+        
+        <table class="report-table">
+            <tr>
+                <th>اسم الفاحص:</th>
+                <td id="repExaminer"></td>
+                <th>اسم المفحوص:</th>
+                <td id="repPatient"></td>
+            </tr>
+            <tr>
+                <th>تاريخ الفحص:</th>
+                <td id="repDate"></td>
+                <th>الأداة المستخدمة:</th>
+                <td>مقياس بيك للاكتئاب (B.D.I)</td>
+            </tr>
+        </table>
+
+        <div class="result-summary">
+            <p style="font-size: 1.3rem; margin: 0 0 10px 0;">مجموع الدرجات الكلية المحققة: <strong id="repScore" style="color: #c0392b; font-size: 1.8rem;">0</strong> من 63</p>
+            <p style="font-size: 1.2rem; margin: 0;">التصنيف الاكلينيكي للحالة: <strong id="repClass" style="color: #2980b9;"></strong></p>
+        </div>
+
+        <div class="interpretation-box">
+            <h4>التفسير الإكلينيكي والدلالة النفسية للدرجة:</h4>
+            <p id="repInterpretation"></p>
+            <p style="font-size: 0.85rem; color: #7f8c8d; margin-top: 15px;">* ملاحظة توجيهية: يُعنى هذا التقرير بتقديم مؤشر إحصائي وعيادي مساعد، ولا يغني عن المقابلة والتشخيص الإكلينيكي التكاملي بواسطة الأخصائي المعالج.</p>
+        </div>
+
+        <div style="text-align: center;">
+            <button class="btn-print" onclick="window.print()">طباعة التقرير أو الحفظ كـ PDF</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // تعيين تاريخ اليوم كقيمة افتراضية
+    document.getElementById('examDate').valueAsDate = new Date();
+
+    // التحكم بظهور قسم التخسيس للسؤال 19
+    document.querySelectorAll('input[name="q19"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            const dietSection = document.getElementById('dietSection');
+            if (this.value !== "0") {
+                dietSection.style.display = 'block';
+            } else {
+                dietSection.style.display = 'none';
+                document.querySelector('input[name="diet"][value="no"]').checked = true;
+            }
+        });
+    });
+
+    // معالجة النموذج وحساب الدرجات الكلية والتفسير
+    document.getElementById('beckForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let totalScore = 0;
+        
+        for (let i = 1; i <= 21; i++) {
+            if (i === 19) {
+                let q19Val = parseInt(document.querySelector('input[name="q19"]:checked').value);
+                let isDieting = document.querySelector('input[name="diet"]:checked').value;
+                if (isDieting === 'yes') {
+                    totalScore += 0; 
+                } else {
+                    totalScore += q19Val;
+                }
+            } else {
+                totalScore += parseInt(document.querySelector(`input[name="q${i}"]:checked').value);
+            }
+        }
+
+        // تحديد التصنيف والتقرير في ضوء درجات التفسير المعتمدة
+        let classification = "";
+        let interpretationText = "";
+
+        if (totalScore >= 0 && totalScore <= 9) {
+            classification = "تقع في الحدود الطبيعية (لا توجد أعراض اكتئابية)";
+            interpretationText = "تشير الدرجة المحققة للمفحوص إلى غياب ملامح أو أعراض الاضطراب المزاجي الاكتئابي، والمفحوص يتمتع بمستوى توافق نفسي طبيعي ومستقر خلال الفترة الحالية فيما يتعلق بالدلالات البدنية والمعرفية المقاسة.";
+        } else if (totalScore >= 10 && totalScore <= 15) {
+            classification = "اكتئاب خفيف أو بسيط (Mild Depression)";
+            interpretationText = "توحي الدرجة بوجود بعض بوادر تقلبات المزاج أو أعراض اكتئابية طفيفة عابرة. قد تشير إلى شعور بالإنهاك أو الحزن المؤقت الذي يتطلب رصداً ذاتياً وتعديلاً في نمط الحياة اليومي دون الحاجة بالضرورة لتدخل علاجي مكثف.";
+        } else if (totalScore >= 16 && totalScore <= 23) {
+            classification = "اكتئاب من الدرجة المتوسطة (Moderate Depression)";
+            interpretationText = "تظهر النتيجة بوضوح وجود معاناة حقيقية من أعراض إكلينيكية متوسطة الشدة (مثل زيادة لوم الذات، صعوبة العمل والتعب). يُوصى في هذا المستوى ببدء استشارة أخصائي نفسي لتقديم الدعم المعرفي السلوكي للحد من تطور الأعراض.";
+        } else if (totalScore >= 24 && totalScore <= 36) {
+            classification = "اكتئاب شديد (Severe Depression)";
+            interpretationText = "تعكس هذه الدرجة مؤشراً إكلينيكياً مرتفعاً يعبر عن اضطراب واضح وحاد يؤثر سلباً بشكل مباشر على جودة حياة المفحوص، وظائفه المهنية أو الاجتماعية. تستوجب الحالة تدخلاً علاجياً مهنياً منظماً (نفسي وسلوكي).";
+        } else if (totalScore >= 37) {
+            classification = "اكتئاب شديد جداً وحاد (Extremely Severe Depression)";
+            interpretationText = "تعتبر هذه الدرجة من المؤشرات السريرية الحرجة والقصوى التي تبرز تدهوراً حاداً في الحالة الوجدانية والبدنية للمفحوص (ولا سيما إذا اقترنت بارتفاع الدرجة في خيارات المجموعة التاسعة). تتطلب الحالة تدخلاً طبياً ونفسياً فورياً وتكاملياً لوضع خطة علاجية عاجلة.";
+        }
+
+        // تعبئة حقول التقرير النهائي بالبيانات الشخصية والسريرية المحسوبة
+        document.getElementById('repExaminer').innerText = document.getElementById('examinerName').value;
+        document.getElementById('repPatient').innerText = document.getElementById('patientName').value;
+        
+        const dateVal = new Date(document.getElementById('examDate').value);
+        document.getElementById('repDate').innerText = dateVal.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+        
+        document.getElementById('repScore').innerText = totalScore;
+        document.getElementById('repClass').innerText = classification;
+        document.getElementById('repInterpretation').innerText = interpretationText;
+
+        // إظهار صندوق التقرير النهائي وعمل تمديد تلقائي للرؤية
+        const reportBox = document.getElementById('reportBox');
+        reportBox.style.display = 'block';
+        reportBox.scrollIntoView({ behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>

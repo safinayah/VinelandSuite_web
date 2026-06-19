@@ -1,0 +1,11 @@
+run = "npm install && node server.js"
+entrypoint = "server.js"
+modules = ["nodejs-20"]
+
+[env]
+DATA_DIR = "data"
+NODE_ENV = "production"
+
+[[ports]]
+localPort = 3000
+externalPort = 80

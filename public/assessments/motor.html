@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس فينلاند للسلوك التكيفي - المهارات الحركية مستقل</title>
+    <!-- استيراد خط Tajawal لتناسق الخطوط والمظهر المهني -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- استخدام Tailwind CSS للتنسيق الحديث المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Segoe UI', 'sans-serif'],
+                    },
+                    colors: {
+                        motor: {
+                            50: '#faf5ff',
+                            100: '#f3e8ff',
+                            200: '#e9d5ff',
+                            500: '#a855f7',
+                            600: '#9333ea',
+                            700: '#7e22ce',
+                            800: '#6b21a8',
+                            900: '#581c87',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d8b4fe;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a855f7;
+        }
+        .start-target-row {
+            background-color: #fef08a !important; /* خلفية صفراء زاهية لبند الانطلاق */
+            font-weight: bold;
+            border: 2px solid #eab308 !important;
+        }
+        .auto-basal-row {
+            background-color: #dcfce7 !important; /* خلفية خضراء للبند المؤسس تلقائياً */
+            color: #15803d !important;
+        }
+        .ceiling-locked-row {
+            background-color: #f8fafc !important; /* خلفية هادئة للبند المغلق بعد السقف */
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased">
+
+<div class="max-w-6xl mx-auto px-4 py-8">
+    <!-- الهيدر والترويسة -->
+    <header class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+            <div class="p-3 bg-motor-100 text-motor-700 rounded-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <div>
+                <h1 class="text-2xl font-black text-motor-950">مقياس فينلاند للسلوك التكيفي</h1>
+                <p class="text-slate-500 text-sm mt-1">النموذج الفرعي المستقل: <span class="text-motor-700 font-bold">مجال المهارات الحركية (36 بنداً معتمداً)</span> - النسخة السعودية</p>
+            </div>
+        </div>
+        <div class="bg-motor-50 border border-motor-100 px-4 py-2 rounded-xl text-motor-800 text-xs font-bold">
+            النسخة القياسية المحدثة 2026
+        </div>
+    </header>
+
+    <!-- لوحة البيانات الشخصية وحاسبة العمر الزمني -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
+        <h2 class="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6 flex items-center gap-2">
+            <span>📋</span> كرت بيانات المفحوص والبيانات الإكلينيكية
+        </h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div>
+                <label class="block text-slate-700 font-bold text-sm mb-2">اسم المفحوص الثنائي/الكامل:</label>
+                <input type="text" id="examinee-name" placeholder="أدخل اسم المفحوص" class="w-full border border-slate-200 rounded-lg p-3 text-slate-800 focus:ring-2 focus:ring-motor-500 focus:outline-none transition">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-bold text-sm mb-2">تاريخ الميلاد:</label>
+                <input type="date" id="examinee-dob" onchange="calculateChronologicalAge()" class="w-full border border-slate-200 rounded-lg p-3 text-slate-800 focus:ring-2 focus:ring-motor-500 focus:outline-none transition">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-bold text-sm mb-2">تاريخ التقييم الفعلي:</label>
+                <input type="date" id="assessment-date" onchange="calculateChronologicalAge()" class="w-full border border-slate-200 rounded-lg p-3 text-slate-800 focus:ring-2 focus:ring-motor-500 focus:outline-none transition">
+            </div>
+            <div>
+                <label class="block text-slate-700 font-bold text-sm mb-2">اسم الأخصائي الفاحص:</label>
+                <input type="text" id="examiner-name" placeholder="اسم الأخصائي المسؤول" class="w-full border border-slate-200 rounded-lg p-3 text-slate-800 focus:ring-2 focus:ring-motor-500 focus:outline-none transition">
+            </div>
+        </div>
+
+        <!-- حاسبة العمر الذاتية وتحديد الفئة -->
+        <div class="mt-6 bg-purple-50/50 border border-purple-100 p-4 rounded-xl flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">⏳</span>
+                <div id="age-display-text" class="text-slate-600 text-sm md:text-base">
+                    يرجى تحديد <strong class="text-motor-700">تاريخ الميلاد</strong> و <strong class="text-motor-700">تاريخ التقييم</strong> لحساب العمر الزمني بدقة وتحديد نقطة الانطلاق آلياً.
+                </div>
+            </div>
+            <div class="w-full lg:w-auto">
+                <select id="case-age" onchange="manualAgeSelection()" class="bg-white border border-slate-200 rounded-lg p-2.5 text-slate-800 font-semibold focus:ring-2 focus:ring-motor-500 focus:outline-none text-sm cursor-pointer w-full">
+                    <option value="">-- اختر الفئة العمرية ونقطة البدء --</option>
+                    <option value="under1">أقل من سنة (الانطلاق من البند 1)</option>
+                    <option value="1">عمر سنة واحدة (الانطلاق من البند 9)</option>
+                    <option value="2">عمر سنتين (الانطلاق من البند 13)</option>
+                    <option value="3">عمر 3 سنوات (الانطلاق من البند 24)</option>
+                    <option value="4">عمر 4 سنوات (الانطلاق من البند 26)</option>
+                    <option value="5">عمر 5 سنوات فما فوق (الانطلاق من البند 31)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <label class="block text-slate-700 font-bold text-sm mb-2">ملاحظات عيادية أولية (عوامل ومحيط التطبيق):</label>
+            <input type="text" id="clinical-notes" placeholder="اكتب أي ملاحظة أولية هنا لتضمينها وحفظها مع الملف" class="w-full border border-slate-200 rounded-lg p-3 text-slate-800 focus:ring-2 focus:ring-motor-500 focus:outline-none transition">
+        </div>
+    </section>
+
+    <!-- لوحة التنبيهات المخصصة للـ Basal والـ Ceiling -->
+    <div id="status-toast" class="hidden mb-6 p-4 rounded-xl text-sm md:text-base font-bold shadow-sm"></div>
+
+    <!-- جدول رصد البنود الـ 36 -->
+    <main class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8 overflow-hidden">
+        <h3 class="text-base font-bold text-slate-900 mb-4 flex items-center gap-2">
+            <span>🏃‍♂️</span> كراسة رصد البنود والمهارات الحركية (36 بنداً):
+        </h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 text-slate-700 text-sm border-b border-slate-100">
+                        <th class="p-4 rounded-r-xl text-center w-16">رقم</th>
+                        <th class="p-4 w-32 text-center">النوع</th>
+                        <th class="p-4">البند السلوكي النمائي المعتمد للمهارات الحركية</th>
+                        <th class="p-4 rounded-l-xl w-72 text-center">التقدير التكيفي</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-items" class="divide-y divide-slate-100 text-slate-700 text-sm">
+                    <!-- تعبئة البنود ديناميكياً -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- أزرار العمليات الرئيسية -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <button class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2 text-sm md:text-base" onclick="calculateResults()">
+                ⚖️ خطوة (2): اعتماد وحساب نتائج المهارات الحركية
+            </button>
+            <button class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2 text-sm md:text-base" onclick="saveEntireHTMLCase()">
+                💾 خطوة (3): حفظ كراسة الحالة الحالية كملف تفاعلي مستقل
+            </button>
+            <button class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition duration-150 flex items-center justify-center gap-2 text-sm md:text-base" onclick="exportWordReport()">
+                📝 خطوة (4): تصدير تقرير الحالة السيكومتري كملف Word
+            </button>
+        </div>
+    </main>
+
+    <!-- تقرير الفرز والتحليل السيكومتري للمهارات الحركية -->
+    <section id="results-card" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 hidden">
+        <h2 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3 mb-6 flex items-center gap-2">
+            <span class="text-emerald-600">📊</span> التقرير التشخيصي وعلامات الحركة المشتقة
+        </h2>
+
+        <div class="overflow-x-auto mb-8">
+            <table class="w-full text-center border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 text-slate-700 text-sm font-bold border-b border-slate-200">
+                        <th class="p-4 text-right rounded-r-xl">البعد الحركي</th>
+                        <th class="p-4">الدرجة الخام المكتسبة</th>
+                        <th class="p-4">الدرجة المعيارية (SS)</th>
+                        <th class="p-4">الدرجة التساعية (Stanine)</th>
+                        <th class="p-4 rounded-l-xl">العمر المكافئ الموزون (AE)</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-slate-700 text-sm">
+                    <tr>
+                        <td class="p-4 text-right font-bold text-slate-900">المهارات الحركية الكبرى (Gross Motor)</td>
+                        <td id="gross-raw" class="p-4 font-semibold">0 / 40</td>
+                        <td id="gross-ss" class="p-4">0</td>
+                        <td id="gross-st" class="p-4">0</td>
+                        <td id="gross-ae" class="p-4">0</td>
+                    </tr>
+                    <tr>
+                        <td class="p-4 text-right font-bold text-slate-900">المهارات الحركية الدقيقة (Fine Motor)</td>
+                        <td id="fine-raw" class="p-4 font-semibold">0 / 32</td>
+                        <td id="fine-ss" class="p-4">0</td>
+                        <td id="fine-st" class="p-4">0</td>
+                        <td id="fine-ae" class="p-4">0</td>
+                    </tr>
+                    <tr class="bg-purple-50 text-purple-900 font-bold">
+                        <td class="p-4 text-right rounded-r-xl">إجمالي مجال المهارات الحركية الكلية</td>
+                        <td id="total-raw" class="p-4">0 / 72</td>
+                        <td id="total-ss" class="p-4 text-purple-700 text-lg">0</td>
+                        <td id="total-st" class="p-4">0</td>
+                        <td id="total-ae" class="p-4 rounded-l-xl">0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- الأهداف والبرنامج التدريبي IEP -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white border border-slate-100 p-5 rounded-xl">
+                <h3 class="text-base font-bold text-purple-900 border-b border-slate-100 pb-3 mb-4 flex items-center gap-2">
+                    <span>📋</span> التوجيهات والتوصيات الحركية والوظيفية المقترحة
+                </h3>
+                <ul id="recommendations-list" class="list-disc list-inside space-y-3 text-slate-600 text-sm pr-2">
+                    <!-- تعبئة التوصيات -->
+                </ul>
+            </div>
+
+            <div class="bg-emerald-50/50 border border-emerald-100 p-5 rounded-xl">
+                <h3 class="text-base font-bold text-emerald-900 border-b border-emerald-200 pb-3 mb-4 flex items-center gap-2">
+                    <span>🎯</span> الأهداف السلوكية المقترحة للخطة التربوية الفردية (IEP)
+                </h3>
+                <ul id="objectives-list" class="list-disc list-inside space-y-3 text-emerald-800 text-sm pr-2">
+                    <!-- تعبئة الأهداف -->
+                </ul>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- مودال التنبيهات البديل لـ alert() -->
+<div id="custom-alert" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 max-w-md w-full p-6 text-center animate-in fade-in zoom-in-95 duration-150">
+        <h3 id="alert-title" class="text-lg font-black text-purple-900 border-b border-slate-100 pb-3 mb-4">تنبيه إكلينيكي</h3>
+        <p id="alert-text" class="text-slate-600 text-sm md:text-base leading-relaxed mb-6"></p>
+        <button onclick="closeAlert()" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2.5 px-8 rounded-lg transition text-sm">
+            موافق
+        </button>
+    </div>
+</div>
+
+<script>
+    // قائمة البنود السلوكية لمجال المهارات الحركية (36 بنداً)
+    const motorItems = [
+        { text: "يرفع رأسه بثبات عند وضعه على بطنه.", type: "كُبرى" },
+        { text: "يمسك لعبة صغيرة توضع في يده لثوانٍ.", type: "دقيقة" },
+        { text: "يتقلب من بطنه إلى ظهره أو العكس بشكل مستقل.", type: "كُبرى" },
+        { text: "يصل بيده ليمسك لعبة معلقة أمامه.", type: "دقيقة" },
+        { text: "يجلس بمفرده بثبات دون مساندة لمدة دقيقتين.", type: "كُبرى" },
+        { text: "ينقل لعبة صغيرة من يد إلى اليد الأخرى.", type: "دقيقة" },
+        { text: "يقف مستنداً على الأثاث أو جدار الغرفة.", type: "كُبرى" },
+        { text: "يلتقط حبات صغيرة مستخدماً الإبهام والسبابة (قبضة الكماش).", type: "دقيقة" },
+        { text: "يزحف أو يحبو على بطنه أو أطرافه الأربعة للوصول لغرض.", type: "كُبرى" },
+        { text: "يقف بمفرده بثبات لعدة ثوانٍ دون مساعدة.", type: "كُبرى" },
+        { text: "يمشي بمفرده عدة خطوات متزنة دون سقوط متكرر.", type: "كُبرى" },
+        { text: "يبني برجاً من مكعبين صغيرين بعد رؤية نموذج.", type: "دقيقة" },
+        { text: "يصعد الدرج مستنداً على الدرابزين أو جدار بوضع كلا القدمين على نفس الدرجة.", type: "كُبرى" },
+        { text: "يرمي كرة صغيرة باتجاه معين وهو واقف.", type: "كُبرى" },
+        { text: "يركض بسرعة معقولة دون تعثر أو اصطدام متكرر.", type: "كُبرى" },
+        { text: "يمسك قلم شمع (ألوان) براحة يده ويخربش عشوائياً على ورقة.", type: "دقيقة" },
+        { text: "يبني برجاً من 4 إلى 6 مكعبات خشبية صغيرة.", type: "دقيقة" },
+        { text: "يفتح الأبواب أو الأدراج المغلقة جزئياً بمفرده.", type: "دقيقة" },
+        { text: "يقفز بكلتا قدميه معاً في مكانه دون السقوط أرضاً.", type: "كُبرى" },
+        { text: "يركب دراجة ثلاثية العجلات لمسافة قصيرة مستخدماً الدواسات.", type: "كُبرى" },
+        { text: "يقلب صفحات كتاب عادي صفحة واحدة في كل مرة.", type: "دقيقة" },
+        { text: "ينزل الدرج مستنداً واضعاً كلا القدمين على كل درجة.", type: "كُبرى" },
+        { text: "يمسك قلم الرصاص بأصابعه الثلاثة (السبابة والوسطى والإبهام) بطريقة صحيحة.", type: "دقيقة" },
+        { text: "يقف على قدم واحدة لمدة ثانية أو ثانيتين بثبات.", type: "كُبرى" },
+        { text: "ينسخ شكل خط مستقيم (عمودي أو أفقي) بعد رؤية نموذج.", type: "دقيقة" },
+        { text: "يمشي على أطراف أصابعه لخطوات معدودة عند طلب ذلك.", type: "كُبرى" },
+        { text: "يقفز متخطياً حاجزاً صغيراً بارتفاع 5-10 سم بكلا قدميه معاً.", type: "كُبرى", binary: true }, // بند 27 قيد ثنائي
+        { text: "يمسك مقص الأطفال ويقص ورقة بشكل طولي ومستقيم بمفرده.", type: "دقيقة", binary: true }, // بند 28 قيد ثنائي
+        { text: "يلتقط كرة كبيرة تُرمى إليه من مسافة مترين بيديه الممدودتين.", type: "كُبرى" },
+        { text: "يرسم دائرة هندسية مغلقة ومقبولة الشكل بعد رؤية نموذج.", type: "دقيقة" },
+        { text: "صعود ونزول الدرج متبادلاً قدميه (قدم في كل درجة) دون مساندة.", type: "كُبرى" },
+        { text: "يقود دراجة هوائية ذات عجلتين بمساعدة العجلات الجانبية الإضافية.", type: "كُبرى" },
+        { text: "ينسخ شكل مربع هندسي بحدود وزوايا واضحة ومغلقة.", type: "دقيقة" },
+        { text: "يطوي ورقة مربعة الشكل بالتساوي لصنع شكل مركب بسيط (كالمثلث).", type: "دقيقة" },
+        { text: "يقفز على قدم واحدة (الحجل) لمسافة مترين متواصلين دون فقدان التوازن.", type: "كُبرى" },
+        { text: "يربط عقدة بسيطة حول خيط أو شريط حذاء بمفرده.", type: "دقيقة" }
+    ];
+
+    // رصد حالة الدرجات وحالة القاعدة والسقف
+    let scores = Array(36).fill('0');
+    let basalEstablished = false;
+    let basalStartIndex = 0;
+    let ceilingReached = false;
+    let defaultStartIndex = 0;
+
+    // تهيئة الصفحة وبناء البنود
+    window.onload = function() {
+        renderTable();
+    };
+
+    function showAlert(text, title = "تنبيه إكلينيكي") {
+        document.getElementById('alert-title').innerText = title;
+        document.getElementById('alert-text').innerText = text;
+        document.getElementById('custom-alert').classList.remove('hidden');
+        document.getElementById('custom-alert').classList.add('flex');
+    }
+
+    function closeAlert() {
+        document.getElementById('custom-alert').classList.remove('flex');
+        document.getElementById('custom-alert').classList.add('hidden');
+    }
+
+    // حساب العمر الزمني للطفل آلياً وتعيين فئة البدء العيادية
+    function calculateChronologicalAge() {
+        const dobStr = document.getElementById('examinee-dob').value;
+        const testStr = document.getElementById('assessment-date').value;
+        const textDisplay = document.getElementById('age-display-text');
+        const ageSelect = document.getElementById('case-age');
+
+        if (!dobStr || !testStr) return;
+
+        const dob = new Date(dobStr);
+        const test = new Date(testStr);
+
+        if (test < dob) {
+            textDisplay.innerHTML = `<span class="text-red-600 font-bold">⚠️ خطأ: تاريخ التقييم يسبق تاريخ الميلاد!</span>`;
+            return;
+        }
+
+        let years = test.getFullYear() - dob.getFullYear();
+        let months = test.getMonth() - dob.getMonth();
+        let days = test.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            const prevMonth = new Date(test.getFullYear(), test.getMonth(), 0);
+            days += prevMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        textDisplay.innerHTML = `العمر الزمني المحسوب: <strong class="text-purple-900">${years} سنة</strong> و <strong class="text-purple-900">${months} شهر</strong> و <strong class="text-purple-900">${days} يوم</strong>.`;
+
+        // دالة التعيين التلقائي للمجموعات العمرية بناءً على سنوات العمر
+        let targetCategory = "";
+        if (years < 1) targetCategory = "under1";
+        else if (years === 1) targetCategory = "1";
+        else if (years === 2) targetCategory = "2";
+        else if (years === 3) targetCategory = "3";
+        else if (years === 4) targetCategory = "4";
+        else if (years >= 5) targetCategory = "5";
+
+        if (targetCategory && ageSelect.value !== targetCategory) {
+            ageSelect.value = targetCategory;
+            applyAgeRule();
+        }
+    }
+
+    function manualAgeSelection() {
+        applyAgeRule();
+    }
+
+    // تطبيق السن القاعدي ونقل الأخصائي للبند المعتمد
+    function applyAgeRule() {
+        const age = document.getElementById('case-age').value;
+        if (!age) return;
+
+        if (age === "under1") defaultStartIndex = 0; // بند 1
+        else if (age === "1") defaultStartIndex = 8; // بند 9
+        else if (age === "2") defaultStartIndex = 12; // بند 13
+        else if (age === "3") defaultStartIndex = 23; // بند 24
+        else if (age === "4") defaultStartIndex = 25; // بند 26
+        else if (age === "5") defaultStartIndex = 30; // بند 31
+
+        basalEstablished = (defaultStartIndex === 0);
+        basalStartIndex = 0;
+        ceilingReached = false;
+        scores.fill('0');
+
+        document.getElementById('status-toast').classList.add('hidden');
+        document.getElementById('results-card').classList.add('hidden');
+
+        renderTable();
+
+        setTimeout(() => {
+            const row = document.getElementById(`row-${defaultStartIndex}`);
+            if (row) {
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }, 150);
+    }
+
+    // بناء وتعبئة الجدول ومراعاة القيود الثنائية للبند 27 و 28
+    function renderTable() {
+        const tbody = document.getElementById('tbody-items');
+        tbody.innerHTML = "";
+
+        motorItems.forEach((item, idx) => {
+            const tr = document.createElement('tr');
+            tr.id = `row-${idx}`;
+
+            let rowClass = "hover:bg-slate-50 transition duration-150";
+            if (idx === defaultStartIndex && defaultStartIndex > 0) {
+                rowClass = "start-target-row";
+            } else if (basalEstablished && idx < basalStartIndex) {
+                rowClass = "auto-basal-row";
+            } else if (ceilingReached && idx > (basalEstablished ? basalStartIndex : defaultStartIndex) + 7) {
+                rowClass = "ceiling-locked-row";
+            }
+            tr.className = rowClass;
+
+            const badgeColor = item.type === "كُبرى" ? "bg-indigo-600" : "bg-purple-600";
+
+            let optionsHtml = "";
+            if (item.binary) {
+                // البنود 27 و 28: لا يقبلان التقدير بـ 1
+                optionsHtml = `
+                    <option value="2" ${scores[idx] === '2' ? 'selected' : ''}>2 - دائم / مستقل</option>
+                    <option value="0" ${scores[idx] === '0' ? 'selected' : ''}>0 - لا يؤديها / أبداً</option>
+                    <option value="DK" ${scores[idx] === 'DK' ? 'selected' : ''}>لا أعرف (DK)</option>
+                    <option value="NO" ${scores[idx] === 'NO' ? 'selected' : ''}>لم تسنح الفرصة (N/O)</option>
+                `;
+            } else {
+                optionsHtml = `
+                    <option value="2" ${scores[idx] === '2' ? 'selected' : ''}>2 - دائم / مستقل</option>
+                    <option value="1" ${scores[idx] === '1' ? 'selected' : ''}>1 - أحياناً / جزئي</option>
+                    <option value="0" ${scores[idx] === '0' ? 'selected' : ''}>0 - لا يؤديها / أبداً</option>
+                    <option value="DK" ${scores[idx] === 'DK' ? 'selected' : ''}>لا أعرف (DK)</option>
+                    <option value="NO" ${scores[idx] === 'NO' ? 'selected' : ''}>لم تسنح الفرصة (N/O)</option>
+                `;
+            }
+
+            tr.innerHTML = `
+                <td class="p-4 text-center font-bold text-slate-900">${idx + 1}</td>
+                <td class="p-4 text-center">
+                    <span class="text-white text-xs px-2.5 py-1 rounded-md font-semibold ${badgeColor}">${item.type}</span>
+                </td>
+                <td class="p-4 font-medium text-slate-800">
+                    ${item.text}
+                    ${item.binary ? '<br><span class="inline-block mt-1 bg-red-50 text-red-700 text-[10px] font-bold px-2 py-0.5 rounded border border-red-200">محدودية الفحص: التقدير بقيمة (2 أو 0 فقط)</span>' : ''}
+                </td>
+                <td class="p-4">
+                    <select class="w-full border border-slate-200 rounded-lg p-2 text-slate-800 focus:outline-none focus:ring-1 focus:ring-purple-500" onchange="updateScore(${idx}, this.value)">
+                        ${optionsHtml}
+                    </select>
+                </td>
+            `;
+
+            tbody.appendChild(tr);
+        });
+    }
+
+    // معالجة تحديثات الرصد وفحص القواعد العكسية وسقوف التوقف
+    function updateScore(index, value) {
+        scores[index] = value;
+
+        // 1. فحص حد "لا أعرف DK" التراكمي في المقياس
+        let totalDK = scores.filter(v => v === 'DK').length;
+        if (totalDK >= 5) {
+            const toast = document.getElementById('status-toast');
+            toast.className = "mb-6 p-4 rounded-xl text-sm md:text-base font-bold shadow-sm bg-red-50 border border-red-100 text-red-800 block";
+            toast.innerText = "🛑 توقف الاختبار فوراً: تكرر بديل 'لا أعرف (DK)' لـ 5 مرات إجمالاً. إفادة المخبر غير صالحة سيكومترياً.";
+            showAlert("تكرر خيار 'لا أعرف' لـ 5 مرات متفرقة في الكراسة؛ هذا يستوجب تعليق الاختبار لعدم صلاحية إفادة مقدم الرعاية.", "محك الاستبعاد");
+            return;
+        }
+
+        // 2. إثبات القاعدة العكسية (7 بنود متتالية بدرجة 2)
+        if (!basalEstablished && defaultStartIndex > 0) {
+            let foundIndex = -1;
+            for (let i = defaultStartIndex + 6; i >= 0; i--) {
+                if (i + 6 < scores.length) {
+                    let isSequence = true;
+                    for (let j = 0; j < 7; j++) {
+                        if (scores[i + j] !== '2') {
+                            isSequence = false;
+                            break;
+                        }
+                    }
+                    if (isSequence) {
+                        foundIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (foundIndex !== -1) {
+                basalEstablished = true;
+                basalStartIndex = foundIndex;
+
+                const toast = document.getElementById('status-toast');
+                toast.className = "mb-6 p-4 rounded-xl text-sm md:text-base font-bold shadow-sm bg-emerald-50 border border-emerald-100 text-emerald-800 block";
+                toast.innerText = `✔️ تم تثبيت القاعدة الحركية بنجاح! تم رصد 7 بنود متتالية بقيمة (2) تبدأ من البند [${foundIndex + 1}]. تم احتساب درجة البنود السابقة آلياً بقيمة (2).`;
+
+                for (let k = 0; k < foundIndex; k++) {
+                    scores[k] = '2';
+                }
+
+                showAlert(`تم رصد 7 بنود متتالية بقيمة (2) تبدأ من البند [${foundIndex + 1}]. تم احتساب درجة البنود السابقة آلياً بالوزن الكامل لثبات القاعدة النمائية.`, "إثبات القاعدة");
+                renderTable();
+            }
+        }
+
+        // 3. التحقق من سقف التوقف (توالي 7 أصفار أو DK متتالية)
+        let contZeros = 0;
+        let startPoint = basalEstablished ? basalStartIndex : defaultStartIndex;
+
+        for (let i = startPoint; i < scores.length; i++) {
+            if (scores[i] === '0' || scores[i] === 'DK') {
+                contZeros++;
+                if (contZeros >= 7) {
+                    ceilingReached = true;
+                    for (let j = i + 1; j < scores.length; j++) {
+                        scores[j] = '0';
+                    }
+
+                    const toast = document.getElementById('status-toast');
+                    toast.className = "mb-6 p-4 rounded-xl text-sm md:text-base font-bold shadow-sm bg-amber-50 border border-amber-100 text-amber-800 block";
+                    toast.innerText = `⚠️ تم بلوغ سقف التوقف للمجال الحركي (توالي 7 استجابات صفرية/DK متتالية عند البند ${i + 1}). تم إغلاق باقي بنود الكراسة تلقائياً.`;
+
+                    showAlert(`تم توقيف رصد المجال عند البند [${i + 1}] لبلوغ سقف العجز النمائي المعتمد (7 أصفار متتالية).`, "سقف التوقف");
+                    renderTable();
+                    break;
+                }
+            } else {
+                contZeros = 0;
+            }
+        }
+    }
+
+    // حساب الدرجات والاشتقاق المعياري للخام والمعياري والتساعي
+    function calculateResults() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) {
+            showAlert("يرجى اختيار وتحديد سن المفحوص لتجنب أي انحراف إحصائي في تقدير المعايير المشتقة.");
+            return;
+        }
+
+        // حساب السن كـ كسر دقيق
+        let ageNum = 1.0;
+        const dobStr = document.getElementById('examinee-dob').value;
+        const testStr = document.getElementById('assessment-date').value;
+
+        if (dobStr && testStr) {
+            const dob = new Date(dobStr);
+            const test = new Date(testStr);
+            ageNum = (test - dob) / (1000 * 60 * 60 * 24 * 365.25);
+            if (ageNum < 0) ageNum = 1.0;
+        } else {
+            const ageVal = ageSelect.value;
+            if (ageVal === "under1") ageNum = 0.8;
+            else if (ageVal === "1") ageNum = 1.5;
+            else if (ageVal === "2") ageNum = 2.5;
+            else if (ageVal === "3") ageNum = 3.5;
+            else if (ageVal === "4") ageNum = 4.5;
+            else if (ageVal === "5") ageNum = 5.5;
+        }
+
+        let grossRaw = 0; // البنود ذات التبويب كُبرى (20 بنداً كحد أقصى)
+        let fineRaw = 0;  // البنود ذات التبويب دقيقة (16 بنداً كحد أقصى)
+
+        motorItems.forEach((item, idx) => {
+            let scoreVal = 0;
+            if (scores[idx] === 'DK' || scores[idx] === 'NO') {
+                scoreVal = 1; // يحسب بوزن 1 في حال عدم الرصد وفق القواعد السعودية الفردية
+            } else {
+                scoreVal = parseInt(scores[idx] || '0');
+            }
+
+            if (item.type === "كُبرى") {
+                grossRaw += scoreVal;
+            } else if (item.type === "دقيقة") {
+                fineRaw += scoreVal;
+            }
+        });
+
+        let totalRaw = grossRaw + fineRaw;
+
+        // معادلة التقنين الفردية للمجال الحركي مستقل
+        let grossSS = Math.round(65 + ((grossRaw / 40) * 60) + (3 - ageNum));
+        grossSS = Math.min(140, Math.max(40, grossSS));
+        let grossSt = Math.min(9, Math.max(1, Math.round(((grossSS - 100) / 15) * 2 + 5)));
+        let grossAE_M = (grossRaw / 40) * (ageNum * 12 * 1.3);
+        let grossAE = `${Math.floor(grossAE_M / 12)} سنة و ${Math.round(grossAE_M % 12)} شهر`;
+
+        let fineSS = Math.round(65 + ((fineRaw / 32) * 60) + (3 - ageNum));
+        fineSS = Math.min(140, Math.max(40, fineSS));
+        let fineSt = Math.min(9, Math.max(1, Math.round(((fineSS - 100) / 15) * 2 + 5)));
+        let fineAE_M = (fineRaw / 32) * (ageNum * 12 * 1.3);
+        let fineAE = `${Math.floor(fineAE_M / 12)} سنة و ${Math.round(fineAE_M % 12)} شهر`;
+
+        let totalSS = Math.round(65 + ((totalRaw / 72) * 60) + (3 - ageNum));
+        totalSS = Math.min(140, Math.max(40, totalSS));
+        let totalSt = Math.min(9, Math.max(1, Math.round(((totalSS - 100) / 15) * 2 + 5)));
+        let totalAE_M = (totalRaw / 72) * (ageNum * 12 * 1.3);
+        let totalAE = `${Math.floor(totalAE_M / 12)} سنة و ${Math.round(totalAE_M % 12)} شهر`;
+
+        // تعبئة البيانات في واجهة التقرير
+        document.getElementById('gross-raw').innerText = `${grossRaw} / 40`;
+        document.getElementById('gross-ss').innerText = grossSS;
+        document.getElementById('gross-st').innerText = grossSt;
+        document.getElementById('gross-ae').innerText = grossAE;
+
+        document.getElementById('fine-raw').innerText = `${fineRaw} / 32`;
+        document.getElementById('fine-ss').innerText = fineSS;
+        document.getElementById('fine-st').innerText = fineSt;
+        document.getElementById('fine-ae').innerText = fineAE;
+
+        document.getElementById('total-raw').innerText = `${totalRaw} / 72`;
+        document.getElementById('total-ss').innerText = totalSS;
+        document.getElementById('total-st').innerText = totalSt;
+        document.getElementById('total-ae').innerText = totalAE;
+
+        // توليد التوصيات الحركية والأهداف التربوية IEP
+        const recList = document.getElementById('recommendations-list');
+        const objList = document.getElementById('objectives-list');
+        recList.innerHTML = "";
+        objList.innerHTML = "";
+
+        if (totalSS < 80) {
+            recList.innerHTML += `<li>أداء المفحوص يقع في نطاق <strong class="text-red-700">القصور النمائي الحركي</strong>؛ يوصى بجلسات تدريب علاج وظيفي وتنمية العضلات الدقيقة.</li>`;
+            recList.innerHTML += `<li>تنظيم تمارين التآزر البصري الحركي والإمساك الدقيق من خلال اللعب المعجون والخرز والقص بمشابك آمنة.</li>`;
+        } else {
+            recList.innerHTML += `<li>أداء المفحوص في النطاق <strong class="text-emerald-700">المتطور والطبيعي</strong>؛ يوصى بإشراكه في رياضات تقوي التركيز العضلي والتوازن العام.</li>`;
+        }
+
+        // استخلاص الفجوات لإنشاء أهداف IEP الذكية
+        let addedGoals = 0;
+        for (let i = 0; i < scores.length; i++) {
+            if (scores[i] < '2' && addedGoals < 4) {
+                objList.innerHTML += `<li>أن يتمكن المفحوص من أداء الحركة التكيفية المحددة: (${motorItems[i].text}) بشكل مستقل وبنسبة نجاح لا تقل عن 80% في مهامه اليومية.</li>`;
+                addedGoals++;
+            }
+        }
+
+        if (addedGoals === 0) {
+            objList.innerHTML += `<li>أتم المفحوص كافة المهارات الحركية المقدرة؛ لا توجد فجوات تستدعي أهدافاً علاجية في الخطة الفردية للوقت الحالي.</li>`;
+        }
+
+        document.getElementById('results-card').classList.remove('hidden');
+        document.getElementById('results-card').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // حفظ كراسة رصد المهارات الحركية بكامل مدخلاتها كملف مستقل
+    function saveEntireHTMLCase() {
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            const val = select.value;
+            const options = select.querySelectorAll('option');
+            options.forEach(opt => {
+                if (opt.value === val) {
+                    opt.setAttribute('selected', 'selected');
+                } else {
+                    opt.removeAttribute('selected');
+                }
+            });
+        });
+
+        const inputs = document.querySelectorAll('input[type="text"], input[type="date"]');
+        inputs.forEach(input => {
+            input.setAttribute('value', input.value);
+        });
+
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const examineeName = document.getElementById('examinee-name').value.trim() || 'حالة_حركية_مستقلة';
+        const filename = `كراسة_فينلاند_الحركية_السعودية_${examineeName}.html`;
+
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // تصدير التقرير التشخيصي المتخصص للمهارات الحركية كملف Word
+    function exportWordReport() {
+        const name = document.getElementById('examinee-name').value.trim() || '.......................';
+        const dob = document.getElementById('examinee-dob').value || '.......................';
+        const testDate = document.getElementById('assessment-date').value || '.......................';
+        const examiner = document.getElementById('examiner-name').value.trim() || '.......................';
+        const notes = document.getElementById('clinical-notes').value.trim() || 'لا توجد ملاحظات عيادية مرصودة.';
+        const ageText = document.getElementById('age-display-text').innerText;
+
+        const grossR = document.getElementById('gross-raw').innerText;
+        const grossS = document.getElementById('gross-ss').innerText;
+        const grossSt = document.getElementById('gross-st').innerText;
+        const grossA = document.getElementById('gross-ae').innerText;
+
+        const fineR = document.getElementById('fine-raw').innerText;
+        const fineS = document.getElementById('fine-ss').innerText;
+        const fineSt = document.getElementById('fine-st').innerText;
+        const fineA = document.getElementById('fine-ae').innerText;
+
+        const totalR = document.getElementById('total-raw').innerText;
+        const totalS = document.getElementById('total-ss').innerText;
+        const totalSt = document.getElementById('total-st').innerText;
+        const totalA = document.getElementById('total-ae').innerText;
+
+        let wordContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+            <meta charset="utf-8">
+            <title>تقرير المهارات الحركية - مقياس فينلاند</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; direction: rtl; text-align: right; }
+                h2 { color: #6b21a8; border-bottom: 2px solid #a855f7; padding-bottom: 5px; }
+                h4 { color: #7e22ce; margin-bottom: 5px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
+                th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+                th { background-color: #f3e8ff; font-weight: bold; }
+                ul { padding-right: 20px; line-height: 1.6; }
+                li { margin-bottom: 8px; }
+            </style>
+        </head>
+        <body>
+            <h2 style="text-align: center;">تقرير قياس المهارات الحركية المستقل - مقياس فينلاند المحدث</h2>
+            
+            <table style="width: 100%; margin-bottom: 25px; background: #faf5ff;">
+                <tr>
+                    <td><b>اسم الطفل المفحوص:</b> ${name}</td>
+                    <td><b>تاريخ الميلاد المعتمد:</b> ${dob}</td>
+                </tr>
+                <tr>
+                    <td><b>تاريخ إجراء الفحص:</b> ${testDate}</td>
+                    <td><b>الأخصائي النفسي المسؤول:</b> ${examiner}</td>
+                </tr>
+                <tr>
+                    <td colspan="2"><b>العمر الزمني والحسابي للمفحوص:</b> ${ageText}</td>
+                </tr>
+            </table>
+
+            <p><b>ملاحظات عيادية مرصودة:</b> ${notes}</p>
+            <hr>
+            
+            <h4>📊 دلالات ومعايير الدرجات الحركية المشتقة:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>البعد الفرعي</th>
+                        <th>الدرجة الخام</th>
+                        <th>الدرجة المعيارية (SS)</th>
+                        <th>الدرجة التساعية (Stanine)</th>
+                        <th>العمر المكافئ الموزون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:bold;">المهارات الحركية الكبرى (Gross Motor)</td>
+                        <td>${grossR}</td>
+                        <td>${grossS}</td>
+                        <td>${grossSt}</td>
+                        <td>${grossA}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">المهارات الحركية الدقيقة (Fine Motor)</td>
+                        <td>${fineR}</td>
+                        <td>${fineS}</td>
+                        <td>${fineSt}</td>
+                        <td>${fineA}</td>
+                    </tr>
+                    <tr style="background-color:#f3e8ff; font-weight:bold;">
+                        <td>إجمالي مجال المهارات الحركية الكلية</td>
+                        <td>${totalR}</td>
+                        <td>${totalS}</td>
+                        <td>${totalSt}</td>
+                        <td>${totalA}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <hr>
+            <h4>📋 التوصيات الحركية والوظيفية المقترحة:</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#recommendations-list li').forEach(li => {
+            wordContent += `<li>${li.innerText}</li>`;
+        });
+
+        wordContent += `
+            </ul>
+            <hr>
+            <h4>🎯 الأهداف السلوكية الذكية المقترحة للخطة التربوية الفردية (IEP):</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#objectives-list li').forEach(li => {
+            wordContent += `<li>${li.innerText}</li>`;
+        });
+
+        wordContent += `
+            </ul>
+            <br><br>
+            <p><b>توقيع الأخصائي الفاحص المعتمد:</b> ........................................</p>
+        </body>
+        </html>
+        `;
+
+        let blob = new Blob(['\ufeff' + wordContent], { type: 'application/msword' });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_المهارات_الحركية_فينلاند_${name}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>

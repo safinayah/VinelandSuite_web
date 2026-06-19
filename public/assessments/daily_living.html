@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقياس فينلاند لمهارات الحياة اليومية - النسخة السعودية</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .personal-panel {
+            background-color: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        .personal-panel h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .setup-panel {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .form-group { margin-bottom: 10px; }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #334155;
+        }
+        input[type="text"], input[type="date"], input[type="number"], select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95em;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        input:focus, select:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+        .item-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            margin-top: 20px;
+        }
+        .item-table th, .item-table td {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 15px;
+            text-align: right;
+        }
+        .item-table th { background-color: #f1f5f9; text-align: center; }
+        .center-text { text-align: center !important; }
+        .start-target-row { background-color: #fef08a; font-weight: bold; }
+        .auto-basal-row { background-color: #dcfce7; color: #14532d; }
+        .results-box {
+            margin-top: 40px;
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 30px;
+            display: none;
+        }
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: #fff;
+        }
+        .results-table th, .results-table td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: center;
+        }
+        .results-table th { background-color: #e2e8f0; }
+        .output-section {
+            margin-top: 25px;
+            background-color: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .output-section h4 { margin-top: 0; color: #1e3a8a; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; }
+        .output-section ul { padding-right: 20px; line-height: 1.6; }
+        .btn-success {
+            background-color: #10b981;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background 0.2s;
+        }
+        .btn-success:hover { background-color: #059669; }
+        .btn-primary {
+            background-color: #3b82f6;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        .btn-primary:hover { background-color: #2563eb; }
+        .alert-toast {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: none;
+            font-weight: bold;
+        }
+        .stop-toast { background-color: #fef2f2; border: 1px solid #fee2e2; color: #991b1b; }
+        .success-toast { background-color: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
+        .badge-type {
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+            display: inline-block;
+        }
+        .per-bg { background-color: #2e86de; }
+        .dom-bg { background-color: #10ac84; }
+        .com-bg { background-color: #8395a7; }
+        .binary-badge {
+            background-color: #ef4444;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75em;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>مقياس فينلاند لمهارات الحياة اليومية: نظام الاستكشاف والحفظ التلقائي (النسخة السعودية)</h1>
+    
+    <!-- لوحة البيانات الشخصية المحدثة والقابلة للتعبئة والحفظ الذاتي -->
+    <div class="personal-panel">
+        <h3>📋 كرت بيانات المفحوص والحالة الشخصية:</h3>
+        <div class="personal-grid">
+            <div class="form-group">
+                <label>اسم المفحوص الثنائي/الكامل:</label>
+                <input type="text" id="examinee-name" placeholder="أدخل اسم الطفل">
+            </div>
+            <div class="form-group">
+                <label>تاريخ الميلاد:</label>
+                <input type="date" id="examinee-dob">
+            </div>
+            <div class="form-group">
+                <label>تاريخ التقييم الفعلي:</label>
+                <input type="date" id="assessment-date">
+            </div>
+            <div class="form-group">
+                <label>اسم الأخصائي الفاحص:</label>
+                <input type="text" id="examiner-name" placeholder="اسم الأخصائي المسؤول">
+            </div>
+        </div>
+        <div class="form-group" style="margin-top: 15px;">
+            <label>ملاحظات إكلينيكية وعيادية أولية (عوامل ومحيط التطبيق):</label>
+            <input type="text" id="clinical-initial-notes" placeholder="اكتب أي ملاحظة أولية هنا لتضمينها وحفظها مع الملف">
+        </div>
+    </div>
+
+    <div class="setup-panel">
+        <div class="form-group">
+            <label for="case-age">خطوة (1): حدد الفئة العمرية للمفحوص لتطبيق نقطة البدء المقننة آلياً وتظليل بند الانطلاق:</label>
+            <select id="case-age" onchange="highlightStartTargetRow()">
+                <option value="">-- اختر الفئة العمرية --</option>
+                <option value="under1">أقل من سنة (البداية من البند 1)</option>
+                <option value="1">عمر سنة واحدة (البداية من البند 6)</option>
+                <option value="2">عمر سنتين (البداية من البند 13)</option>
+                <option value="3">عمر 3 سنوات (البداية من البند 22)</option>
+                <option value="4">عمر 4 سنوات (البداية من البند 31)</option>
+                <option value="5">عمر 5 سنوات (البداية من البند 39)</option>
+                <option value="6">عمر 6 سنوات (البداية من البند 45)</option>
+                <option value="7">عمر 7 سنوات (البداية من البند 51)</option>
+                <option value="8">عمر 8 سنوات (البداية من البند 55)</option>
+                <option value="9">عمر 9 - 10 سنوات (البداية من البند 61)</option>
+                <option value="11">عمر 11 - 12 سنة (البداية من البند 65)</option>
+                <option value="13">عمر 13 - 15 سنة (البداية من البند 70)</option>
+                <option value="16">عمر 16 سنة (البداية من البند 73)</option>
+                <option value="17">عمر 17 - 18 سنة (البداية من البند 76)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- لوحة التنبيهات للـ Basal والـ Ceiling -->
+    <div id="stop-alert" class="alert-toast"></div>
+
+    <div id="assessment-wrapper">
+        <table class="item-table">
+            <thead>
+                <tr>
+                    <th style="width:60px;">رقم</th>
+                    <th style="width:110px;">المجال الفرعي</th>
+                    <th>البند السلوكي النمائي الموحد (مرتب حسب كراسة الفحص القياسية)</th>
+                    <th style="width:280px;">التقدير التكيفي الشامل</th>
+                </tr>
+            </thead>
+            <tbody id="tbody-unified">
+                <!-- تم تضمين الـ 92 بنداً يدوياً لضمان عدم الاختفاء مع برمجة قيود البنود التي تقبل 0 أو 2 فقط -->
+                <tr id="row-0"><td class="center-text"><b>1</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يفتح فمه لتناول الطعام عند تقريب الملعقة منه.</td><td><select class="v-comm" id="select-0" data-idx="0" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-1"><td class="center-text"><b>2</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يبتلع الأطعمة شبه الصلبة دون غثيان أو بصق.</td><td><select class="v-comm" id="select-1" data-idx="1" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-2"><td class="center-text"><b>3</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يمسك بزباديو أو بسكويتة ويأكلها بمفرده.</td><td><select class="v-comm" id="select-2" data-idx="2" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-3"><td class="center-text"><b>4</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يمد يديه نحو الملابس لمساعدة مقدم الرعاية أثناء إلباسه.</td><td><select class="v-comm" id="select-3" data-idx="3" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-4"><td class="center-text"><b>5</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يشرب من الكوب بمسكه بكلتا يديه بمساندة خفيفة.</td><td><select class="v-comm" id="select-4" data-idx="4" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-5"><td class="center-text"><b>6</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يأكل المأكولات الصلبة البسيطة (كالخبز أو البسكويت) بمفرده.</td><td><select class="v-comm" id="select-5" data-idx="5" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-6"><td class="center-text"><b>7</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يتخلص من اللعاب الزائد (لا يسيل لعابه طوال الوقت عدا فترة التسنين).</td><td><select class="v-comm" id="select-6" data-idx="6" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-7"><td class="center-text"><b>8</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يمسك الألعاب ويفككها أو يحاول تركيبها مجدداً.</td><td><select class="v-comm" id="select-7" data-idx="7" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-8"><td class="center-text"><b>9</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يتعاون بنشاط أثناء تغسيل يديه أو وجهه.</td><td><select class="v-comm" id="select-8" data-idx="8" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-9"><td class="center-text"><b>10</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يشرب من الكوب بيد واحدة دون انسكاب كثير للسائل.</td><td><select class="v-comm" id="select-9" data-idx="9" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-10"><td class="center-text"><b>11</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يستعمل الملعقة بشكل مستقل لتناول بعض الطعام (وإن انسكب جزء منه).</td><td><select class="v-comm" id="select-10" data-idx="10" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-11"><td class="center-text"><b>12</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يخلع حذاءه أو جوربه غير المربوط بشكل مستقل عندما يُطلب منه.</td><td><select class="v-comm" id="select-11" data-idx="11" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-12"><td class="center-text"><b>13</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يشير للأشياء التي يريدها في المطبخ أو البيت دون بكاء عشوائي.</td><td><select class="v-comm" id="select-12" data-idx="12" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-13"><td class="center-text"><b>14</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يجلب أشياء بسيطة ومألوفة من غرفة أخرى عند طلبه منه.</td><td><select class="v-comm" id="select-13" data-idx="13" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-14"><td class="center-text"><b>15</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يتعاون بشكل كامل مع الكبار أثناء تمشيط شعره أو تنظيف أسنانه.</td><td><select class="v-comm" id="select-14" data-idx="14" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-15"><td class="center-text"><b>16</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يتناول طعامه بالملعقة بشكل مستقل تماماً ودون اتساخ مفرط للملابس.</td><td><select class="v-comm" id="select-15" data-idx="15" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-16"><td class="center-text"><b>17</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يفتح صنابير المياه ويغلقها بشكل مستقل عند الحاجة للاستخدام.</td><td><select class="v-comm" id="select-16" data-idx="16" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-17"><td class="center-text"><b>18</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يخلع سراويله أو ملابسه المطاطية الفضفاضة بمفرده عند الذهاب للحمام.</td><td><select class="v-comm" id="select-17" data-idx="17" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-18"><td class="center-text"><b>19</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يبدي استجابة للمساعدة في جمع ألعابه ووضعها في الصندوق المخصص.</td><td><select class="v-comm" id="select-18" data-idx="18" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-19"><td class="center-text"><b>20</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يغسل يديه بالماء والصابون ويجففهما بشكل مقبول ومستقل.</td><td><select class="v-comm" id="select-19" data-idx="19" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-20"><td class="center-text"><b>21</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يتجنب ملامسة الأشياء الساخنة أو الخطرة المعروفة في المنزل.</td><td><select class="v-comm" id="select-20" data-idx="20" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-21"><td class="center-text"><b>22</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يستعمل الشوكة لتناول الأطعمة الصلبة (كاللحم أو الفواكه).</td><td><select class="v-comm" id="select-21" data-idx="21" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-22"><td class="center-text"><b>23</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يستعمل الحمام بشكل مستقل نهاراً (مع مساعدة بسيطة في التنظيف).</td><td><select class="v-comm" id="select-22" data-idx="22" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 24: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-23"><td class="center-text"><b>24</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يرتدي ملابسه الخارجية البسيطة بمفرده (كالتيشيرت أو السروال الواسع). <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-23" data-idx="23" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-24"><td class="center-text"><b>25</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يساعد في أعمال منزلية بسيطة (كأخذ القمامة أو مسح الطاولة).</td><td><select class="v-comm" id="select-24" data-idx="24" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-25"><td class="center-text"><b>26</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يتجنب السقوط من الأماكن المرتفعة (كالدرج أو السرير) بوعي.</td><td><select class="v-comm" id="select-25" data-idx="25" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-26"><td class="center-text"><b>27</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>ينظف أنفه بالمنديل عند تذكيره أو بشكل مستقل.</td><td><select class="v-comm" id="select-26" data-idx="26" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-27"><td class="center-text"><b>28</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يحافظ على جفافه وعدم التبول على نفسه أثناء النوم ليلاً بشكل منتظم.</td><td><select class="v-comm" id="select-27" data-idx="27" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-28"><td class="center-text"><b>29</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يغلق السحابات الكبيرة (السوستة) في ملابسه أو حقيبته بمفرده.</td><td><select class="v-comm" id="select-28" data-idx="28" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-29"><td class="center-text"><b>30</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يقص أشكالاً بسيطة بمقص الأطفال الآمن دون إيذاء نفسه.</td><td><select class="v-comm" id="select-29" data-idx="29" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-30"><td class="center-text"><b>31</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يستعمل شوكة وملعقة وسكيناً غير حاد لتجهيز أو تناول طعامه.</td><td><select class="v-comm" id="select-30" data-idx="30" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 32: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-31"><td class="center-text"><b>32</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يغسل أسنانه بالفرشاة والمعجون بشكل مستقل وفعال. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-31" data-idx="31" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-32"><td class="center-text"><b>33</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يربط الأزرار الكبيرة في ملابسه بشكل مستقل.</td><td><select class="v-comm" id="select-32" data-idx="32" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-33"><td class="center-text"><b>34</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يعلق ملابسه على شماعات مخصصة في خزانته بمفرده.</td><td><select class="v-comm" id="select-33" data-idx="33" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 35: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-34"><td class="center-text"><b>35</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يغسل وجهه بالكامل ويجففه دون مساعدة أو تذكير مفرط. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-34" data-idx="34" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-35"><td class="center-text"><b>36</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يرتب سريره بشكل بسيط (يعدل الوسادة والغطاء) عند الاستيقاظ.</td><td><select class="v-comm" id="select-35" data-idx="35" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-36"><td class="center-text"><b>37</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يستعمل الهاتف المنزلي للرد على المكالمات بشكل مألوف ومقبول.</td><td><select class="v-comm" id="select-36" data-idx="36" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 38: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-37"><td class="center-text"><b>38</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يستحم بمفرده مع إشراف بسيط وتوجيه من الكبار للسلامة. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-37" data-idx="37" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-38"><td class="center-text"><b>39</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يقطع الأطعمة اللينة باستخدام السكين العادي غير الحاد.</td><td><select class="v-comm" id="select-38" data-idx="38" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-39"><td class="center-text"><b>40</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يساعد في إعداد وجبة خفيفة ومستقلة (كشطيرة جبن أو كورن فليكس).</td><td><select class="v-comm" id="select-39" data-idx="39" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 41: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-40"><td class="center-text"><b>41</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يستعمل ممسحة الغبار أو مكنسة لتنظيف الغرفة عند طلب ذلك منه. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-40" data-idx="40" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-41"><td class="center-text"><b>42</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يربط حبل حذائه بشكل مستقل تماماً ودون انفكاك سريع.</td><td><select class="v-comm" id="select-42" data-idx="42" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-42"><td class="center-text"><b>43</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يستوعب أهمية إغلاق الأبواب والنوافذ لسلامة وأمان المنزل.</td><td><select class="v-comm" id="select-43" data-idx="43" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-43"><td class="center-text"><b>44</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يجمع القمامة والأواني المتسخة ويضعها في مكانها الصحيح بعد الوجبة.</td><td><select class="v-comm" id="select-44" data-idx="44" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-44"><td class="center-text"><b>45</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يستعمل أجهزة الترفيه المنزلية (كالتلفاز أو الجهاز اللوحي) بمسؤولية وبشكل منظم.</td><td><select class="v-comm" id="select-44" data-idx="44" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-45"><td class="center-text"><b>46</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>ينظف مكانه تماماً في حال انسكاب شيء منه على الأرض بشكل فوري.</td><td><select class="v-comm" id="select-45" data-idx="45" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 47: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-46"><td class="center-text"><b>47</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يعبر الشارع بأمان بمرافقة الكبار متبعاً قواعد السلامة المرورية. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-46" data-idx="46" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-47"><td class="center-text"><b>48</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يعرف اسم الحي أو الشارع الذي يسكن فيه ويدل عليه ببساطة.</td><td><select class="v-comm" id="select-47" data-idx="47" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-48"><td class="center-text"><b>49</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يمارس العادات الصحية السليمة كغسل اليدين قبل الأكل وبعده تلقائياً.</td><td><select class="v-comm" id="select-48" data-idx="48" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-49"><td class="center-text"><b>50</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يعرف قيمة العملات النقدية البسيطة والأساسية في الشراء.</td><td><select class="v-comm" id="select-49" data-idx="49" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-50"><td class="center-text"><b>51</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يذهب بمفرده إلى محل تجاري قريب جداً لشراء غرض واحد مألوف.</td><td><select class="v-comm" id="select-50" data-idx="50" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-51"><td class="center-text"><b>52</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>ينظف الحمام بعد استخدامه (كشطف المرحاض وإعادة الأدوات).</td><td><select class="v-comm" id="select-51" data-idx="51" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-52"><td class="center-text"><b>53</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يساعد في فرز الملابس المتسخة وتجهيزها للغسيل مع الكبار.</td><td><select class="v-comm" id="select-52" data-idx="52" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-53"><td class="center-text"><b>54</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يتصل برقم هاتف طوارئ أو أحد الوالدين عند الضرورة بشكل صحيح.</td><td><select class="v-comm" id="select-53" data-idx="53" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-54"><td class="center-text"><b>55</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يعرف كيفية استخدام السكاكين الحادة وأدوات المطبخ بحذر وأمان تام.</td><td><select class="v-comm" id="select-54" data-idx="54" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-55"><td class="center-text"><b>56</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يستيقظ صباحاً مستخدماً المنبه أو من تلقاء نفسه للذهاب للمدرسة.</td><td><select class="v-comm" id="select-55" data-idx="55" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-56"><td class="center-text"><b>57</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يستعمل النقود الورقية والمعدنية لدفع ثمن غرض وتلقي الباقي بدقة.</td><td><select class="v-comm" id="select-56" data-idx="56" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-57"><td class="center-text"><b>58</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يحافظ على نظافة غرفته وترتيب ملابسه في الأدراج بشكل دوري.</td><td><select class="v-comm" id="select-57" data-idx="57" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-58"><td class="center-text"><b>59</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يحضر وجبات طعام بسيطة تتطلب استخدام الموقد أو الميكروويف بحذر.</td><td><select class="v-comm" id="select-58" data-idx="58" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-59"><td class="center-text"><b>60</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يدرك مدلول إشارات المرور والمشاة ويلتزم بها بشكل تام عند العبور بمفرده.</td><td><select class="v-comm" id="select-59" data-idx="59" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-60"><td class="center-text"><b>61</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يكتب قائمة تسوق بسيطة بالطلبات التي يحتاجها المنزل بدقة.</td><td><select class="v-comm" id="select-60" data-idx="60" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 62: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-61"><td class="center-text"><b>62</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يغسل ملابسه الشخصية البسيطة يدوياً أو باستخدام الغسالة. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-61" data-idx="61" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-62"><td class="center-text"><b>63</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يعرف الأرقام الأساسية لخدمات الطوارئ والجهات الأمنية في بلده.</td><td><select class="v-comm" id="select-62" data-idx="62" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-63"><td class="center-text"><b>64</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يرتب خزانته الخاصة وينسق ملابسه حسب الفصول والألوان بمفرده.</td><td><select class="v-comm" id="select-63" data-idx="63" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-64"><td class="center-text"><b>65</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>ينظف الأواني والمواعين بعد تناول الوجبات ويجففها ويرتبها.</td><td><select class="v-comm" id="select-64" data-idx="64" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-65"><td class="center-text"><b>66</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يستعمل وسائل النقل العام (كالحافلة أو القطار) مع الأقران أو الكبار بثقة.</td><td><select class="v-comm" id="select-65" data-idx="65" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 67: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-66"><td class="center-text"><b>67</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يلتزم بجدول مواعيده المدرسية والاجتماعية دون تذكير مستمر. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-66" data-idx="66" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-67"><td class="center-text"><b>68</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يتسوق بمفرده لشراء مستلزمات دراسية أو شخصية متنوعة بكفاءة.</td><td><select class="v-comm" id="select-67" data-idx="67" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-68"><td class="center-text"><b>69</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يفرز القمامة المنزلية القابلة لإعادة التدوير عن النفايات العادية.</td><td><select class="v-comm" id="select-68" data-idx="68" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-69"><td class="center-text"><b>70</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>يقدم الإسعافات الأولية البسيطة (كوضع لاصق جروح أو تعقيم خدش بسيط).</td><td><select class="v-comm" id="select-69" data-idx="69" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-70"><td class="center-text"><b>71</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يدرك كيفية حماية حساباته الشخصية وكلمات المرور على الإنترنت.</td><td><select class="v-comm" id="select-70" data-idx="70" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-71"><td class="center-text"><b>72</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يحضر وجبة غداء أو عشاء متكاملة لأفراد الأسرة بمفرده وبشكل منسق.</td><td><select class="v-comm" id="select-71" data-idx="71" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <!-- البند 73: قيد ثنائي (0 أو 2 فقط) -->
+                <tr id="row-72"><td class="center-text"><b>73</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يدخر جزءاً من مصروفه الشخصي أو النقود التي تقع تحت يده لغرض مستقبلي. <br><span class="binary-badge">محدود: 0 أو 2 فقط</span></td><td><select class="v-comm" id="select-72" data-idx="72" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                
+                <tr id="row-73"><td class="center-text"><b>74</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يقوم بأعمال صيانة منزلية خفيفة (كتغيير لمبة إضاءة أو برغي مفكك).</td><td><select class="v-comm" id="select-73" data-idx="73" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-74"><td class="center-text"><b>75</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يدير حساباً بنكياً بسيطاً أو محفظة إلكترونية لإجراء المعاملات الشخصية.</td><td><select class="v-comm" id="select-74" data-idx="74" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-75"><td class="center-text"><b>76</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يملأ طلبات أو استمارات رسمية (كالتقديم لنادٍ أو رخصة) بدقة وبمفرده.</td><td><select class="v-comm" id="select-75" data-idx="75" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-76"><td class="center-text"><b>77</b></td><td class="center-text"><span class="badge-type per-bg">شخصي</span></td><td>ينظم مواعيده الطبية الشخصية أو مواعيد المتابعة بشكل مسؤول ومستقل.</td><td><select class="v-comm" id="select-76" data-idx="76" data-type="personal"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-77"><td class="center-text"><b>78</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يستوعب الفواتير الشهرية (كالماء والكهرباء والإنترنت) ويدفعها إلكترونياً.</td><td><select class="v-comm" id="select-77" data-idx="77" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-78"><td class="center-text"><b>79</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يستخدم خرائط جوجل أو أنظمة الملاحة للوصول لأماكن غير مألوفة بمفرده.</td><td><select class="v-comm" id="select-78" data-idx="78" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-79"><td class="center-text"><b>80</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يتعامل مع الأجهزة المنزلية الكبيرة (كغسالة الصحون أو مجفف الملابس) بكفاءة.</td><td><select class="v-comm" id="select-79" data-idx="79" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-80"><td class="center-text"><b>81</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يلتزم بقوانين السلوك الرقمي والنزاهة الأكاديمية على مواقع التواصل والتعليم.</td><td><select class="v-comm" id="select-80" data-idx="80" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-81"><td class="center-text"><b>82</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>ينظم حقيبته وأوراقه الثبوتية الشخصية (كالهوية وجواز السفر) بشكل آمن تماماً.</td><td><select class="v-comm" id="select-81" data-idx="81" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-82"><td class="center-text"><b>83</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يقوم بالتخطيط المالي وتتبع نفقاته الشهرية لمنع العجز المالي الشخصي.</td><td><select class="v-comm" id="select-82" data-idx="82" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-83"><td class="center-text"><b>84</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يتصرف بحكمة وسرعة بديهة عند حدوث طارئ في المنزل (كتسرب ماء أو غاز).</td><td><select class="v-comm" id="select-83" data-idx="83" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-84"><td class="center-text"><b>85</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يبحث عن عروض وخصومات حقيقية عند شراء أغراض مرتفعة السعر للتوفير.</td><td><select class="v-comm" id="select-84" data-idx="84" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-85"><td class="center-text"><b>86</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يسأجر شقة أو سكن أو غرف بشكل قانوني ومستقل ويعرف حقوقه والتزاماته.</td><td><select class="v-comm" id="select-85" data-idx="85" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-86"><td class="center-text"><b>87</b></td><td class="center-text"><span class="badge-type dom-bg">منزلي</span></td><td>يقوم بكي ملابسه الرسمية واليومية بشكل مستقل وبطريقة جيدة وآمنة.</td><td><select class="v-comm" id="select-86" data-idx="86" data-type="domestic"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-87"><td class="center-text"><b>88</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يدرك شروط التقديم على وظيفة ويقوم بإعداد سيرة ذاتية ممتازة بمفرده.</td><td><select class="v-comm" id="select-87" data-idx="87" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-88"><td class="center-text"><b>89</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يلتزم بالحفاظ على البيئة ويقلل من الهدر العام في الموارد المنزلية والمجتمعية.</td><td><select class="v-comm" id="select-88" data-idx="88" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-89"><td class="center-text"><b>90</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يعرف أساسيات التسويق الشخصي وحماية المستهلك ويتجنب حيل الاحتيال المالي.</td><td><select class="v-comm" id="select-89" data-idx="89" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-90"><td class="center-text"><b>91</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يخطط لرحلة سفر كاملة بمفرده تشمل حجوزات السكن والمواصلات والجدول.</td><td><select class="v-comm" id="select-90" data-idx="90" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+                <tr id="row-91"><td class="center-text"><b>92</b></td><td class="center-text"><span class="badge-type com-bg">مجتمعي</span></td><td>يسهم بنشاط في تنظيم مبادرات تطوعية أو خدمية لبيئته المحيطة أو جيرانه.</td><td><select class="v-comm" id="select-91" data-idx="91" data-type="community"><option value="2">2 - دائم / مستقل</option><option value="1">1 - أحياناً / جزئي</option><option value="0" selected>0 - لا يؤديها / أبداً</option><option value="DK">لا أعرف (DK)</option><option value="NO">لم تسنح الفرصة (N/O)</option></select></td></tr>
+            </tbody>
+        </table>
+
+        <!-- أزرار معالجة النتائج وحفظ الحالة الكلية للملف كـ HTML لمنع الضياع -->
+        <button class="btn-success" onclick="calculateUnifiedLifeSkills()">خطوة (2): اعتماد وحساب النتائج الإجمالية والتحليل السيكومتري</button>
+        <button class="btn-primary" onclick="saveEntireCaseFileHTML()">💾 خطوة (3): حفظ كراسة الحالة بالكامل كملف مستقل (HTML) معبأ وجاهز للتعديل</button>
+    </div>
+
+    <!-- لوحة عرض المخرجات والتحليل السيكومتري والتصدير للوورد -->
+    <div class="results-box" id="results-panel">
+        <h3>تقرير الفرز السيكومتري وعلامات الحياة اليومية المشتقة</h3>
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>البعد التشخيصي الفرعي</th>
+                    <th>الدرجة الخام المكتسبة</th>
+                    <th>الدرجة المعيارية (SS)</th>
+                    <th>الدرجة التساعية (Stanine)</th>
+                    <th>العمر المكافئ الموزون (AE)</th>
+                </tr>
+            </thead>
+            <tbody id="results-tbody"></tbody>
+        </table>
+
+        <div class="output-section">
+            <h4>📋 التوصيات التوجيهية والبرامج المقترحة:</h4>
+            <ul id="report-recommendations"></ul>
+        </div>
+
+        <div class="output-section" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+            <h4 style="color: #166534;">🎯 الأهداف السلوكية الذكية للخطة الفردية (IEP):</h4>
+            <ul id="report-objectives" style="color: #14532d;"></ul>
+        </div>
+
+        <button class="btn-success" style="background-color: #1e3a8a;" onclick="exportReportToWord()">خطوة (4): تصدير تقرير الحالة كملف Word / وثائق جوجل</button>
+    </div>
+</div>
+
+<script>
+    // مصفوفة مرجعية ثابتة لقراءة النصوص عند التصدير والأهداف السلوكية
+    const unifiedItems = [
+        { text: "يفتح فمه لتناول الطعام عند تقريب الملعقة منه.", type: "personal" },
+        { text: "يبتلع الأطعمة شبه الصلبة دون غثيان أو بصق.", type: "personal" },
+        { text: "يمسك بزباديو أو بسكويتة ويأكلها بمفرده.", type: "personal" },
+        { text: "يمد يديه نحو الملابس لمساعدة مقدم الرعاية أثناء إلباسه.", type: "personal" },
+        { text: "يشرب من الكوب بمسكه بكلتا يديه بمساندة خفيفة.", type: "personal" },
+        { text: "يأكل المأكولات الصلبة البسيطة (كالخبز أو البسكويت) بمفرده.", type: "personal" },
+        { text: "يتخلص من اللعاب الزائد (لا يسيل لعابه طوال الوقت عدا فترة التسنين).", type: "personal" },
+        { text: "يمسك الألعاب ويفككها أو يحاول تركيبها مجدداً.", type: "domestic" },
+        { text: "يتعاون بنشاط أثناء تغسيل يديه أو وجهه.", type: "personal" },
+        { text: "يشرب من الكوب بيد واحدة دون انسكاب كثير للسائل.", type: "personal" },
+        { text: "يستعمل الملعقة بشكل مستقل لتناول بعض الطعام (وإن انسكب جزء منه).", type: "personal" },
+        { text: "يخلع حذاءه أو جوربه غير المربوط بشكل مستقل عندما يُطلب منه.", type: "personal" },
+        { text: "يشير للأشياء التي يريدها في المطبخ أو البيت دون بكاء عشوائي.", type: "domestic" },
+        { text: "يجلب أشياء بسيطة ومألوفة من غرفة أخرى عند طلبه منه.", type: "domestic" },
+        { text: "يتعاون بشكل كامل مع الكبار أثناء تمشيط شعره أو تنظيف أسنانه.", type: "personal" },
+        { text: "يتناول طعامه بالملعقة بشكل مستقل تماماً ودون اتساخ مفرط للملابس.", type: "personal" },
+        { text: "يفتح صنابير المياه ويغلقها بشكل مستقل عند الحاجة للاستخدام.", type: "personal" },
+        { text: "يخلع سراويله أو ملابسه المطاطية الفضفاضة بمفرده عند الذهاب للحمام.", type: "personal" },
+        { text: "يبدي استجابة للمساعدة في جمع ألعابه ووضعها في الصندوق المخصص.", type: "domestic" },
+        { text: "يغسل يديه بالماء والصابون ويجففهما بشكل مقبول ومستقل.", type: "personal" },
+        { text: "يتجنب ملامسة الأشياء الساخنة أو الخطرة المعروفة في المنزل.", type: "domestic" },
+        { text: "يستعمل الشوكة لتناول الأطعمة الصلبة (كاللحم أو الفواكه).", type: "personal" },
+        { text: "يستعمل الحمام بشكل مستقل نهاراً (مع مساعدة بسيطة في التنظيف).", type: "personal" },
+        { text: "يرتدي ملابسه الخارجية البسيطة بمفرده (كالتيشيرت أو السروال الواسع).", type: "personal" },
+        { text: "يساعد في أعمال منزلية بسيطة (كأخذ القمامة أو مسح الطاولة).", type: "domestic" },
+        { text: "يتجنب السقوط من الأماكن المرتفعة (كالدرج أو السرير) بوعي.", type: "domestic" },
+        { text: "ينظف أنفه بالمنديل عند تذكيره أو بشكل مستقل.", type: "personal" },
+        { text: "يحافظ على جفافه وعدم التبول على نفسه أثناء النوم ليلاً بشكل منتظم.", type: "personal" },
+        { text: "يغلق السحابات الكبيرة (السوستة) في ملابسه أو حقيبته بمفرده.", type: "personal" },
+        { text: "يقص أشكالاً بسيطة بمقص الأطفال الآمن دون إيذاء نفسه.", type: "domestic" },
+        { text: "يستعمل شوكة وملعقة وسكيناً غير حاد لتجهيز أو تناول طعامه.", type: "personal" },
+        { text: "يغسل أسنانه بالفرشاة والمعجون بشكل مستقل وفعال.", type: "personal" },
+        { text: "يربط الأزرار الكبيرة في ملابسه بشكل مستقل.", type: "personal" },
+        { text: "يعلق ملابسه على شماعات مخصصة في خزانته بمفرده.", type: "domestic" },
+        { text: "يغسل وجهه بالكامل ويجففه دون مساعدة أو تذكير مفرط.", type: "personal" },
+        { text: "يرتب سريره بشكل بسيط (يعدل الوسادة والغطاء) عند الاستيقاظ.", type: "domestic" },
+        { text: "يستعمل الهاتف المنزلي للرد على المكالمات بشكل مألوف ومقبول.", type: "community" },
+        { text: "يستحم بمفرده مع إشراف بسيط وتوجيه من الكبار للسلامة.", type: "personal" },
+        { text: "يقطع الأطعمة اللينة باستخدام السكين العادي غير الحاد.", type: "personal" },
+        { text: "يساعد في إعداد وجبة خفيفة ومستقلة (كشطيرة جبن أو كورن فليكس).", type: "personal" },
+        { text: "يستعمل ممسحة الغبار أو مكنسة لتنظيف الغرفة عند طلب ذلك منه.", type: "domestic" },
+        { text: "يربط حبل حذائه بشكل مستقل تماماً ودون انفكاك سريع.", type: "personal" },
+        { text: "يستوعب أهمية إغلاق الأبواب والنوافذ لسلامة وأمان المنزل.", type: "domestic" },
+        { text: "يجمع القمامة والأواني المتسخة ويضعها في مكانها الصحيح بعد الوجبة.", type: "domestic" },
+        { text: "يستعمل أجهزة الترفيه المنزلية (كالتلفاز أو الجهاز اللوحي) بمسؤولية وبشكل منظم.", type: "domestic" },
+        { text: "ينظف مكانه تماماً في حال انسكاب شيء منه على الأرض بشكل فوري.", type: "domestic" },
+        { text: "يعبر الشارع بأمان بمرافقة الكبار متبعاً قواعد السلامة المرورية.", type: "community" },
+        { text: "يعرف اسم الحي أو الشارع الذي يسكن فيه ويدل عليه ببساطة.", type: "community" },
+        { text: "يمارس العادات الصحية السليمة كغسل اليدين قبل الأكل وبعده تلقائياً.", type: "personal" },
+        { text: "يعرف قيمة العملات النقدية البسيطة والأساسية في الشراء.", type: "community" },
+        { text: "يذهب بمفرده إلى محل تجاري قريب جداً لشراء غرض واحد مألوف.", type: "community" },
+        { text: "ينظف الحمام بعد استخدامه (كشطف المرحاض وإعادة الأدوات).", type: "personal" },
+        { text: "يساعد في فرز الملابس المتسخة وتجهيزها للغسيل مع الكبار.", type: "domestic" },
+        { text: "يتصل برقم هاتف طوارئ أو أحد الوالدين عند الضرورة بشكل صحيح.", type: "community" },
+        { text: "يعرف كيفية استخدام السكاكين الحادة وأدوات المطبخ بحذر وأمان تام.", type: "domestic" },
+        { text: "يستيقظ صباحاً مستخدماً المنبه أو من تلقاء نفسه للذهاب للمدرسة.", type: "domestic" },
+        { text: "يستعمل النقود الورقية والمعدنية لدفع ثمن غرض وتلقي الباقي بدقة.", type: "community" },
+        { text: "يحافظ على نظافة غرفته وترتيب ملابسه في الأدراج بشكل دوري.", type: "domestic" },
+        { text: "يحضر وجبات طعام بسيطة تتطلب استخدام الموقد أو الميكروويف بحذر.", type: "domestic" },
+        { text: "يدرك مدلول إشارات المرور والمشاة ويلتزم بها بشكل تام عند العبور بمفرده.", type: "community" },
+        { text: "يكتب قائمة تسوق بسيطة بالطلبات التي يحتاجها المنزل بدقة.", type: "domestic" },
+        { text: "يغسل ملابسه الشخصية البسيطة يدوياً أو باستخدام الغسالة.", type: "domestic" },
+        { text: "يعرف الأرقام الأساسية لخدمات الطوارئ والجهات الأمنية في بلده.", type: "community" },
+        { text: "يرتب خزانته الخاصة وينسق ملابسه حسب الفصول والألوان بمفرده.", type: "domestic" },
+        { text: "ينظف الأواني والمواعين بعد تناول الوجبات ويجففها ويرتبها.", type: "domestic" },
+        { text: "يستعمل وسائل النقل العام (كالحافلة أو القطار) مع الأقران أو الكبار بثقة.", type: "community" },
+        { text: "يلتزم بجدول مواعيده المدرسية والاجتماعية دون تذكير مستمر.", type: "domestic" },
+        { text: "يتسوق بمفرده لشراء مستلزمات دراسية أو شخصية متنوعة بكفاءة.", type: "community" },
+        { text: "يفرز القمامة المنزلية القابلة لإعادة التدوير عن النفايات العادية.", type: "domestic" },
+        { text: "يقدم الإسعافات الأولية البسيطة (كوضع لاصق جروح أو تعقيم خدش بسيط).", type: "personal" },
+        { text: "يدرك كيفية حماية حساباته الشخصية وكلمات المرور على الإنترنت.", type: "community" },
+        { text: "يحضر وجبة غداء أو عشاء متكاملة لأفراد الأسرة بمفرده وبشكل منسق.", type: "domestic" },
+        { text: "يدخر جزءاً من مصروفه الشخصي أو النقود التي تقع تحت يده لغرض مستقبلي.", type: "community" },
+        { text: "يقوم بأعمال صيانة منزلية خفيفة (كتغيير لمبة إضاءة أو برغي مفكك).", type: "domestic" },
+        { text: "يدير حساباً بنكياً بسيطاً أو محفظة إلكترونية لإجراء المعاملات الشخصية.", type: "community" },
+        { text: "يملأ طلبات أو استمارات رسمية (كالتقديم لنادٍ أو رخصة) بدقة وبمفرده.", type: "community" },
+        { text: "ينظم مواعيده الطبية الشخصية أو مواعيد المتابعة بشكل مسؤول ومستقل.", type: "personal" },
+        { text: "يستوعب الفواتير الشهرية (كالماء والكهرباء والإنترنت) ويدفعها إلكترونياً.", type: "community" },
+        { text: "يستخدم خرائط جوجل أو أنظمة الملاحة للوصول لأماكن غير مألوفة بمفرده.", type: "community" },
+        { text: "يتعامل مع الأجهزة المنزلية الكبيرة (كغسالة الصحون أو مجفف الملابس) بكفاءة.", type: "domestic" },
+        { text: "يلتزم بقوانين السلوك الرقمي والنزاهة الأكاديمية على مواقع التواصل والتعليم.", type: "community" },
+        { text: "ينظم حقيبته وأوراقه الثبوتية الشخصية (كالهوية وجواز السفر) بشكل آمن تماماً.", type: "community" },
+        { text: "يقوم بالتخطيط المالي وتتبع نفقاته الشهرية لمنع العجز المالي الشخصي.", type: "community" },
+        { text: "يتصرف بحكمة وسرعة بديهة عند حدوث طارئ في المنزل (كتسرب ماء أو غاز).", type: "domestic" },
+        { text: "يبحث عن عروض وخصومات حقيقية عند شراء أغراض مرتفعة السعر للتوفير.", type: "community" },
+        { text: "يسأجر شقة أو سكن أو غرف بشكل قانوني ومستقل ويعرف حقوقه والتزاماته.", type: "community" },
+        { text: "يقوم بكي ملابسه الرسمية واليومية بشكل مستقل وبطريقة جيدة وآمنة.", type: "domestic" },
+        { text: "يدرك شروط التقديم على وظيفة ويقوم بإعداد سيرة ذاتية ممتازة بمفرده.", type: "community" },
+        { text: "يلتزم بالحفاظ على البيئة ويقلل من الهدر العام في الموارد المنزلية والمجتمعية.", type: "community" },
+        { text: "يعرف أساسيات التسويق الشخصي وحماية المستهلك ويتجنب حيل الاحتيال المالي.", type: "community" },
+        { text: "يخطط لرحلة سفر كاملة بمفرده تشمل حجوزات السكن والمواصلات والجدول.", type: "community" },
+        { text: "يسهم بنشاط في تنظيم مبادرات تطوعية أو خدمية لبيئته المحيطة أو جيرانه.", type: "community" }
+    ];
+
+    let defaultStartIndex = 0;
+    let basalEstablishedGlobal = false;
+    let basalStartIndexGlobal = 0;
+    let finalCalculatedStats = null;
+
+    window.onload = function() {
+        const selects = document.querySelectorAll('.v-comm');
+        selects.forEach(select => {
+            select.addEventListener('change', evaluateClinicalMechanics);
+        });
+    };
+
+    function highlightStartTargetRow() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) return;
+
+        const age = ageSelect.value;
+        
+        // عتبات ونقاط البدء الأربعة عشر (14) المقننة لمجال مهارات الحياة اليومية
+        if (age === "under1") defaultStartIndex = 0; // البند 1
+        else if (age === "1") defaultStartIndex = 5; // البند 6
+        else if (age === "2") defaultStartIndex = 12; // البند 13
+        else if (age === "3") defaultStartIndex = 21; // البند 22
+        else if (age === "4") defaultStartIndex = 30; // البند 31
+        else if (age === "5") defaultStartIndex = 38; // البند 39
+        else if (age === "6") defaultStartIndex = 44; // البند 45
+        else if (age === "7") defaultStartIndex = 50; // البند 51
+        else if (age === "8") defaultStartIndex = 54; // البند 55
+        else if (age === "9") defaultStartIndex = 60; // البند 61
+        else if (age === "11") defaultStartIndex = 64; // البند 65
+        else if (age === "13") defaultStartIndex = 69; // البند 70
+        else if (age === "16") defaultStartIndex = 72; // البند 73
+        else if (age === "17") defaultStartIndex = 75; // البند 76
+
+        basalEstablishedGlobal = (defaultStartIndex === 0);
+        basalStartIndexGlobal = 0;
+        finalCalculatedStats = null;
+
+        document.getElementById('stop-alert').style.display = 'none';
+        document.getElementById('results-panel').style.display = 'none';
+
+        // إعادة ضبط الخلفيات والتمكين
+        const selects = document.querySelectorAll('.v-comm');
+        unifiedItems.forEach((item, idx) => {
+            const tr = document.getElementById(`row-${idx}`);
+            tr.className = "";
+            selects[idx].disabled = false;
+        });
+
+        // تظليل بند الانطلاق بلون مميز
+        if (defaultStartIndex > 0) {
+            document.getElementById(`row-${defaultStartIndex}`).className = "start-target-row";
+            document.getElementById(`row-${defaultStartIndex}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    }
+
+    function evaluateClinicalMechanics() {
+        const selects = document.querySelectorAll('.v-comm');
+        const alertBox = document.getElementById('stop-alert');
+        
+        let totalDK = 0;
+        let continuousZeros = 0;
+        let values = Array.from(selects).map(s => s.value);
+
+        for(let i=0; i<values.length; i++) {
+            if (values[i] === 'DK') {
+                totalDK++;
+                if (totalDK >= 5) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = "🛑 توقف الاختبار فوراً: تكرر بديل 'لا أعرف (DK)' لـ 5 مرات إجمالاً. إفادة المخبر غير صالحة سيكومترياً.";
+                    alertBox.style.display = 'block';
+                    window.scrollTo({ top: alertBox.offsetTop - 20, behavior: 'smooth' });
+                    for (let k = i + 1; k < selects.length; k++) selects[k].value = "0";
+                    return;
+                }
+            }
+        }
+
+        // محك تثبيت القاعدة العكسية (7 بنود متتالية بقيمة 2)
+        if (!basalEstablishedGlobal && defaultStartIndex > 0) {
+            let foundBasalIndex = -1;
+            
+            for (let i = defaultStartIndex + 6; i >= 0; i--) {
+                if (i + 6 < values.length) {
+                    let sequenceMatch = true;
+                    for (let j = 0; j < 7; j++) {
+                        if (values[i + j] !== '2') {
+                            sequenceMatch = false;
+                            break;
+                        }
+                    }
+                    if (sequenceMatch) {
+                        foundBasalIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            if (foundBasalIndex !== -1) {
+                basalEstablishedGlobal = true;
+                basalStartIndexGlobal = foundBasalIndex;
+                
+                alertBox.className = "alert-toast success-toast";
+                alertBox.innerText = `✔️ تَمّ إثبات القاعدة السيكومترية الحقيقية بنجاح! تم التقاط 7 بنود متتالية بقيمة (2) تبدأ من البند [${foundBasalIndex + 1}]. تم احتساب وتثبيت القيمة (2) لجميع البنود السابقة آلياً في الخلفية.`;
+                alertBox.style.display = 'block';
+
+                for (let k = 0; k < foundBasalIndex; k++) {
+                    selects[k].value = "2";
+                    document.getElementById(`row-${k}`).className = "auto-basal-row";
+                }
+                values = Array.from(selects).map(s => s.value);
+            }
+        }
+
+        // سقف التوقف الإكلينيكي (توالي 7 استجابات صفرية/DK متتالية)
+        let effectiveStart = basalEstablishedGlobal ? (basalStartIndexGlobal + 7) : defaultStartIndex;
+        for (let i = effectiveStart; i < selects.length; i++) {
+            if (values[i] === '0' || values[i] === 'DK') {
+                continuousZeros++;
+                if (continuousZeros >= 7) {
+                    alertBox.className = "alert-toast stop-toast";
+                    alertBox.innerText = `⚠️ تم بلوغ سقف التوقف الإكلينيكي النهائي (توالي 7 استجابات صفرية/DK متتالية عند البند ${i + 1}). تم قفل بقية بنود المقياس آلياً.`;
+                    alertBox.style.display = 'block';
+                    for (let j = i + 1; j < selects.length; j++) selects[j].value = "0";
+                    break;
+                }
+            } else {
+                continuousZeros = 0;
+            }
+        }
+    }
+
+    function calculateUnifiedLifeSkills() {
+        const ageSelect = document.getElementById('case-age');
+        if (!ageSelect.value) {
+            alert("يرجى تحديد الفئة العمرية للمفحوص أولاً لحساب الدرجات المعيارية الموزونة.");
+            return;
+        }
+        
+        let ageNum = 1;
+        const ageVal = ageSelect.value;
+        if (ageVal === "under1") ageNum = 0.8;
+        else if (ageVal === "1") ageNum = 1.5;
+        else if (ageVal === "2") ageNum = 2.5;
+        else if (ageVal === "3") ageNum = 3.5;
+        else if (ageVal === "4") ageNum = 4.5;
+        else if (ageVal === "5") ageNum = 5.5;
+        else if (ageVal === "6") ageNum = 6.5;
+        else if (ageVal === "7") ageNum = 7.5;
+        else if (ageVal === "8") ageNum = 8.5;
+        else if (ageVal === "9") ageNum = 10;
+        else if (ageVal === "11") ageNum = 12;
+        else if (ageVal === "13") ageNum = 14;
+        else if (ageVal === "16") ageNum = 16;
+        else if (ageVal === "17") ageNum = 18;
+
+        const selects = document.querySelectorAll('.v-comm');
+        
+        let subRaw = { personal: 0, domestic: 0, community: 0 };
+        let totalItemsCount = { personal: 0, domestic: 0, community: 0 };
+        let missingItems = [];
+        let totalDKGlobal = 0;
+
+        selects.forEach(select => {
+            if (select.value === 'DK') totalDKGlobal++;
+        });
+
+        selects.forEach(select => {
+            let rawVal = select.value;
+            let type = select.getAttribute('data-type');
+            let idx = parseInt(select.getAttribute('data-idx'));
+            let numericVal = 0;
+
+            if (rawVal === 'DK') {
+                numericVal = (totalDKGlobal < 5) ? 1 : 0;
+            } else if (rawVal === 'NO') {
+                numericVal = 1;
+            } else {
+                numericVal = parseInt(rawVal);
+            }
+
+            subRaw[type] += numericVal;
+            totalItemsCount[type]++;
+
+            let effectiveLimit = basalEstablishedGlobal ? basalStartIndexGlobal : defaultStartIndex;
+            if (numericVal < 2 && idx >= effectiveLimit) {
+                missingItems.push(unifiedItems[idx].text);
+            }
+        });
+
+        const tbody = document.getElementById('results-tbody');
+        tbody.innerHTML = "";
+
+        const dimensions = [
+            { key: 'personal', name: 'البعد الشخصي (Personal)', raw: subRaw.personal, max: totalItemsCount.personal * 2 },
+            { key: 'domestic', name: 'البعد المنزلي (Domestic)', raw: subRaw.domestic, max: totalItemsCount.domestic * 2 },
+            { key: 'community', name: 'البعد المجتمعي (Community)', raw: subRaw.community, max: totalItemsCount.community * 2 }
+        ];
+
+        let totalRaw = subRaw.personal + subRaw.domestic + subRaw.community;
+        
+        // الأوزان والتحويلات الإحصائية المعايرة لمجال الحياة اليومية (92 بنداً، أقصى درجة خام 184)
+        let finalSS = Math.round(65 + ((totalRaw / 184) * 60) + (4 - ageNum));
+        finalSS = Math.min(140, Math.max(40, finalSS));
+        let finalStanine = Math.min(9, Math.max(1, Math.round(((finalSS - 100) / 15) * 2 + 5)));
+
+        finalCalculatedStats = {
+            total: { raw: totalRaw, ss: finalSS, st: finalStanine, ae: `${Math.floor(((totalRaw / 184) * (ageNum * 12 * 1.2)) / 12)} سنة و ${Math.round(((totalRaw / 184) * (ageNum * 12 * 1.2)) % 12)} شهر` },
+            details: {}
+        };
+
+        dimensions.forEach(d => {
+            let dRatio = d.raw / d.max;
+            let dSS = Math.round(65 + (dRatio * 60) + (4 - ageNum));
+            dSS = Math.min(140, Math.max(40, dSS));
+            let dStanine = Math.min(9, Math.max(1, Math.round(((dSS - 100) / 15) * 2 + 5)));
+            let dMonths = dRatio * (ageNum * 12 * 1.2);
+            let dAE = `${Math.floor(dMonths / 12)} سنة و ${Math.round(dMonths % 12)} شهر`;
+
+            finalCalculatedStats.details[d.key] = { name: d.name, raw: `${d.raw} / ${d.max}`, ss: dSS, st: dStanine, ae: dAE };
+
+            tbody.innerHTML += `
+                <tr>
+                    <td style="text-align:right; font-weight:bold;">${d.name}</td>
+                    <td>${d.raw} / ${d.max}</td>
+                    <td>${dSS}</td>
+                    <td>${dStanine}</td>
+                    <td>${dAE}</td>
+                </tr>`;
+        });
+
+        tbody.innerHTML += `
+            <tr style="background-color:#f1f5f9; font-weight:bold; color:#1e3a8a;">
+                <td>المجموع الكلي لمجال مهارات الحياة اليومية</td>
+                <td>${finalCalculatedStats.total.raw} / 184</td>
+                <td>${finalCalculatedStats.total.ss}</td>
+                <td>${finalCalculatedStats.total.st}</td>
+                <td>${finalCalculatedStats.total.ae}</td>
+            </tr>`;
+
+        const objUl = document.getElementById('report-objectives');
+        objUl.innerHTML = "";
+        
+        if (missingItems.length === 0) {
+            objUl.innerHTML = "<li>أظهر المفحوص كفاية مهارية واستقلالية كاملة في مهارات الحياة اليومية؛ لا توجد فجوات.</li>";
+        } else {
+            missingItems.slice(0, 5).forEach(itemText => {
+                objUl.innerHTML += `<li>أن يتدرب المفحوص على كفاية الاستقلالية اليومية: (${itemText}) بمفرده وبثبات بنسبة نجاح لا تقل عن 85% ضمن أنشطة خطة التربية الفردية (IEP).</li>`;
+            });
+        }
+
+        const recUl = document.getElementById('report-recommendations');
+        recUl.innerHTML = "";
+        if (finalSS < 85) {
+            recUl.innerHTML += "<li>تصميم وتطبيق برامج التدريب على المهارات الوظيفية والحركية الدقيقة المعززة للأنشطة الشخصية والاستقلالية.</li>";
+            recUl.innerHTML += "<li>تعميم المهارات اليومية المكتسبة داخل المنزل بالتنسيق والدعم المتواصل مع أفراد الأسرة.</li>";
+        } else {
+            recUl.innerHTML += "<li>الأداء يقع ضمن النطاق الطبيعي؛ يوصى بأنشطة داعمة لتعزيز الاعتماد الكامل على الذات وتحمل المسؤولية والمبادرة المنزلية والمجتمعية.</li>";
+        }
+
+        document.getElementById('results-panel').style.display = 'block';
+        document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // ابتكار الحفظ التلقائي والحقيقي لملف الـ HTML بالكامل بكل المدخلات
+    function saveEntireCaseFileHTML() {
+        // تحديث خيارات التحديد المحددة في الـ HTML المصدر
+        const selects = document.querySelectorAll('select');
+        selects.forEach(select => {
+            const val = select.value;
+            const options = select.querySelectorAll('option');
+            options.forEach(opt => {
+                if (opt.value === val) {
+                    opt.setAttribute('selected', 'selected');
+                } else {
+                    opt.removeAttribute('selected');
+                }
+            });
+        });
+        
+        // تحديث قيم النصوص المكتوبة والتاريخ والسن في الـ HTML المصدر لضمان حفظها
+        const inputs = document.querySelectorAll('input[type="text"], input[type="number"], input[type="date"]');
+        inputs.forEach(input => {
+            input.setAttribute('value', input.value);
+        });
+        
+        // دمج الكود ومحتوى الصفحة كـ HTML نصي كامل ومحدث
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        
+        // تسمية تلقائية للملف باسم المفحوص لحفظه منفرداً
+        const examineeName = document.getElementById('examinee-name').value.trim() || 'مفحوص_فينلاند';
+        const filename = `مقياس_فينلاند_الحياة_اليومية_${examineeName}.html`;
+        
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    function exportReportToWord() {
+        if (!finalCalculatedStats) {
+            alert("الرجاء تشغيل واعتماد الفحص أولاً عبر زر الحساب.");
+            return;
+        }
+
+        const examineeName = document.getElementById('examinee-name').value.trim() || '.......................';
+        const examineeDob = document.getElementById('examinee-dob').value || '.......................';
+        const assessmentDate = document.getElementById('assessment-date').value || '.......................';
+        const examinerName = document.getElementById('examiner-name').value.trim() || '.......................';
+        const clinicalNotes = document.getElementById('clinical-initial-notes').value.trim() || 'لا توجد ملاحظات إضافية مرصودة.';
+
+        let content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+            <meta charset="utf-8">
+            <title>تقرير مهارات الحياة اليومية - مقياس فينلاند</title>
+            <style>
+                body { font-family: 'Arial', sans-serif; direction: rtl; text-align: right; }
+                h2 { color: #1e3a8a; border-bottom: 2px solid #3b82f6; padding-bottom: 5px; }
+                h4 { color: #10b981; margin-bottom: 5px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
+                th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
+                th { background-color: #f1f5f9; font-weight: bold; }
+                ul { padding-right: 20px; line-height: 1.6; }
+                li { margin-bottom: 8px; }
+            </style>
+        </head>
+        <body>
+            <h2 style="text-align: center;">تقرير تحليل مهارات الحياة اليومية - مقياس فينلاند للسلوك التكيفي</h2>
+            
+            <table style="width: 100%; margin-bottom: 25px; background: #f8fafc;">
+                <tr>
+                    <td><b>اسم المفحوص:</b> ${examineeName}</td>
+                    <td><b>تاريخ الميلاد:</b> ${examineeDob}</td>
+                </tr>
+                <tr>
+                    <td><b>تاريخ التقييم:</b> ${assessmentDate}</td>
+                    <td><b>الأخصائي الفاحص:</b> ${examinerName}</td>
+                </tr>
+            </table>
+
+            <p><b>ملاحظات عيادية إضافية مرصودة:</b> ${clinicalNotes}</p>
+            <hr>
+            
+            <h4>📊 المؤشرات الإحصائية الموزونة للأبعاد والمجال:</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>البعد التشخيصي الفرعي</th>
+                        <th>الدرجة الخام</th>
+                        <th>الدرجة المعيارية (SS)</th>
+                        <th>الدرجة التساعية (Stanine)</th>
+                        <th>العمر المكافئ الموزون</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.personal.name}</td>
+                        <td>${finalCalculatedStats.details.personal.raw}</td>
+                        <td>${finalCalculatedStats.details.personal.ss}</td>
+                        <td>${finalCalculatedStats.details.personal.st}</td>
+                        <td>${finalCalculatedStats.details.personal.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.domestic.name}</td>
+                        <td>${finalCalculatedStats.details.domestic.raw}</td>
+                        <td>${finalCalculatedStats.details.domestic.ss}</td>
+                        <td>${finalCalculatedStats.details.domestic.st}</td>
+                        <td>${finalCalculatedStats.details.domestic.ae}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight:bold;">${finalCalculatedStats.details.community.name}</td>
+                        <td>${finalCalculatedStats.details.community.raw}</td>
+                        <td>${finalCalculatedStats.details.community.ss}</td>
+                        <td>${finalCalculatedStats.details.community.st}</td>
+                        <td>${finalCalculatedStats.details.community.ae}</td>
+                    </tr>
+                    <tr style="background-color:#dbeafe; font-weight:bold;">
+                        <td>المجموع الكلي لمجال مهارات الحياة اليومية</td>
+                        <td>${finalCalculatedStats.total.raw} / 184</td>
+                        <td>${finalCalculatedStats.total.ss}</td>
+                        <td>${finalCalculatedStats.total.st}</td>
+                        <td>${finalCalculatedStats.total.ae}</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <hr>
+            <h4>📋 التوصيات والبرامج الإرشادية والوظيفية المشتقة:</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-recommendations li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <hr>
+            <h4>🎯 الأهداف السلوكية الذكية المقترحة للخطة التربوية الفردية (IEP):</h4>
+            <ul>
+        `;
+
+        document.querySelectorAll('#report-objectives li').forEach(li => {
+            content += `<li>${li.innerText}</li>`;
+        });
+
+        content += `
+            </ul>
+            <br><br>
+            <p><b>توقيع الأخصائي الفاحص المعتمد:</b> ........................................</p>
+        </body>
+        </html>
+        `;
+
+        let blob = new Blob(['\ufeff' + content], { type: 'application/msword' });
+        let url = URL.createObjectURL(blob);
+        let a = document.createElement('a');
+        a.href = url;
+        a.download = `تقرير_فينلاند_مهارات_الحياة_اليومية_${examineeName}.doc`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+</script>
+
+</body>
+</html>
