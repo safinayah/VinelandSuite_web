@@ -1,4 +1,20 @@
+# dependencies
 node_modules/
+
+# local database & secrets (never commit these)
 data/
-*.log
+*.db
+*.db.enc
+*.sqlite
 .env
+
+# logs & OS/editor cruft
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# build output
+release/
+dist/
