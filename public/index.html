@@ -51,4 +51,32 @@
     <div class="auth-foot">🎓 منصة تعليمية — Educational use only · بدون بيانات حقيقية</div>
   </div>
 
-  <!-- =====
+  <!-- ============ MAIN APP SHELL ============ -->
+  <div id="app" class="app hidden">
+    <nav class="sidebar">
+      <div class="sidebar-logo">🧠 <span>فينلاند</span></div>
+      <button class="nav-item active" data-view="dashboard"><span>🏠</span> لوحة المعلومات</button>
+      <button class="nav-item" data-view="patients"><span>👤</span> المراجعون</button>
+      <button class="nav-item" data-view="assess"><span>📝</span> تقييم جديد</button>
+      <button class="nav-item" data-view="analytics"><span>📊</span> التحليلات</button>
+      <div class="sidebar-foot">
+        <div class="nav-item ghost">👤 <span id="who"></span></div>
+        <button id="lock-btn" class="nav-item ghost">🔒 تسجيل الخروج</button>
+      </div>
+    </nav>
+    <main class="main">
+      <div id="view-dashboard" class="view"></div>
+      <div id="view-patients"  class="view hidden"></div>
+      <div id="view-assess"    class="view hidden"></div>
+      <div id="view-analytics" class="view hidden"></div>
+    </main>
+  </div>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
