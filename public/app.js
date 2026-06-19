@@ -152,12 +152,32 @@ $('#reg-btn').onclick = async () => {
   if (!res.ok) { er.textContent = res.error || 'تعذّر إنشاء الحساب'; return; }
   enterApp(res.data.username);
 };
+/* ---- sessionStorage helpers: persist assess state across page refreshes ---- */
+function _saveAssessState() {
+  try { sessionStorage.setItem('v_assess', JSON.stringify(state.assess)); } catch(e) {}
+}
+function _restoreAssessState() {
+  try {
+    const saved = sessionStorage.getItem('v_assess');
+    if (saved) {
+      const s = JSON.parse(saved);
+      if (s.patientId) state.assess.patientId = s.patientId;
+      if (s.sessionId) state.assess.sessionId = s.sessionId;
+      if (s.scaleKey)  state.assess.scaleKey  = s.scaleKey;
+      if (s.view)      state.view = s.view;
+    }
+  } catch(e) {}
+}
+
 function enterApp(username) {
   state.user = username;
+  _restoreAssessState();
   $('#auth-screen').classList.add('hidden');
   $('#app').classList.remove('hidden');
   $('#who').textContent = username;
-  navigate('dashboard');
+  // Return to whatever screen was active before the refresh
+  const resumeView = state.view || 'dashboard';
+  navigate(resumeView);
 }
 $('#lock-btn').onclick = async () => { await _req('POST', '/api/auth/logout'); location.reload(); };
 
@@ -166,14 +186,19 @@ $('#lock-btn').onclick = async () => { await _req('POST', '/api/auth/logout'); l
    =================================================================== */
 $$('.nav-item[data-view]').forEach(b => b.onclick = () => navigate(b.dataset.view));
 function navigate(view) {
+  // 'depression' is a shortcut: highlights its own nav item but renders the assess view
+  // with the depression scale pre-selected.
+  const renderView = (view === 'depression') ? 'assess' : view;
+  if (view === 'depression') state.assess.scaleKey = 'depression';
   state.view = view;
+  _saveAssessState();
   $$('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view));
   $$('.view').forEach(v => v.classList.add('hidden'));
-  $('#view-' + view).classList.remove('hidden');
-  if (view === 'dashboard') renderDashboard();
-  if (view === 'patients') renderPatients();
-  if (view === 'assess') renderAssess();
-  if (view === 'analytics') renderAnalytics();
+  $('#view-' + renderView).classList.remove('hidden');
+  if (renderView === 'dashboard') renderDashboard();
+  if (renderView === 'patients') renderPatients();
+  if (renderView === 'assess') renderAssess();
+  if (renderView === 'analytics') renderAnalytics();
 }
 
 /* ===================================================================
