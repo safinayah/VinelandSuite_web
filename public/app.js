@@ -169,6 +169,24 @@ function _restoreAssessState() {
   } catch(e) {}
 }
 
+/* ---- localStorage backup: persist saved results across server restarts ---- */
+function _lsKey(sid) { return `vl_session_${sid}`; }
+function _backupResult(sid, result) {
+  try {
+    const stored = JSON.parse(localStorage.getItem(_lsKey(sid)) || '{}');
+    stored[result.scale_key] = {
+      scale_key: result.scale_key, scale_name: result.scale_name,
+      raw_total: result.raw_total, standard_score: result.standard_score,
+      level_label: result.level_label, age_equivalent: result.age_equivalent,
+      ts: Date.now()
+    };
+    localStorage.setItem(_lsKey(sid), JSON.stringify(stored));
+  } catch(e) {}
+}
+function _getBackup(sid) {
+  try { return JSON.parse(localStorage.getItem(_lsKey(sid)) || '{}'); } catch(e) { return {}; }
+}
+
 function enterApp(username) {
   state.user = username;
   _restoreAssessState();
