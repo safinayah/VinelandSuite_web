@@ -51,4 +51,35 @@
     <div class="auth-foot">🎓 منصة تعليمية — Educational use only · بدون بيانات حقيقية</div>
   </div>
 
-  <!-- =====
+  <!-- ============ MAIN APP ============ -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">🧠</span><div><div class="brand-name">فينلاند</div><div class="brand-sub">Educational Edition</div></div></div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard"><span>📊</span> لوحة المعلومات</button>
+        <button class="nav-item" data-view="patients"><span>👤</span> المراجعون</button>
+        <button class="nav-item" data-view="assess"><span>📝</span> تقييم جديد</button>
+        <button class="nav-item" data-view="analytics"><span>📈</span> التحليلات والرؤى</button>
+      </nav>
+      <div class="sidebar-foot">
+        <button id="lock-btn" class="nav-item ghost"><span>🚪</span> تسجيل الخروج</button>
+        <div class="user-badge">👋 <span id="who"></span></div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <div class="legal-bar">⚠️ للأغراض التعليمية فقط — لا تُدخل بيانات شخصية حقيقية. المطوّرون غير مسؤولين عن أي استخدام أو قرار. <a href="DISCLAIMER.md" target="_blank">إخلاء المسؤولية</a></div>
+      <div id="view-dashboard" class="view"></div>
+      <div id="view-patients" class="view hidden"></div>
+      <div id="view-assess" class="view hidden"></div>
+      <div id="view-analytics" class="view hidden"></div>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="lib/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
