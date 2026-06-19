@@ -91,5 +91,5 @@ app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.ht
 app.get('/healthz', (req, res) => res.send('ok'));
 
 db.init().then(() => {
-  app.listen(PORT, () => console.log(`Vineland Web running on :${PORT}  (users: ${db.userCount()})`));
+  app.listen(PORT, '0.0.0.0', () => console.log(`Vineland Web running on :${PORT}  (users: ${db.userCount()})`));
 }).catch((e) => { console.error('DB init failed:', e); process.exit(1); });
