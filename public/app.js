@@ -439,6 +439,7 @@ async function renderAssess() {
       <div class="scale-tabs">${depTab}</div>
     </div>
     <div id="a-hint" class="hint" style="margin:12px 0 10px">تُحدَّد الفئة العمرية آلياً من تاريخ الميلاد. أكمل بنود المقياس ثم اضغط «حفظ نتيجة المقياس الحالي» — سيُحتسب ويُحفظ تلقائياً.</div>
+    <div id="a-results" class="session-results-panel"></div>
     ${contentHtml}`;
 
   $('#a-patient').onchange = e => { state.assess.patientId = +e.target.value; state.assess.sessionId = null; state.assess.restore = null; renderAssess(); };
@@ -467,6 +468,8 @@ async function renderAssess() {
   });
   const saveBtn = $('#a-save'); if (saveBtn && !blocked) saveBtn.onclick = saveCurrentScale;
   const expBtn = $('#a-export'); if (expBtn && !blocked) expBtn.onclick = exportCurrentScale;
+
+  if (state.assess.sessionId) renderSessionResults();
 }
 
 // Restore a previously saved scale (all item answers + age category) into the
@@ -621,23 +624,116 @@ async function saveCurrentScale() {
   const fr = $('#a-frame');
   if (key === 'final_report') return saveFinalReport(fr);
 
-  if (ADAPTIVE_RESTRICTED.includes(key)) {
-    const _p = await call(window.api.patients.get(state.assess.patientId));
-    if (isOverEighteen(_p)) return toast('هذا المقياس غير مسموح لمن تجاوز ١٨ سنة — استخدم مقياس الاكتئاب فقط.', 'bad');
-  }
+  const saveBtn = $('#a-save');
+  const _setBtnLoading = () => {
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.innerHTML = '<span class="btn-spinner"></span>جاري الحساب والحفظ...'; }
+  };
+  const _resetBtn = () => {
+    if (saveBtn) { saveBtn.disabled = false; saveBtn.innerHTML = '💾 حفظ نتيجة المقياس الحالي'; }
+  };
 
-  // ensure a session exists
-  if (!state.assess.sessionId) {
-    state.assess.sessionId = await call(window.api.sessions.create(state.assess.patientId, state.user, new Date().toISOString().slice(0, 10)));
+  _setBtnLoading();
+
+  try {
+    if (ADAPTIVE_RESTRICTED.includes(key)) {
+      const _p = await call(window.api.patients.get(state.assess.patientId));
+      if (isOverEighteen(_p)) {
+        _resetBtn();
+        return toast('هذا المقياس غير مسموح لمن تجاوز ١٨ سنة — استخدم مقياس الاكتئاب فقط.', 'bad');
+      }
+    }
+
+    if (!state.assess.sessionId) {
+      state.assess.sessionId = await call(window.api.sessions.create(state.assess.patientId, state.user, new Date().toISOString().slice(0, 10)));
+      _saveAssessState();
+    }
+
+    autoCalculate(fr, key);
+    let h;
+    try { h = harvest(key, fr); } catch (e) { _resetBtn(); return toast('تعذّر قراءة النموذج: ' + e.message, 'bad'); }
+    if (h.error) { _resetBtn(); return toast(h.error, 'bad'); }
+
+    h.session_id = state.assess.sessionId;
+    h.patient_id = state.assess.patientId;
+
+    await call(window.api.results.save(h));
+
+    _backupResult(state.assess.sessionId, h);
+
+    let scoreMsg = '';
+    if (h.standard_score != null) scoreMsg = ` — الدرجة المعيارية: ${h.standard_score}`;
+    else if (h.raw_total != null) scoreMsg = ` — الدرجة الخام: ${h.raw_total}`;
+    if (h.level_label) scoreMsg += ` (${h.level_label})`;
+
+    _resetBtn();
+    toast(`✅ تم حفظ «${scaleName(key)}»${scoreMsg}`, 'ok');
+
+    await renderSessionResults();
+
+    const sel = $('#a-session');
+    if (sel) {
+      const sessions = await call(window.api.sessions.list(state.assess.patientId));
+      const newOpts = sessions.map(s => `<option value="${s.id}" ${s.id === state.assess.sessionId ? 'selected' : ''}>${fmtDate(s.session_date)} — ${s.scales_count} مقياس</option>`).join('');
+      sel.innerHTML = `<option value="">— اختر / جلسة جديدة —</option>${newOpts}`;
+    }
+  } catch (e) {
+    _resetBtn();
+    toast('فشل الحفظ: ' + (e.message || 'خطأ غير متوقع'), 'bad');
   }
-  autoCalculate(fr, key); // compute results first (synchronous in all forms)
-  let h;
-  try { h = harvest(key, fr); } catch (e) { return toast('تعذّر قراءة النموذج: ' + e.message, 'bad'); }
-  if (h.error) return toast(h.error, 'bad');
-  h.session_id = state.assess.sessionId; h.patient_id = state.assess.patientId;
-  await call(window.api.results.save(h));
-  toast(`تم حفظ نتيجة «${scaleName(key)}»`, 'ok');
-  renderAssess();
+}
+
+async function renderSessionResults() {
+  const el = $('#a-results');
+  if (!el) return;
+  const sid = state.assess.sessionId;
+  if (!sid) { el.innerHTML = ''; return; }
+
+  let serverResults = [];
+  try { serverResults = await call(window.api.results.forSession(sid)); } catch(e) {}
+
+  const backup = _getBackup(sid);
+  const allKeys = [...new Set([...serverResults.map(r => r.scale_key), ...Object.keys(backup)])];
+
+  if (!allKeys.length) { el.innerHTML = ''; return; }
+
+  const rows = allKeys.map(k => {
+    const srv = serverResults.find(r => r.scale_key === k);
+    const bk = backup[k];
+    const r = srv || bk;
+    const fromServer = !!srv;
+
+    let scoreHtml;
+    if (r.standard_score != null) scoreHtml = `<strong style="color:#4f46e5">${r.standard_score}</strong> <span style="color:#94a3b8;font-size:11px">معياري</span>`;
+    else if (r.raw_total != null) scoreHtml = `<strong>${r.raw_total}</strong> <span style="color:#94a3b8;font-size:11px">خام</span>`;
+    else scoreHtml = '—';
+
+    const levelHtml = r.level_label || r.age_equivalent
+      ? `<span class="pill ${r.level_label && r.level_label.includes('عجز') ? 'rose' : r.level_label && r.level_label.includes('مرتفع') ? 'green' : 'gray'}">${esc(r.level_label || r.age_equivalent || '')}</span>`
+      : '—';
+
+    const statusHtml = fromServer
+      ? `<span class="pill green">✓ محفوظ على الخادم</span>`
+      : `<span class="pill amber">⚠ نسخة احتياطية محلية</span>`;
+
+    return `<tr>
+      <td style="font-weight:600">${esc(scaleName(k))}</td>
+      <td style="text-align:center">${scoreHtml}</td>
+      <td>${levelHtml}</td>
+      <td>${statusHtml}</td>
+    </tr>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="results-panel-head">
+      📋 نتائج الجلسة الحالية
+      <span style="color:#64748b;font-size:12px;font-weight:500;margin-right:8px">${allKeys.length} مقياس محفوظ</span>
+    </div>
+    <table class="tbl results-tbl">
+      <thead><tr>
+        <th>المقياس</th><th style="text-align:center">الدرجة</th><th>المستوى / العمر المكافئ</th><th>الحالة</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
 }
 
 async function saveFinalReport(fr) {
