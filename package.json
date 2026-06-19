@@ -1,7 +1,7 @@
 {
   "name": "vineland-web",
   "version": "1.0.0",
-  "description": "Vineland Clinical Suite — web edition (educational) for Railway",
+  "description": "Vineland Clinical Suite — web edition (educational)",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
   "engines": { "node": ">=18" },

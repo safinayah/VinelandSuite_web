@@ -13,7 +13,7 @@
  * Server-side encrypted SQLite data layer (educational web version).
  *
  *  - One shared SQLite database powered by sql.js (WASM, no native build).
- *  - Persisted to DATA_DIR (a Railway Volume) as an AES-256-GCM encrypted file.
+ *  - Persisted to DATA_DIR (a local or hosted folder) as an AES-256-GCM encrypted file.
  *  - The file is encrypted with a server master key (env DB_KEY) so data at rest
  *    on the volume is unreadable without it.
  *  - Multi-user: each psychologist/student has an account (bcrypt password).
